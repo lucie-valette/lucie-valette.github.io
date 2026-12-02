@@ -1,0 +1,10 @@
+Ce dossier contient les deux fichiers que je peux changer sans toucher au code.
+
+photo.jpg
+  Ma photo, affichée à côté de mon nom sur la page d'accueil.
+  Format portrait 4:5 conseillé (par exemple 800 x 1000 px), en JPG.
+  Pour la changer : remplacer ce fichier par le nouveau, en le nommant exactement photo.jpg.
+
+CV_Lucie_Valette.pdf
+  Le CV proposé au téléchargement.
+  Pour le changer : remplacer ce fichier par le nouveau, en le nommant exactement CV_Lucie_Valette.pdf.

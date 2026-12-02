@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebuilding IMAG's seminar management tool | Lucie Valette</title>
+  <meta name="description" content="Case study of my internship at IMAG, a maths research lab in Montpellier: a WordPress module rebuilt in PHP with Flight PHP, Alpine.js and Tailwind CSS, CAS login, iCal and PDF exports.">
+  <meta name="author" content="Lucie Valette">
+  <meta name="theme-color" content="#fffdfc">
+  <link rel="canonical" href="https://lucie-valette.github.io/en/projects/imag/">
+  <link rel="alternate" hreflang="fr" href="https://lucie-valette.github.io/projets/imag/">
+  <link rel="alternate" hreflang="en" href="https://lucie-valette.github.io/en/projects/imag/">
+  <link rel="alternate" hreflang="x-default" href="https://lucie-valette.github.io/projets/imag/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucie Valette">
+  <meta property="og:title" content="Rebuilding IMAG's seminar management tool | Lucie Valette">
+  <meta property="og:description" content="Case study of my internship at IMAG, a maths research lab in Montpellier: a WordPress module rebuilt in PHP with Flight PHP, Alpine.js and Tailwind CSS, CAS login, iCal and PDF exports.">
+  <meta property="og:url" content="https://lucie-valette.github.io/en/projects/imag/">
+  <meta property="og:image" content="https://lucie-valette.github.io/assets/img/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Skip to content</a>
+  <div class="page">
+    <header class="page-header">
+      <a class="page-header__home" href="/en/">Lucie Valette</a>
+      <nav class="lang" aria-label="Site language">
+          <a href="/projets/imag/" hreflang="fr" lang="fr">FR<span class="sr-only"> (version française)</span></a>
+          <span aria-current="page">EN<span class="sr-only"> (English, current language)</span></span>
+        </nav>
+    </header>
+
+    <main id="contenu" class="case">
+      <a class="back" href="/en/#experience">← Back to experience</a>
+      <p class="case__kind">Second-year internship · April to June 2026</p>
+      <h1>Rebuilding IMAG's seminar management tool</h1>
+      <p class="case__lead">An ageing module bolted onto WordPress, which I took over on my own and turned into a tool that is easier to maintain and to use.</p>
+
+      <dl class="case__meta" aria-label="At a glance">
+            <div><dt>Organisation</dt><dd>Institut Montpelliérain Alexander Grothendieck, Montpellier</dd></div>
+            <div><dt>My role</dt><dd>Full-stack developer, working alone, supervised by my internship tutor</dd></div>
+            <div><dt>Technologies</dt><dd>PHP, Flight PHP, Alpine.js, Tailwind CSS, MariaDB, Apache, CAS</dd></div>
+            <div><dt>Access</dt><dd>Lab staff only, so there is no public demo</dd></div>
+      </dl>
+
+      <div class="case__body">
+          <h2>Context</h2>
+          <p>IMAG is a mathematics research lab (UMR 5149) run by the University of Montpellier and the CNRS, in partnership with Inria. Its website serves two audiences: the scientific community, who browse the seminars, and lab staff, who organise them from a private area.</p>
+          <p>I was given the seminar management module, with a clear goal: a tool that is easier to maintain and nicer to use.</p>
+
+          <h2>What I found</h2>
+          <p>The module lived inside WordPress, with business logic mixed into the display code. About 40% of the database columns had no identifiable use. The features were there (creating and editing seminars and sessions, iCal export, PDF generation), but things like session status tracking and filters were missing.</p>
+          <p>The requirements were given to me verbally. Before writing any code, I wrote them up as a specification with two goals: start again on a clean architecture, and make the tool clearer for seminar organisers and administrators.</p>
+
+          <h2>Constraints</h2>
+          <ul>
+            <li>PHP was required, on a Linux server with Apache and MariaDB.</li>
+            <li>Login goes through the university's CAS, so the application stores no passwords.</li>
+            <li>GDPR applies, since the tool handles user IDs and directory data.</li>
+            <li>The French accessibility standard (RGAA) applies, since part of the site is public.</li>
+          </ul>
+
+          <h2>Why Flight PHP and Alpine.js</h2>
+          <p>I first compared Laravel and Symfony on the server side, and Vue.js and React on the client side. Laravel and Symfony felt too heavy for a module this size. Vue and React needed a build step, which meant installing Node.js on the server, and that wasn't planned. Both have versions that run without a build, but their own teams advise against using them this way.</p>
+          <p>I chose Flight PHP, a micro-framework of about 60 KB that mostly handles routing, plus Alpine.js and Tailwind CSS loaded without a build step (about 15 KB on the client).</p>
+
+          <h2>Architecture</h2>
+          <p>The code follows an MVC split into four layers: data objects, repositories, controllers and views, following SOLID principles. I also simplified the database schema. For example, the administrators table became a single boolean attribute on the user.</p>
+          <figure class="figure figure--narrow">
+            <img src="/assets/img/imag-cas-utilisation.webp" width="610" height="750" loading="lazy"
+              alt="Use case diagram, labelled in French. An organiser can create a session, edit or cancel a session, and see their own seminars and sessions. An administrator can also create, edit and delete a seminar, and see every seminar.">
+            <figcaption>The use case diagram I drew from the specification (in French).</figcaption>
+          </figure>
+
+          <h2>What was delivered</h2>
+          <ul>
+            <li>Login through CAS, with permissions checked on every action.</li>
+            <li>Session status tracking: upcoming, past, cancelled or changed.</li>
+            <li>iCal export following RFC 5545, and PDF export.</li>
+            <li>Rewritten forms, confirmation messages, filters and a session counter.</li>
+          </ul>
+          <p>The module is deployed on a University of Montpellier server, ready to go into production. I wrote automated tests for the code, plus manual checks.</p>
+
+          <h2>Two problems I had to solve</h2>
+          <p><strong>A reliable iCal export.</strong> My first approach used an external service, and the calendar it produced wasn't reliable. I changed approach: the .ics file is now stored on the server and regenerated every time a seminar or session changes.</p>
+          <p><strong>Duplicate people.</strong> Some speakers don't have an account, so they have no ID. To avoid creating the same person twice, I identify them by their surname, first name and locus.</p>
+
+          <h2>What I would do differently</h2>
+          <p>The data model allows only one organiser per seminar. I noticed this too late, and some seminars are run by several people. Lesson learned: get the client to confirm the business rules from the start, the same way you would the mock-ups.</p>
+          <p>I didn't use Git during this internship and deployed by hand with FileZilla. Today I would put the project under Git from day one, with a pipeline that runs the tests and deploys to the test server.</p>
+      </div>
+
+      <nav class="case-nav" aria-label="Other projects">
+        <span></span><a href="/en/projects/nuit-de-l-info/"><span class="sr-only">Next project : </span>Nuit de l'Info 2025 →</a>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Lucie Valette</p>
+      <a href="/en/legal-notice/">Legal notice</a>
+      <a href="https://github.com/lucie-valette/lucie-valette.github.io">Source code on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
