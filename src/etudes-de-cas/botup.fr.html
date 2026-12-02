@@ -1,0 +1,28 @@
+<h2>Le projet</h2>
+<p>BotUp est une plateforme de démocratie participative. Un organisateur pose une question et la découpe en sections. Pendant une phase d'écriture, des équipes rédigent leurs propositions. Vient ensuite une phase de vote sur ces propositions.</p>
+<p>Notre client était un enseignant, et nous avancions en sprints, avec la méthode Scrum.</p>
+<figure class="figure">
+  <img src="/assets/img/botup-question.webp" width="1200" height="682" loading="lazy"
+    alt="Page d'une question dans BotUp. En haut, l'intitulé et le texte qui présente la question. À gauche, un calendrier avec la phase d'écriture puis la phase de vote et leurs dates. À droite, la liste des sections de la question.">
+  <figcaption>La page d'une question, avec le calendrier des phases. Le nom de l'organisateur a été flouté.</figcaption>
+</figure>
+
+<h2>Mon rôle de Product Owner</h2>
+<p>Je tenais le backlog et je fixais les priorités de chaque sprint après en avoir parlé avec le client. Le plus difficile était de choisir ce qui n'entrerait pas dans le sprint, pour livrer quelque chose qui marche plutôt que beaucoup de choses à moitié faites. Les user stories étaient découpées en tâches que l'on pouvait cocher sur Trello.</p>
+<figure class="figure">
+  <img src="/assets/img/botup-trello-sprint3.webp" width="1147" height="357" loading="lazy"
+    alt="Tableau Trello du sprint 3 avec quatre colonnes : Stories, À faire, En cours et Bloqué. On y voit les stories Vote alternatif et Rôles des utilisateurs, et une tâche en cours sur la vérification des actions selon les rôles.">
+  <figcaption>Le tableau du sprint 3. Chaque story est découpée en tâches que l'on coche au fur et à mesure.</figcaption>
+</figure>
+
+<h2>Côté code</h2>
+<p>Je n'avais pas un module à moi. J'ai pris beaucoup de petites tâches réparties dans toute l'application, ce qui m'a obligée à connaître l'ensemble du code. Le projet reposait sur :</p>
+<ul>
+  <li>une architecture MVC avec un contrôleur frontal, en suivant les principes SOLID ;</li>
+  <li>des sessions et des droits différents selon le rôle de l'utilisateur ;</li>
+  <li>des mots de passe hachés avec un poivre, jamais stockés en clair ;</li>
+  <li>des requêtes préparées et une validation des formulaires contre les injections SQL.</li>
+</ul>
+
+<h2>Ce que j'en retiens</h2>
+<p>Être Product Owner m'a appris qu'une priorité claire aide plus l'équipe qu'une longue liste de fonctionnalités. Et passer d'une tâche à l'autre dans tout le code m'a appris à lire celui des autres avant de modifier quoi que ce soit.</p>

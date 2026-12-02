@@ -1,0 +1,44 @@
+<h2>Le contexte</h2>
+<p>L'IMAG est un laboratoire de recherche en mathématiques (UMR 5149) qui dépend de l'Université de Montpellier et du CNRS, en partenariat avec Inria. Son site s'adresse à deux publics : la communauté scientifique, qui consulte les séminaires, et le personnel du laboratoire, qui les organise depuis un espace privé.</p>
+<p>On m'a confié le module de gestion des séminaires, avec une attente claire : un outil plus facile à maintenir et plus agréable à utiliser.</p>
+
+<h2>Ce que j'ai trouvé en arrivant</h2>
+<p>Le module vivait dans WordPress, et le code métier y était mélangé avec l'affichage. Dans la base de données, environ 40 % des colonnes n'avaient plus d'usage identifiable. Les fonctionnalités existaient (création et modification des séminaires et des séances, export iCal, génération de PDF), mais il manquait par exemple un suivi de l'état des séances et des filtres.</p>
+<p>Les besoins m'ont été donnés à l'oral. Avant d'écrire du code, je les ai mis par écrit dans un cahier des charges, avec deux objectifs : repartir sur une architecture propre et rendre l'outil plus clair pour les responsables de séminaires et les administrateurs.</p>
+
+<h2>Les contraintes</h2>
+<ul>
+  <li>PHP imposé, sur un serveur Linux avec Apache et MariaDB.</li>
+  <li>Authentification déléguée au CAS de l'université : aucun mot de passe n'est stocké par l'application.</li>
+  <li>RGPD, puisque l'outil manipule des identifiants et des données de l'annuaire.</li>
+  <li>RGAA, puisque la partie publique du site doit rester accessible.</li>
+</ul>
+
+<h2>Pourquoi Flight PHP et Alpine.js</h2>
+<p>J'ai d'abord comparé Laravel et Symfony côté serveur, Vue.js et React côté client. Laravel et Symfony m'ont semblé trop lourds pour un module de cette taille. Vue et React demandaient une compilation, donc Node.js sur le serveur, ce qui n'était pas prévu. Leurs versions sans compilation existent, mais elles restent déconseillées par leurs propres équipes pour ce genre d'usage.</p>
+<p>J'ai donc retenu Flight PHP, un micro-framework d'environ 60 Ko qui s'occupe surtout du routage, et Alpine.js avec Tailwind CSS, chargés sans étape de build (environ 15 Ko côté client).</p>
+
+<h2>L'architecture</h2>
+<p>Le code suit un découpage MVC en quatre couches : objets de données, repositories, contrôleurs et vues, en respectant les principes SOLID. J'ai aussi simplifié le schéma de la base : la table des administrateurs, par exemple, est devenue un simple attribut booléen sur l'utilisateur.</p>
+<figure class="figure figure--narrow">
+  <img src="/assets/img/imag-cas-utilisation.webp" width="610" height="750" loading="lazy"
+    alt="Diagramme de cas d'utilisation. Le responsable peut créer une séance, modifier ou annuler une séance et accéder à ses séminaires et à leurs séances. L'administrateur peut en plus créer, modifier et supprimer un séminaire, et accéder à tous les séminaires.">
+  <figcaption>Le diagramme de cas d'utilisation que j'ai fait à partir du cahier des charges.</figcaption>
+</figure>
+
+<h2>Ce qui a été livré</h2>
+<ul>
+  <li>Connexion par le CAS, avec une vérification des droits à chaque action.</li>
+  <li>Suivi de l'état des séances : en cours, passées, annulées ou modifiées.</li>
+  <li>Export iCal conforme à la RFC 5545, et export PDF.</li>
+  <li>Formulaires réécrits, messages de confirmation, filtres et compteur de séances.</li>
+</ul>
+<p>Le module est déployé sur un serveur de l'Université de Montpellier pour une future mise en production. J'ai écrit des tests automatisés sur le code, complétés par des vérifications à la main.</p>
+
+<h2>Deux problèmes que j'ai dû résoudre</h2>
+<p><strong>Un export iCal fiable.</strong> Ma première approche passait par un service externe, et le calendrier obtenu n'était pas fiable. J'ai changé de méthode : le fichier .ics est maintenant stocké sur le serveur et régénéré à chaque modification d'un séminaire ou d'une séance.</p>
+<p><strong>Les doublons de personnes.</strong> Certains orateurs n'ont pas de compte sur l'outil, donc pas d'identifiant. Pour ne pas créer deux fois la même personne, je les identifie par le triplet nom, prénom et locus.</p>
+
+<h2>Ce que je ferais autrement</h2>
+<p>Le modèle n'autorise qu'un seul responsable par séminaire. Je m'en suis rendu compte après coup, alors que certains séminaires sont organisés à plusieurs. La leçon : faire valider les règles métier par le client dès le début, au même titre que les maquettes.</p>
+<p>Je n'ai pas utilisé Git pendant ce stage et je déployais à la main avec FileZilla. Aujourd'hui, je mettrais le projet sous Git dès le premier jour, avec un pipeline qui lance les tests et déploie sur le serveur de test.</p>
