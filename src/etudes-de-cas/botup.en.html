@@ -1,0 +1,28 @@
+<h2>The project</h2>
+<p>BotUp is a participatory democracy platform. An organiser asks a question and splits it into sections. During a writing phase, teams draft their proposals. Then comes a voting phase on those proposals.</p>
+<p>Our client was one of our teachers, and we worked in sprints using Scrum.</p>
+<figure class="figure">
+  <img src="/assets/img/botup-question.webp" width="1200" height="682" loading="lazy"
+    alt="A question page in BotUp, in French. At the top, the question and its introduction. On the left, a calendar showing the writing phase and the voting phase with their dates. On the right, the list of the question's sections.">
+  <figcaption>A question page with its phase calendar (in French). The organiser's name has been blurred.</figcaption>
+</figure>
+
+<h2>Being the Product Owner</h2>
+<p>I kept the backlog and set the priorities for each sprint after talking them through with the client. The hardest part was choosing what would not go into a sprint, so we could ship something that worked rather than many half-finished features. User stories were split into tasks we could tick off on Trello.</p>
+<figure class="figure">
+  <img src="/assets/img/botup-trello-sprint3.webp" width="1147" height="357" loading="lazy"
+    alt="Trello board for sprint 3, in French, with four columns: Stories, To do, In progress and Blocked. It shows the stories Alternative vote and User roles, and a task in progress about checking actions according to user roles.">
+  <figcaption>The sprint 3 board. Each story is split into tasks that we ticked off as we went.</figcaption>
+</figure>
+
+<h2>On the code side</h2>
+<p>I didn't own a single module. I picked up many small tasks spread across the whole application, which meant I had to know the entire codebase. The project relied on:</p>
+<ul>
+  <li>an MVC architecture with a front controller, following SOLID principles;</li>
+  <li>sessions and different permissions depending on the user's role;</li>
+  <li>passwords hashed with a pepper, never stored in plain text;</li>
+  <li>prepared statements and form validation to prevent SQL injection.</li>
+</ul>
+
+<h2>What I took away</h2>
+<p>Being Product Owner taught me that one clear priority helps a team more than a long feature list. And moving between tasks all over the code taught me to read other people's code before changing anything.</p>

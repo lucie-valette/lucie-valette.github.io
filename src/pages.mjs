@@ -1,0 +1,517 @@
+// Contenu de chaque page. Chaque fonction renvoie le HTML complet d'une page dans une langue.
+
+import { readFileSync } from "node:fs";
+import {
+  site, routes, routeProjet, ui, accueil, stack, projets, pageProjets,
+  parcours, ancres, competences, formations, experiences, contact, mentions,
+} from "./donnees.mjs";
+import { page, icones, tags, surtitre, apparition } from "./gabarits.mjs";
+
+const autreLangue = (lang) => (lang === "fr" ? "en" : "fr");
+
+// ---------- Composants propres aux projets ----------
+
+function couverture(p, { chargement = "lazy" } = {}) {
+  if (p.image) {
+    const { src, largeur, hauteur, ajuste } = p.image;
+    return `<div class="couverture couverture--${ajuste}">
+          <img src="${src}" width="${largeur}" height="${hauteur}" alt="" loading="${chargement}" decoding="async">
+        </div>`;
+  }
+  // Pas de capture pour ce projet : une couverture graphique en CSS
+  return `<div class="couverture couverture--nuit" aria-hidden="true">
+          <span class="couverture__etoiles"></span>
+          <span class="couverture__texte">Nuit de l'Info<strong>2025</strong></span>
+        </div>`;
+}
+
+function carteProjet(p, lang, i) {
+  const c = p[lang];
+  const t = ui[lang];
+  return `<li class="carte-projet" ${apparition(i)}>
+        ${couverture(p)}
+        <div class="carte-projet__corps">
+          <p class="carte-projet__type">${c.type} <span aria-hidden="true">·</span> ${c.date}</p>
+          <h3><a class="lien-etendu" href="${routeProjet(p.slug, lang)}">${c.titreCourt}</a></h3>
+          <p>${c.chapo}</p>
+          ${tags(p.tags.slice(0, 4), t.technos)}
+          <span class="carte-projet__suite" aria-hidden="true">${t.lireEtude} ${icones.fleche}</span>
+        </div>
+      </li>`;
+}
+
+// En-tête commun aux pages intérieures
+function entetePage({ surtitre: st, h1, intro = "", classe = "" }) {
+  return `<section class="entete-page ${classe}">
+      <div class="entete-page__fond" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div ${apparition()}>${surtitre(st)}</div>
+        <h1 ${apparition(1)}>${h1}</h1>
+        ${intro ? `<div class="entete-page__intro" ${apparition(2)}>${intro}</div>` : ""}
+      </div>
+    </section>`;
+}
+
+// ---------- Accueil ----------
+
+export function pageAccueil(lang) {
+  const a = accueil[lang];
+  const t = ui[lang];
+  const jsonld = `
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Lucie Valette",
+    jobTitle: lang === "fr" ? "Développeuse web full-stack" : "Full-stack web developer",
+    email: `mailto:${site.email}`,
+    url: `${site.url}/`,
+    image: `${site.url}${site.photo}`,
+    address: { "@type": "PostalAddress", addressLocality: "Montpellier", addressCountry: "FR" },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "IUT de Montpellier" },
+      { "@type": "CollegeOrUniversity", name: "IUT d'Aix-Marseille, site d'Arles" },
+    ],
+    knowsLanguage: ["fr", "en"],
+    sameAs: [site.linkedin, site.github],
+  })}
+  </script>`;
+
+  const rubanTags = stack.map((s) => `<li>${s}</li>`).join("");
+
+  const contenu = `
+    <section class="hero">
+      <div class="hero__fond" aria-hidden="true">
+        <span class="halo halo--1"></span><span class="halo halo--2"></span><span class="halo halo--3"></span>
+        <span class="grille-fond"></span>
+      </div>
+      <div class="conteneur hero__grille">
+        <div class="hero__texte">
+          <p class="pastille" ${apparition()}><span class="pastille__point" aria-hidden="true"></span>${a.statut}</p>
+          <h1 class="hero__nom" ${apparition(1)}>Lucie <span>Valette</span></h1>
+          <p class="hero__role" ${apparition(2)}>${a.role}</p>
+          <p class="hero__intro" ${apparition(3)}>${a.intro}</p>
+          <div class="hero__actions" ${apparition(4)}>
+            <a class="bouton" href="${routes.projets[lang]}">${t.voirProjets} ${icones.fleche}</a>
+            <a class="bouton bouton--clair" href="${site.cv}" download>${icones.telecharger} ${t.cvLong}</a>
+          </div>
+          <ul class="hero__liens" ${apparition(5)}>
+            <li><a href="mailto:${site.email}">${icones.mail}<span>${site.email}</span></a></li>
+            <li><a href="${site.linkedin}">${icones.personne}<span>LinkedIn</span></a></li>
+            <li><a href="${site.github}">${icones.code}<span>GitHub</span></a></li>
+          </ul>
+        </div>
+        <div class="hero__visuel" ${apparition(2)}>
+          <div class="portrait">
+            <img src="${site.photo}" alt="${a.photoAlt}" width="800" height="1000" fetchpriority="high">
+          </div>
+          <ul class="flottants" aria-hidden="true">
+            <li class="flottant flottant--1">PHP</li>
+            <li class="flottant flottant--2">Docker</li>
+            <li class="flottant flottant--3">Vue.js</li>
+            <li class="flottant flottant--4">GitLab CI</li>
+          </ul>
+        </div>
+      </div>
+      <a class="hero__defiler" href="#apercu" aria-hidden="true" tabindex="-1">${icones.bas}<span>${t.defiler}</span></a>
+    </section>
+
+    <section class="faits" id="apercu" aria-label="${lang === "fr" ? "En bref" : "At a glance"}">
+      <dl class="conteneur faits__grille">
+        ${a.faits.map((f, i) => `<div class="fait" ${apparition(i)}><dt>${f.titre}</dt><dd>${f.texte}</dd></div>`).join("\n        ")}
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="projets-titre">
+      <div class="conteneur">
+        <div class="section__tete">
+          <div ${apparition()}>
+            ${surtitre(a.projetsSurtitre)}
+            <h2 class="section__titre" id="projets-titre">${a.projetsTitre}</h2>
+            <p class="section__intro">${a.projetsIntro}</p>
+          </div>
+          <a class="lien-fleche" href="${routes.projets[lang]}" ${apparition(1)}>${t.tousProjets} ${icones.fleche}</a>
+        </div>
+        <ul class="grille-projets">
+      ${projets.map((p, i) => carteProjet(p, lang, i)).join("\n      ")}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--teinte section--stack" aria-labelledby="stack-titre">
+      <div class="conteneur" ${apparition()}>
+        ${surtitre(a.stackSurtitre)}
+        <h2 class="section__titre" id="stack-titre">${a.stackTitre}</h2>
+      </div>
+      <div class="ruban" ${apparition(1)}>
+        <ul class="ruban__piste">${rubanTags}</ul>
+        <ul class="ruban__piste" aria-hidden="true">${rubanTags}</ul>
+      </div>
+      <div class="conteneur">
+        <a class="lien-fleche" href="${routes.parcours[lang]}#${ancres[lang].competences}">${parcours[lang].competences} ${icones.fleche}</a>
+      </div>
+    </section>
+
+    <section class="appel" aria-labelledby="appel-titre">
+      <div class="conteneur appel__grille" ${apparition()}>
+        <div>
+          <h2 id="appel-titre">${a.appelTitre}</h2>
+          <p>${a.appelTexte}</p>
+        </div>
+        <div class="appel__actions">
+          <a class="bouton bouton--inverse" href="${routes.contact[lang]}">${a.appelBouton} ${icones.fleche}</a>
+          <a class="appel__mail" href="mailto:${site.email}">${site.email}</a>
+        </div>
+      </div>
+    </section>`;
+
+  return page({
+    lang,
+    cle: "accueil",
+    titre: a.titre,
+    description: a.description,
+    chemin: routes.accueil[lang],
+    alternatif: routes.accueil[autreLangue(lang)],
+    contenu,
+    jsonld,
+  });
+}
+
+// ---------- Liste des projets ----------
+
+export function pageProjetsListe(lang) {
+  const p = pageProjets[lang];
+  const t = ui[lang];
+  const lignes = projets
+    .map((pr, i) => {
+      const c = pr[lang];
+      const points = c.points.length
+        ? `<ul class="faits-liste">${c.points.map((x) => `<li>${x}</li>`).join("")}</ul>`
+        : "";
+      return `<article class="projet-ligne${i % 2 ? " projet-ligne--inverse" : ""}" ${apparition()}>
+          <a class="projet-ligne__visuel" href="${routeProjet(pr.slug, lang)}" tabindex="-1" aria-hidden="true">
+            ${couverture(pr, { chargement: i === 0 ? "eager" : "lazy" })}
+          </a>
+          <div class="projet-ligne__texte">
+            <p class="carte-projet__type">${c.type} <span aria-hidden="true">·</span> ${c.date}</p>
+            <h2><a href="${routeProjet(pr.slug, lang)}">${c.titre}</a></h2>
+            <p class="projet-ligne__role">${c.role}</p>
+            <p>${c.resume}</p>
+            ${points}
+            ${tags(pr.tags, t.technos)}
+            <a class="bouton" href="${routeProjet(pr.slug, lang)}">${t.lireEtude}<span class="sr-only"> : ${c.titreCourt}</span> ${icones.fleche}</a>
+          </div>
+        </article>`;
+    })
+    .join("\n        ");
+
+  const contenu = `
+    ${entetePage({ surtitre: p.surtitre, h1: p.h1, intro: `<p>${p.intro}</p>` })}
+    <section class="section section--serree">
+      <div class="conteneur liste-projets">
+        ${lignes}
+      </div>
+    </section>`;
+
+  return page({
+    lang,
+    cle: "projets",
+    titre: p.titre,
+    description: p.description,
+    chemin: routes.projets[lang],
+    alternatif: routes.projets[autreLangue(lang)],
+    contenu,
+  });
+}
+
+// ---------- Étude de cas ----------
+
+export function pageEtude(pr, lang) {
+  const c = pr[lang];
+  const t = ui[lang];
+  const index = projets.indexOf(pr);
+  const precedent = projets[index - 1];
+  const suivant = projets[index + 1];
+  const corps = readFileSync(new URL(`./etudes-de-cas/${pr.slug}.${lang}.html`, import.meta.url), "utf8");
+
+  const lienVoisin = (voisin, sens) => {
+    if (!voisin) return `<span></span>`;
+    const libelle = sens === "precedent" ? t.precedent : t.suivant;
+    return `<a class="voisin voisin--${sens}" href="${routeProjet(voisin.slug, lang)}">
+          <span class="voisin__sens">${sens === "precedent" ? icones.flecheGauche : ""}${libelle}${sens === "suivant" ? icones.fleche : ""}</span>
+          <span class="voisin__titre">${voisin[lang].titreCourt}</span>
+        </a>`;
+  };
+
+  const contenu = `
+    <article class="etude">
+      <header class="entete-page entete-page--etude">
+        <div class="entete-page__fond" aria-hidden="true"></div>
+        <div class="conteneur">
+          <a class="retour" href="${routes.projets[lang]}" ${apparition()}>${icones.flecheGauche} ${t.retourProjets}</a>
+          <p class="surtitre" ${apparition()}>${c.type} <span aria-hidden="true">·</span> ${c.date}</p>
+          <h1 ${apparition(1)}>${c.titre}</h1>
+          <p class="entete-page__chapo" ${apparition(2)}>${c.chapo}</p>
+          <div ${apparition(3)}>${tags(pr.tags, t.technos)}</div>
+        </div>
+      </header>
+
+      <div class="conteneur etude__grille">
+        <aside class="etude__aside" aria-label="${t.enBref}">
+          <div class="carte-meta" ${apparition()}>
+            <p class="carte-meta__titre">${t.enBref}</p>
+            <dl>
+              ${c.meta.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join("\n              ")}
+            </dl>
+          </div>
+        </aside>
+        <div class="etude__corps prose">
+${corps}
+        </div>
+      </div>
+
+      <nav class="conteneur etude__nav" aria-label="${lang === "fr" ? "Autres projets" : "Other projects"}">
+        ${lienVoisin(precedent, "precedent")}
+        ${lienVoisin(suivant, "suivant")}
+      </nav>
+    </article>`;
+
+  return page({
+    lang,
+    cle: "projets",
+    sousPage: true,
+    titre: c.titrePage,
+    description: c.description,
+    chemin: routeProjet(pr.slug, lang),
+    alternatif: routeProjet(pr.slug, autreLangue(lang)),
+    contenu,
+  });
+}
+
+// ---------- Parcours ----------
+
+export function pageParcours(lang) {
+  const p = parcours[lang];
+  const t = ui[lang];
+  const a = ancres[lang];
+
+  const frise = projets
+    .map((pr, i) => {
+      const c = pr[lang];
+      const e = experiences[lang][pr.slug];
+      const points = c.points.length
+        ? `<ul class="faits-liste">${c.points.map((x) => `<li>${x}</li>`).join("")}</ul>`
+        : "";
+      return `<li class="frise__element${i === 0 ? " frise__element--vedette" : ""}" ${apparition()}>
+            <p class="frise__date">${c.date}</p>
+            <div class="frise__carte">
+              <p class="frise__type">${c.type}</p>
+              <h3>${e.poste}</h3>
+              <p class="frise__lieu">${e.lieu}</p>
+              <p>${c.resume}</p>
+              ${points}
+              ${tags(pr.tags, t.technos)}
+              <a class="lien-fleche" href="${routeProjet(pr.slug, lang)}">${t.lireEtude}<span class="sr-only"> : ${c.titreCourt}</span> ${icones.fleche}</a>
+            </div>
+          </li>`;
+    })
+    .join("\n          ");
+
+  const cartesCompetences = competences[lang]
+    .map(
+      (g, i) => `<div class="competence${g.vedette ? " competence--vedette" : ""}" ${apparition(i % 2)}>
+            <dt>${g.titre}</dt>
+            <dd>
+              ${tags(g.tags)}
+              <p>${g.texte}</p>
+            </dd>
+          </div>`
+    )
+    .join("\n          ");
+
+  const friseFormations = formations[lang]
+    .map(
+      (f) => `<li class="frise__element${f.actuelle ? " frise__element--actuelle" : ""}" ${apparition()}>
+            <p class="frise__date">${f.date}</p>
+            <div class="frise__carte frise__carte--simple">
+              <h3>${f.titre}</h3>
+              <p class="frise__lieu">${f.lieu}</p>
+              <p>${f.texte}</p>
+            </div>
+          </li>`
+    )
+    .join("\n          ");
+
+  const sousNav = [
+    [a.experiences, p.experiences],
+    [a.competences, p.competences],
+    [a.formations, p.formations],
+    [a.horsEcran, p.horsEcran],
+  ];
+
+  const contenu = `
+    ${entetePage({
+      surtitre: p.surtitre,
+      h1: p.h1,
+      intro: p.intro.map((x) => `<p>${x}</p>`).join(""),
+      classe: "entete-page--large",
+    })}
+
+    <div class="conteneur parcours">
+      <nav class="sous-nav" aria-label="${p.sousNav}" data-sous-nav>
+        <p class="sous-nav__titre" aria-hidden="true">${p.sousNav}</p>
+        <ul>
+          ${sousNav.map(([id, lib]) => `<li><a href="#${id}">${lib}</a></li>`).join("\n          ")}
+        </ul>
+      </nav>
+
+      <div class="parcours__contenu">
+        <section class="bloc" id="${a.experiences}" aria-labelledby="${a.experiences}-titre">
+          <h2 class="section__titre" id="${a.experiences}-titre" ${apparition()}>${p.experiences}</h2>
+          <ol class="frise">
+          ${frise}
+          </ol>
+        </section>
+
+        <section class="bloc" id="${a.competences}" aria-labelledby="${a.competences}-titre">
+          <h2 class="section__titre" id="${a.competences}-titre" ${apparition()}>${p.competences}</h2>
+          <dl class="competences">
+          ${cartesCompetences}
+          </dl>
+          <p class="langues" ${apparition()}>${p.langues}</p>
+        </section>
+
+        <section class="bloc" id="${a.formations}" aria-labelledby="${a.formations}-titre">
+          <h2 class="section__titre" id="${a.formations}-titre" ${apparition()}>${p.formations}</h2>
+          ${p.introFormations ? `<p class="section__intro" ${apparition()}>${p.introFormations}</p>` : ""}
+          <ol class="frise frise--compacte">
+          ${friseFormations}
+          </ol>
+        </section>
+
+        <section class="bloc" id="${a.horsEcran}" aria-labelledby="${a.horsEcran}-titre">
+          <div class="hors-ecran" ${apparition()}>
+            <h2 class="section__titre" id="${a.horsEcran}-titre">${p.horsEcran}</h2>
+            <p>${p.horsEcranTexte}</p>
+          </div>
+        </section>
+      </div>
+    </div>`;
+
+  return page({
+    lang,
+    cle: "parcours",
+    titre: p.titre,
+    description: p.description,
+    chemin: routes.parcours[lang],
+    alternatif: routes.parcours[autreLangue(lang)],
+    contenu,
+  });
+}
+
+// ---------- Contact ----------
+
+export function pageContact(lang) {
+  const c = contact[lang];
+  const t = ui[lang];
+
+  const contenu = `
+    <section class="entete-page entete-page--contact">
+      <div class="entete-page__fond" aria-hidden="true"></div>
+      <div class="conteneur contact__grille">
+        <div class="contact__texte">
+          <div ${apparition()}>${surtitre(c.surtitre)}</div>
+          <h1 ${apparition(1)}>${c.h1}</h1>
+          <p class="entete-page__intro" ${apparition(2)}>${c.intro}</p>
+          <div class="contact__mail" ${apparition(3)}>
+            <a href="mailto:${site.email}">${icones.mail}<span>${site.email}</span></a>
+            <button class="bouton bouton--clair copie" type="button" hidden
+              data-copie="${site.email}" data-ok="${t.copie}" data-echec="${t.copieEchec}">${icones.copier} ${t.copier}</button>
+          </div>
+          <p class="copie__retour" aria-live="polite"></p>
+        </div>
+        <div class="carte-meta carte-meta--contact" ${apparition(2)}>
+          <h2 class="carte-meta__titre">${c.detailsTitre}</h2>
+          <dl>
+            ${c.details.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join("\n            ")}
+          </dl>
+          <p class="pastille pastille--carte"><span class="pastille__point" aria-hidden="true"></span>${accueil[lang].statut}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--serree" aria-labelledby="ailleurs-titre">
+      <div class="conteneur">
+        <h2 class="section__titre" id="ailleurs-titre" ${apparition()}>${c.liensTitre}</h2>
+        <ul class="tuiles">
+          <li ${apparition(0)}><a class="tuile" href="${site.linkedin}">${icones.personne}<span class="tuile__titre">LinkedIn</span><span class="tuile__texte">${c.liens.linkedin}</span>${icones.externe}</a></li>
+          <li ${apparition(1)}><a class="tuile" href="${site.github}">${icones.code}<span class="tuile__titre">GitHub</span><span class="tuile__texte">${c.liens.github}</span>${icones.externe}</a></li>
+          <li ${apparition(2)}><a class="tuile" href="${site.cv}" download>${icones.document}<span class="tuile__titre">${t.cv}</span><span class="tuile__texte">${c.liens.cv}</span>${icones.telecharger}</a></li>
+        </ul>
+      </div>
+    </section>`;
+
+  return page({
+    lang,
+    cle: "contact",
+    titre: c.titre,
+    description: c.description,
+    chemin: routes.contact[lang],
+    alternatif: routes.contact[autreLangue(lang)],
+    contenu,
+  });
+}
+
+// ---------- Mentions légales ----------
+
+export function pageMentions(lang) {
+  const m = mentions[lang];
+  const contenu = `
+    ${entetePage({ surtitre: "Lucie Valette", h1: m.h1 })}
+    <section class="section section--serree">
+      <div class="conteneur">
+        <div class="prose prose--seule">${m.corps}
+        </div>
+      </div>
+    </section>`;
+  return page({
+    lang,
+    cle: "mentions",
+    titre: m.titre,
+    description: m.description,
+    chemin: routes.mentions[lang],
+    alternatif: routes.mentions[autreLangue(lang)],
+    contenu,
+  });
+}
+
+// ---------- Page 404 ----------
+
+export function page404() {
+  const contenu = `
+    <section class="entete-page entete-page--404">
+      <div class="entete-page__fond" aria-hidden="true"></div>
+      <div class="conteneur">
+        <p class="code-erreur" aria-hidden="true">404</p>
+        <h1>Cette page n'existe pas</h1>
+        <div class="entete-page__intro">
+          <p>L'adresse a peut-être changé. Le site est maintenant découpé en pages : <a href="/projets/">projets</a>, <a href="/parcours/">parcours</a> et <a href="/contact/">contact</a>.</p>
+        </div>
+        <div lang="en" class="entete-page__intro">
+          <h2>This page doesn't exist</h2>
+          <p>The address may have changed. Head back to the <a href="/en/">English home page</a>.</p>
+        </div>
+        <p><a class="bouton" href="/">Retour à l'accueil ${icones.fleche}</a></p>
+      </div>
+    </section>`;
+  return page({
+    lang: "fr",
+    cle: "",
+    titre: "Page introuvable | Lucie Valette",
+    description: "Cette page n'existe pas.",
+    chemin: "/404.html",
+    alternatif: "/en/",
+    contenu,
+    robots: "noindex",
+  });
+}

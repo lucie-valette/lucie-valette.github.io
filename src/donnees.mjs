@@ -1,0 +1,548 @@
+// Tout le contenu du site, en français et en anglais.
+// Pour modifier un texte, c'est ici (ou dans src/etudes-de-cas/ pour le corps des études de cas).
+
+export const site = {
+  url: "https://lucie-valette.github.io",
+  nom: "Lucie Valette",
+  email: "lucievalette16@gmail.com",
+  linkedin: "https://www.linkedin.com/in/lucie-valette-dev",
+  github: "https://github.com/lucie-valette",
+  depot: "https://github.com/lucie-valette/lucie-valette.github.io",
+  cv: "/fichiers/CV_Lucie_Valette.pdf",
+  photo: "/fichiers/photo.jpg",
+};
+
+// Adresse de chaque page dans les deux langues
+export const routes = {
+  accueil: { fr: "/", en: "/en/" },
+  projets: { fr: "/projets/", en: "/en/projects/" },
+  parcours: { fr: "/parcours/", en: "/en/background/" },
+  contact: { fr: "/contact/", en: "/en/contact/" },
+  mentions: { fr: "/mentions-legales/", en: "/en/legal-notice/" },
+};
+
+export const routeProjet = (slug, lang) =>
+  lang === "fr" ? `/projets/${slug}/` : `/en/projects/${slug}/`;
+
+// Textes de l'interface
+export const ui = {
+  fr: {
+    locale: "fr_FR",
+    evitement: "Aller au contenu",
+    menu: "Menu",
+    menuPrincipal: "Navigation principale",
+    langue: "Langue du site",
+    langueActuelle: "FR",
+    langueAutre: "EN",
+    langueAutreLibelle: "English version",
+    nav: { accueil: "Accueil", projets: "Projets", parcours: "Parcours", contact: "Contact" },
+    cv: "CV",
+    cvLong: "Télécharger mon CV",
+    cvPdf: "CV (PDF)",
+    voirProjets: "Voir mes projets",
+    tousProjets: "Tous les projets",
+    lireEtude: "Lire l'étude de cas",
+    retourProjets: "Tous les projets",
+    precedent: "Projet précédent",
+    suivant: "Projet suivant",
+    enBref: "En bref",
+    copier: "Copier l'adresse",
+    copie: "Adresse copiée.",
+    copieEchec: "La copie n'a pas fonctionné, sélectionnez l'adresse à la main.",
+    mentions: "Mentions légales",
+    codeSource: "Code source",
+    piedTitre: "Développeuse web full-stack, en route vers le DevOps.",
+    piedNav: "Pages",
+    piedLiens: "Ailleurs",
+    technos: "Technologies",
+    defiler: "Défiler",
+  },
+  en: {
+    locale: "en_GB",
+    evitement: "Skip to content",
+    menu: "Menu",
+    menuPrincipal: "Main navigation",
+    langue: "Site language",
+    langueActuelle: "EN",
+    langueAutre: "FR",
+    langueAutreLibelle: "version française",
+    nav: { accueil: "Home", projets: "Projects", parcours: "Background", contact: "Contact" },
+    cv: "CV",
+    cvLong: "Download my CV",
+    cvPdf: "CV (PDF, in French)",
+    voirProjets: "See my projects",
+    tousProjets: "All projects",
+    lireEtude: "Read the case study",
+    retourProjets: "All projects",
+    precedent: "Previous project",
+    suivant: "Next project",
+    enBref: "At a glance",
+    copier: "Copy address",
+    copie: "Address copied.",
+    copieEchec: "Copying didn't work, please select the address by hand.",
+    mentions: "Legal notice",
+    codeSource: "Source code",
+    piedTitre: "Full-stack web developer, heading towards DevOps.",
+    piedNav: "Pages",
+    piedLiens: "Elsewhere",
+    technos: "Technologies",
+    defiler: "Scroll",
+  },
+};
+
+// ---------- Accueil ----------
+
+export const accueil = {
+  fr: {
+    titre: "Lucie Valette, développeuse web full-stack en recherche d'alternance",
+    description:
+      "Étudiante en 3e année de BUT Informatique à Montpellier, je cherche une alternance en développement web avec une ouverture vers le DevOps. Stage à l'IMAG, Nuit de l'Info, projets PHP et Vue.js.",
+    statut: "Disponible dès maintenant pour une alternance",
+    role: "Développeuse web <em>full-stack</em>, en route vers le DevOps.",
+    intro:
+      "En 3<sup>e</sup> année de BUT Informatique à Montpellier. Ce printemps, j'ai repris seule l'outil de gestion des séminaires d'un laboratoire de mathématiques du CNRS et de l'Université de Montpellier, de la base de données jusqu'à l'export iCal.",
+    photoAlt: "Photo de Lucie Valette",
+    faits: [
+      { titre: "Rythme", texte: "2 semaines en entreprise, 2 semaines à l'IUT" },
+      { titre: "Lieux", texte: "Montpellier, Arles ou Avignon" },
+      { titre: "Objectif", texte: "Développement web, puis DevOps" },
+      { titre: "Langues", texte: "Français natif, anglais B2" },
+    ],
+    projetsSurtitre: "Projets",
+    projetsTitre: "Ce sur quoi j'ai travaillé",
+    projetsIntro: "Un stage, une compétition d'une nuit et un projet d'équipe en Scrum. Chaque projet a son étude de cas.",
+    stackSurtitre: "Outils",
+    stackTitre: "Ce que j'utilise",
+    appelTitre: "Vous cherchez une alternante en développement web ?",
+    appelTexte: "Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
+    appelBouton: "Me contacter",
+  },
+  en: {
+    titre: "Lucie Valette, full-stack web developer looking for a work-study position",
+    description:
+      "Third-year computer science student (BUT Informatique) in Montpellier, France, looking for a work-study position in web development, moving towards DevOps.",
+    statut: "Available now for a work-study position",
+    role: "<em>Full-stack</em> web developer, heading towards DevOps.",
+    intro:
+      "Third-year computer science student in Montpellier, France. Last spring I rebuilt, on my own, the seminar management tool of a mathematics research lab run by the CNRS and the University of Montpellier, from the database to the iCal export.",
+    photoAlt: "Photo of Lucie Valette",
+    faits: [
+      { titre: "Schedule", texte: "2 weeks at work, 2 weeks at university" },
+      { titre: "Location", texte: "Montpellier, Arles or Avignon (France)" },
+      { titre: "Goal", texte: "Web development, then DevOps" },
+      { titre: "Languages", texte: "French (native), English (B2)" },
+    ],
+    projetsSurtitre: "Projects",
+    projetsTitre: "What I've worked on",
+    projetsIntro: "An internship, an overnight competition and a Scrum team project. Each one has its own case study.",
+    stackSurtitre: "Tools",
+    stackTitre: "What I use",
+    appelTitre: "Looking for a work-study web developer?",
+    appelTexte: "I can start now. Email is the easiest way to reach me.",
+    appelBouton: "Get in touch",
+  },
+};
+
+export const stack = [
+  "PHP", "JavaScript", "Vue.js", "Alpine.js", "Tailwind CSS", "Flight PHP", "Symfony",
+  "MySQL", "PostgreSQL", "MariaDB", "Docker", "Docker Compose", "GitLab CI",
+  "GitHub Actions", "Git", "Linux", "PHPUnit", "Java", "Python", "C++",
+];
+
+// ---------- Projets ----------
+
+export const projets = [
+  {
+    slug: "imag",
+    image: { src: "/assets/img/imag-cas-utilisation.webp", largeur: 610, hauteur: 750, ajuste: "contain" },
+    tags: ["PHP", "Flight PHP", "Alpine.js", "Tailwind CSS", "MariaDB", "CAS"],
+    fr: {
+      type: "Stage de BUT 2",
+      date: "avril à juin 2026",
+      titre: "Refonte de l'outil de gestion des séminaires de l'IMAG",
+      titreCourt: "Outil de gestion des séminaires de l'IMAG",
+      titrePage: "Refonte de l'outil de gestion des séminaires de l'IMAG | Lucie Valette",
+      description:
+        "Étude de cas de mon stage de BUT 2 à l'IMAG : reprise d'un module WordPress en PHP avec Flight PHP, Alpine.js et Tailwind CSS, connexion CAS, exports iCal et PDF.",
+      chapo:
+        "Un module vieillissant, greffé sur WordPress, que j'ai repris seule pour en faire un outil plus simple à maintenir et à utiliser.",
+      resume:
+        "Seule sur le projet, j'ai refait en PHP le module qui gère les séminaires du laboratoire. L'ancienne version tournait dans WordPress et mélangeait le code métier avec l'affichage.",
+      points: [
+        "Environ 40 % des colonnes de la base n'avaient plus d'usage : je les ai identifiées puis supprimées.",
+        "Nouvelle architecture MVC avec Flight PHP, Alpine.js et Tailwind CSS, sans étape de build.",
+        "Connexion par le CAS de l'université, suivi de l'état des séances, exports iCal et PDF.",
+        "Livré sur un serveur de test de l'université, en vue d'une mise en production.",
+      ],
+      role: "Développeuse full-stack, seule",
+      meta: [
+        ["Organisme", "Institut Montpelliérain Alexander Grothendieck, Montpellier"],
+        ["Mon rôle", "Développeuse full-stack, seule sur le projet, suivie par mon maître de stage"],
+        ["Technologies", "PHP, Flight PHP, Alpine.js, Tailwind CSS, MariaDB, Apache, CAS"],
+        ["Accès", "Réservé au personnel du laboratoire, pas de démo publique"],
+      ],
+    },
+    en: {
+      type: "Second-year internship",
+      date: "April to June 2026",
+      titre: "Rebuilding IMAG's seminar management tool",
+      titreCourt: "IMAG's seminar management tool",
+      titrePage: "Rebuilding IMAG's seminar management tool | Lucie Valette",
+      description:
+        "Case study of my internship at IMAG, a maths research lab in Montpellier: a WordPress module rebuilt in PHP with Flight PHP, Alpine.js and Tailwind CSS, CAS login, iCal and PDF exports.",
+      chapo:
+        "An ageing module bolted onto WordPress, which I took over on my own and turned into a tool that is easier to maintain and to use.",
+      resume:
+        "Working alone on the project, I rebuilt the lab's seminar management module in PHP. The old version ran inside WordPress and mixed business logic with display code.",
+      points: [
+        "About 40% of the database columns were no longer used. I traced them and removed them.",
+        "New MVC architecture with Flight PHP, Alpine.js and Tailwind CSS, with no build step.",
+        "Login through the university's CAS, session status tracking, iCal and PDF exports.",
+        "Delivered on a university test server, ready to go into production.",
+      ],
+      role: "Full-stack developer, working alone",
+      meta: [
+        ["Organisation", "Institut Montpelliérain Alexander Grothendieck, Montpellier"],
+        ["My role", "Full-stack developer, working alone, supervised by my internship tutor"],
+        ["Technologies", "PHP, Flight PHP, Alpine.js, Tailwind CSS, MariaDB, Apache, CAS"],
+        ["Access", "Lab staff only, so there is no public demo"],
+      ],
+    },
+  },
+  {
+    slug: "nuit-de-l-info",
+    image: null,
+    tags: ["Vue.js", "JavaScript", "Git"],
+    fr: {
+      type: "Compétition nationale",
+      date: "décembre 2025",
+      titre: "Nuit de l'Info 2025 : un escape game avec deux IA",
+      titreCourt: "Nuit de l'Info 2025",
+      titrePage: "Nuit de l'Info 2025 : un escape game avec deux IA | Lucie Valette",
+      description:
+        "Ma participation à la Nuit de l'Info 2025 : un site en Vue.js autour de la démarche NIRD, avec un escape game où le joueur sert d'intermédiaire entre deux IA.",
+      chapo:
+        "Une nuit, une équipe de cinq, et un jeu qui pose une question simple : avec quelle IA préférez-vous parler, et combien consomme-t-elle ?",
+      resume:
+        "Une nuit pour construire un site qui fasse connaître la démarche NIRD (numérique inclusif, responsable et durable). J'ai proposé de faire la page du jeu en Vue.js, j'ai posé la base du site et j'ai testé l'escape game.",
+      points: [],
+      role: "Développeuse, équipe de 5",
+      meta: [
+        ["Événement", "Nuit de l'Info, compétition nationale qui dure une nuit"],
+        ["Mon rôle", "Développeuse, équipe de 5"],
+        ["Technologies", "Vue.js, JavaScript, Git"],
+        ["Site", `<a href="https://site-ndi-2025.fly.dev/">site-ndi-2025.fly.dev</a> (plus maintenu)`],
+      ],
+    },
+    en: {
+      type: "National competition",
+      date: "December 2025",
+      titre: "Nuit de l'Info 2025: an escape game with two AIs",
+      titreCourt: "Nuit de l'Info 2025",
+      titrePage: "Nuit de l'Info 2025: an escape game with two AIs | Lucie Valette",
+      description:
+        "My part in the Nuit de l'Info 2025, a French overnight coding competition: a Vue.js site about the NIRD initiative, with an escape game where the player relays messages between two AIs.",
+      chapo:
+        "One night, a team of five, and a game that asks a simple question: which AI did you prefer talking to, and how much energy does it use?",
+      resume:
+        "One night to build a website promoting NIRD, a French initiative for inclusive, responsible and sustainable digital tools in schools. I suggested building the game page in Vue.js, set up the base of the site and tested the escape game.",
+      points: [],
+      role: "Developer, team of 5",
+      meta: [
+        ["Event", "Nuit de l'Info, a French national coding competition that lasts one night"],
+        ["My role", "Developer, team of 5"],
+        ["Technologies", "Vue.js, JavaScript, Git"],
+        ["Website", `<a href="https://site-ndi-2025.fly.dev/">site-ndi-2025.fly.dev</a> (no longer maintained, in French)`],
+      ],
+    },
+  },
+  {
+    slug: "botup",
+    image: { src: "/assets/img/botup-question.webp", largeur: 1200, hauteur: 682, ajuste: "cover" },
+    tags: ["PHP", "SQL", "JavaScript", "Tailwind CSS", "Scrum"],
+    fr: {
+      type: "Projet de BUT 2",
+      date: "septembre à décembre 2025",
+      titre: "BotUp, une plateforme de scrutins en ligne",
+      titreCourt: "BotUp, plateforme de scrutins",
+      titrePage: "BotUp, plateforme de scrutins en ligne | Lucie Valette",
+      description:
+        "Projet de BUT 2 en équipe de 4 : une plateforme de démocratie participative en PHP et SQL, développée en Scrum. J'étais Product Owner et développeuse.",
+      chapo:
+        "Un projet d'équipe en Scrum où j'avais deux casquettes : Product Owner face au client, et développeuse dans l'équipe.",
+      resume:
+        "Un organisateur pose une question, des équipes écrivent des propositions, puis tout le monde vote. En plus du code, je tenais le backlog et je fixais les priorités de chaque sprint avec notre client, un enseignant.",
+      points: [],
+      role: "Product Owner et développeuse, équipe de 4",
+      meta: [
+        ["Cadre", "SAÉ de BUT 2, IUT de Montpellier"],
+        ["Mon rôle", "Product Owner et développeuse, équipe de 4"],
+        ["Technologies", "PHP, SQL, JavaScript, Tailwind CSS"],
+        ["Accès", "Plus en ligne : les bases de l'université sont effacées chaque année"],
+      ],
+    },
+    en: {
+      type: "Second-year project",
+      date: "September to December 2025",
+      titre: "BotUp, an online voting platform",
+      titreCourt: "BotUp, an online voting platform",
+      titrePage: "BotUp, an online voting platform | Lucie Valette",
+      description:
+        "Second-year team project: a participatory democracy platform in PHP and SQL, built with Scrum. I was the Product Owner and one of the developers.",
+      chapo:
+        "A Scrum team project where I had two hats: Product Owner facing the client, and developer within the team.",
+      resume:
+        "An organiser asks a question, teams write proposals, then everyone votes. Besides writing code, I kept the backlog and set the priorities of each sprint with our client, one of our teachers.",
+      points: [],
+      role: "Product Owner and developer, team of 4",
+      meta: [
+        ["Setting", "Second-year team project, IUT de Montpellier"],
+        ["My role", "Product Owner and developer, team of 4"],
+        ["Technologies", "PHP, SQL, JavaScript, Tailwind CSS"],
+        ["Access", "Offline: the university wipes its databases every year"],
+      ],
+    },
+  },
+];
+
+export const pageProjets = {
+  fr: {
+    titre: "Projets | Lucie Valette",
+    description: "Mes projets en détail : stage à l'IMAG, Nuit de l'Info 2025 et BotUp, avec une étude de cas pour chacun.",
+    surtitre: "Projets",
+    h1: "Des projets concrets, racontés en détail",
+    intro: "Pour chacun : le contexte, mes choix techniques, les problèmes rencontrés et ce que je ferais autrement.",
+  },
+  en: {
+    titre: "Projects | Lucie Valette",
+    description: "My projects in detail: internship at IMAG, Nuit de l'Info 2025 and BotUp, each with a case study.",
+    surtitre: "Projects",
+    h1: "Real projects, told in detail",
+    intro: "For each one: the context, my technical choices, the problems I ran into and what I would do differently.",
+  },
+};
+
+// ---------- Parcours ----------
+
+export const parcours = {
+  fr: {
+    titre: "Parcours | Lucie Valette",
+    description: "Expériences, compétences et formations de Lucie Valette, étudiante en BUT Informatique à Montpellier.",
+    surtitre: "Parcours",
+    h1: "De la biologie au back-end, et bientôt au DevOps",
+    intro: [
+      "J'ai commencé par un an de génie biologique avant de passer à l'informatique. Le travail en laboratoire m'a laissé une habitude : vérifier deux fois avant de valider.",
+      "C'est le back-end qui m'a fait rester, le moment où l'on décide comment ranger les données et comment l'application va tenir. Maintenant, j'ai envie de comprendre ce qui se passe après le code : le serveur, le déploiement, l'automatisation. C'est pour ça que je vise le DevOps, puis une école d'ingénieurs après le BUT.",
+    ],
+    sousNav: "Sur cette page",
+    experiences: "Expériences",
+    competences: "Compétences",
+    formations: "Formations",
+    horsEcran: "En dehors de l'écran",
+    horsEcranTexte:
+      "J'ai fait seize ans de danse classique et contemporaine, dont une année en danse-études, et j'ai assuré pendant quatre mois le remplacement d'une professeure auprès d'enfants de 3 à 12 ans. J'écris aussi, et je lis beaucoup.",
+    langues: "<strong>Langues :</strong> français (langue maternelle), anglais (niveau B2).",
+    introFormations: "",
+  },
+  en: {
+    titre: "Background | Lucie Valette",
+    description: "Experience, skills and education of Lucie Valette, computer science student in Montpellier, France.",
+    surtitre: "Background",
+    h1: "From biology to back-end, and soon DevOps",
+    intro: [
+      "I started with a year of biological engineering before switching to computer science. Lab work left me with one habit: check twice before signing off.",
+      "Back-end work is what made me stay, the part where you decide how data is stored and how the application will hold up. Now I want to understand what happens after the code: servers, deployment, automation. That's why I'm aiming for DevOps, and an engineering school after my degree.",
+    ],
+    sousNav: "On this page",
+    experiences: "Experience",
+    competences: "Skills",
+    formations: "Education",
+    horsEcran: "Away from the screen",
+    horsEcranTexte:
+      "I danced ballet and contemporary for sixteen years, including a year in a dance-study programme, and I spent four months covering for a teacher with children aged 3 to 12. I also write, and I read a lot.",
+    langues: "<strong>Languages:</strong> French (native), English (B2).",
+    introFormations:
+      "The BUT (Bachelor Universitaire de Technologie) is a three-year French bachelor's degree with a strong practical focus.",
+  },
+};
+
+export const ancres = {
+  fr: { experiences: "experiences", competences: "competences", formations: "formations", horsEcran: "hors-ecran" },
+  en: { experiences: "experience", competences: "skills", formations: "education", horsEcran: "away" },
+};
+
+export const competences = {
+  fr: [
+    {
+      titre: "Langages",
+      tags: ["PHP", "JavaScript", "Java", "Python", "C", "C++", "SQL", "PL/SQL", "Bash", "Assembleur"],
+      texte: "PHP tous les jours pendant le stage et sur BotUp. Java, C et C++ surtout en cours, C++ aussi pour mes projets de première année.",
+    },
+    {
+      titre: "Web",
+      tags: ["HTML", "CSS", "Tailwind CSS", "Alpine.js", "Vue.js", "Symfony", "Flight PHP"],
+      texte: "Flight PHP et Alpine.js à l'IMAG, Vue.js à la Nuit de l'Info. Ce site est généré par un petit script Node.js que j'ai écrit, sans dépendance.",
+    },
+    {
+      titre: "Bases de données",
+      tags: ["MySQL", "PostgreSQL", "Oracle"],
+      texte: "Reprise et simplification d'un schéma existant pendant le stage, procédures stockées en PL/SQL sous Oracle.",
+    },
+    {
+      titre: "DevOps et outils",
+      vedette: true,
+      tags: ["Git", "GitLab CI", "GitHub Actions", "Docker", "Docker Compose", "Linux", "PHPUnit", "Trello"],
+      texte: "J'ai écrit des pipelines GitLab CI et monté avec Docker Compose un serveur web, une base de données et phpMyAdmin qui communiquent entre eux. Ce site est construit et publié par un workflow GitHub Actions. C'est la partie que je veux le plus développer en alternance.",
+    },
+    {
+      titre: "Méthodes",
+      tags: ["Scrum", "UML", "MVC", "SOLID", "RGPD", "RGAA"],
+      texte: "Product Owner sur BotUp. Pendant le stage, j'ai rédigé le cahier des charges à partir de besoins donnés à l'oral et j'ai tenu compte du RGPD et du RGAA.",
+    },
+  ],
+  en: [
+    {
+      titre: "Languages",
+      tags: ["PHP", "JavaScript", "Java", "Python", "C", "C++", "SQL", "PL/SQL", "Bash", "Assembly"],
+      texte: "PHP every day during the internship and on BotUp. Java, C and C++ mostly in class, and C++ for my first-year projects.",
+    },
+    {
+      titre: "Web",
+      tags: ["HTML", "CSS", "Tailwind CSS", "Alpine.js", "Vue.js", "Symfony", "Flight PHP"],
+      texte: "Flight PHP and Alpine.js at IMAG, Vue.js at the Nuit de l'Info. This site is generated by a small dependency-free Node.js script I wrote.",
+    },
+    {
+      titre: "Databases",
+      tags: ["MySQL", "PostgreSQL", "Oracle"],
+      texte: "Reworked and simplified an existing schema during the internship, wrote stored procedures in PL/SQL on Oracle.",
+    },
+    {
+      titre: "DevOps and tools",
+      vedette: true,
+      tags: ["Git", "GitLab CI", "GitHub Actions", "Docker", "Docker Compose", "Linux", "PHPUnit", "Trello"],
+      texte: "I've written GitLab CI pipelines and used Docker Compose to run a web server, a database and phpMyAdmin that talk to each other. This site is built and published by a GitHub Actions workflow. This is the area I most want to grow in during my work-study.",
+    },
+    {
+      titre: "Methods",
+      tags: ["Scrum", "UML", "MVC", "SOLID", "GDPR", "RGAA (French accessibility standard)"],
+      texte: "Product Owner on BotUp. During the internship I turned spoken requirements into written specifications and worked within GDPR and accessibility rules.",
+    },
+  ],
+};
+
+export const formations = {
+  fr: [
+    { date: "2026-2027", titre: "BUT Informatique, 3<sup>e</sup> année", lieu: "IUT de Montpellier", texte: "Parcours Réalisation d'applications : conception, développement, validation (RACDV).", actuelle: true },
+    { date: "2025-2026", titre: "BUT Informatique, 2<sup>e</sup> année", lieu: "IUT de Montpellier", texte: "Parcours RACDV. Projet BotUp, Nuit de l'Info, puis stage à l'IMAG." },
+    { date: "2024-2025", titre: "BUT Informatique, 1<sup>re</sup> année", lieu: "IUT d'Aix-Marseille, site d'Arles", texte: "Programme orienté imagerie. Projets : calcul d'itinéraire avec l'algorithme de Dijkstra (C++ et Qt), agenda en ligne de commande (C++)." },
+    { date: "2023-2024", titre: "BUT Génie biologique, 1<sup>re</sup> année", lieu: "Université d'Avignon", texte: "Parcours Sciences de l'aliment et biotechnologie." },
+    { date: "2023", titre: "Baccalauréat général, avec mention", lieu: "Lycée Alphonse Daudet, Tarascon", texte: "Spécialités mathématiques et SVT." },
+  ],
+  en: [
+    { date: "2026-2027", titre: "BUT in Computer Science, third year", lieu: "IUT de Montpellier", texte: "Application design, development and testing track (RACDV).", actuelle: true },
+    { date: "2025-2026", titre: "BUT in Computer Science, second year", lieu: "IUT de Montpellier", texte: "RACDV track. BotUp project, Nuit de l'Info, then the internship at IMAG." },
+    { date: "2024-2025", titre: "BUT in Computer Science, first year", lieu: "IUT d'Aix-Marseille, Arles campus", texte: "Programme focused on imaging. Projects: route planning with Dijkstra's algorithm (C++ and Qt), a command-line diary (C++)." },
+    { date: "2023-2024", titre: "BUT in Biological Engineering, first year", lieu: "Avignon University", texte: "Food science and biotechnology track." },
+    { date: "2023", titre: "French baccalauréat, with honours", lieu: "Lycée Alphonse Daudet, Tarascon", texte: "Majors in mathematics and biology (SVT)." },
+  ],
+};
+
+// ---------- Contact ----------
+
+export const contact = {
+  fr: {
+    titre: "Contact | Lucie Valette",
+    description: "Contacter Lucie Valette pour une alternance en développement web à Montpellier, Arles ou Avignon.",
+    surtitre: "Contact",
+    h1: "Parlons de votre alternance",
+    intro:
+      "Je cherche une alternance en développement web, avec une ouverture vers le DevOps. Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
+    details: [
+      ["Disponibilité", "Dès maintenant"],
+      ["Rythme", "2 semaines en entreprise, 2 semaines à l'IUT"],
+      ["Lieux", "Montpellier, Arles ou Avignon"],
+      ["Poste visé", "Développement web full-stack, ouverture DevOps"],
+    ],
+    detailsTitre: "L'essentiel",
+    liensTitre: "Me trouver ailleurs",
+    liens: { linkedin: "Mon parcours en ligne", github: "Mon code", cv: "La version PDF" },
+  },
+  en: {
+    titre: "Contact | Lucie Valette",
+    description: "Contact Lucie Valette about a work-study position in web development in Montpellier, Arles or Avignon (France).",
+    surtitre: "Contact",
+    h1: "Let's talk about your work-study position",
+    intro:
+      "I'm looking for a work-study position (alternance) in web development, with a view to DevOps. I can start now. Email is the easiest way to reach me.",
+    details: [
+      ["Availability", "Now"],
+      ["Schedule", "2 weeks at work, 2 weeks at university"],
+      ["Location", "Montpellier, Arles or Avignon (France)"],
+      ["Role", "Full-stack web development, moving towards DevOps"],
+    ],
+    detailsTitre: "Key facts",
+    liensTitre: "Elsewhere",
+    liens: { linkedin: "My profile", github: "My code", cv: "PDF version, in French" },
+  },
+};
+
+// ---------- Mentions légales ----------
+
+export const mentions = {
+  fr: {
+    titre: "Mentions légales | Lucie Valette",
+    description: "Mentions légales du site de Lucie Valette : éditrice, hébergeur, données personnelles et crédits.",
+    h1: "Mentions légales",
+    corps: `
+<h2>Éditrice</h2>
+<p>Ce site est édité par Lucie Valette, à titre personnel. Contact : <a href="mailto:lucievalette16@gmail.com">lucievalette16@gmail.com</a>.</p>
+
+<h2>Hébergement</h2>
+<p>Le site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+
+<h2>Données personnelles et cookies</h2>
+<p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères sont hébergées sur le site lui-même : la navigation n'envoie aucune requête à un service tiers.</p>
+<p>En tant qu'hébergeur, GitHub peut enregistrer des données techniques de connexion, comme l'adresse IP, pour la sécurité du service. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
+
+<h2>Accessibilité</h2>
+<p>Le site est conçu pour respecter le niveau AA du RGAA et des WCAG : navigation au clavier, contrastes suffisants, textes alternatifs, animations désactivées si votre système le demande. Si un contenu vous pose problème, écrivez-moi et je le corrigerai.</p>
+
+<h2>Crédits</h2>
+<p>Textes et images : Lucie Valette. Polices Lora et Source Sans 3, distribuées sous <a href="/assets/fonts/OFL.txt">licence SIL Open Font License</a>.</p>`,
+  },
+  en: {
+    titre: "Legal notice | Lucie Valette",
+    description: "Legal notice for Lucie Valette's website: publisher, hosting, personal data and credits.",
+    h1: "Legal notice",
+    corps: `
+<h2>Publisher</h2>
+<p>This is the personal website of Lucie Valette. Contact: <a href="mailto:lucievalette16@gmail.com">lucievalette16@gmail.com</a>.</p>
+
+<h2>Hosting</h2>
+<p>The site is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.</p>
+
+<h2>Personal data and cookies</h2>
+<p>This site sets no cookies and uses no analytics. Fonts are served from the site itself, so browsing it sends no requests to third parties.</p>
+<p>As the host, GitHub may log technical connection data, such as IP addresses, for security purposes. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+<h2>Accessibility</h2>
+<p>The site aims to meet WCAG level AA: keyboard navigation, sufficient contrast, text alternatives, and animations turned off if your system asks for it. If something doesn't work for you, email me and I'll fix it.</p>
+
+<h2>Credits</h2>
+<p>Text and images: Lucie Valette. Fonts: Lora and Source Sans 3, released under the <a href="/assets/fonts/OFL.txt">SIL Open Font License</a>.</p>`,
+  },
+};
+
+// Intitulé de chaque projet dans la frise « Expériences » de la page Parcours
+export const experiences = {
+  fr: {
+    imag: { poste: "Développeuse web full-stack", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
+    "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Développeuse, équipe de 5" },
+    botup: { poste: "BotUp, plateforme de scrutins en ligne", lieu: "Product Owner et développeuse, équipe de 4" },
+  },
+  en: {
+    imag: { poste: "Full-stack web developer", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
+    "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Developer, team of 5" },
+    botup: { poste: "BotUp, an online voting platform", lieu: "Product Owner and developer, team of 4" },
+  },
+};

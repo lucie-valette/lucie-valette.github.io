@@ -2,41 +2,59 @@
 
 Mon portfolio de développeuse web : https://lucie-valette.github.io
 
-Le site présente mes expériences (stage à l'IMAG, Nuit de l'Info 2025, projet BotUp), mes compétences et mes formations, en français et en anglais.
+Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025, projet BotUp), mon parcours et mes compétences, en français et en anglais.
+
+## Pages
+
+| Français | Anglais | Contenu |
+| --- | --- | --- |
+| `/` | `/en/` | Accueil : présentation, projets phares, outils |
+| `/projets/` | `/en/projects/` | Liste des projets, puis une étude de cas par projet |
+| `/parcours/` | `/en/background/` | Expériences, compétences, formations |
+| `/contact/` | `/en/contact/` | E-mail, disponibilité, liens |
+| `/mentions-legales/` | `/en/legal-notice/` | Mentions légales |
 
 ## Choix techniques
 
-- HTML et CSS écrits à la main, sans framework ni étape de build. Une seule feuille de style (`assets/css/style.css`) et un petit script (`assets/js/main.js`) pour le sommaire et le bouton qui copie l'adresse e-mail.
+- Un petit générateur de site statique écrit en Node.js, sans aucune dépendance (`construire.mjs`). Le menu, le pied de page et les balises `<head>` sont écrits une seule fois et partagés par toutes les pages, dans les deux langues.
+- CSS écrit à la main (`assets/css/style.css`), mise en page pleine largeur, animations au défilement et transitions entre les pages. Toutes les animations sont coupées si le système demande de réduire les mouvements.
+- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, sous-menu de la page Parcours, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
 - Polices Lora et Source Sans 3 hébergées sur le site, sans appel à Google Fonts. Pas de cookie, pas de mesure d'audience.
 - Accessibilité visée : niveau AA (navigation au clavier, contrastes, textes alternatifs, lien d'évitement).
-- Vraies URL par page (`/projets/imag/`, `/en/projects/imag/`…) avec balises `hreflang`, sitemap et données structurées.
+- Vraies URL par page avec balises `hreflang`, sitemap généré automatiquement et données structurées.
 
 ## Arborescence
 
 ```
-index.html                 accueil en français
-en/                        version anglaise
-projets/                   études de cas (imag, botup, nuit-de-l-info)
-mentions-legales/
-fichiers/                  photo et CV, à remplacer sans toucher au code
+construire.mjs             génère le site dans _site/
+src/donnees.mjs            tous les textes FR et EN (projets, parcours, contact…)
+src/etudes-de-cas/         corps des études de cas, un fichier HTML par projet et par langue
+src/gabarits.mjs           <head>, menu, pied de page
+src/pages.mjs              structure de chaque page
 assets/css, js, fonts, img
-404.html, sitemap.xml, robots.txt
-.github/workflows/         vérification et publication automatiques
+fichiers/                  photo et CV, à remplacer sans toucher au code
+.github/workflows/         construction, vérification et publication automatiques
 ```
+
+## Modifier un texte
+
+- Textes courts (accroche, projets, compétences, formations, contact) : `src/donnees.mjs`.
+- Corps d'une étude de cas : `src/etudes-de-cas/<projet>.<langue>.html`.
 
 ## Changer la photo ou le CV
 
 Tout se passe dans le dossier `fichiers/`. Il suffit de remplacer le fichier en gardant exactement le même nom :
 
-- `fichiers/photo.jpg` : la photo affichée à côté de mon nom (format portrait 4:5, par exemple 800 × 1000 px) ;
+- `fichiers/photo.jpg` : la photo de la page d'accueil (format portrait 4:5, par exemple 800 × 1000 px) ;
 - `fichiers/CV_Lucie_Valette.pdf` : le CV proposé au téléchargement.
 
 ## Lancer le site en local
 
-Depuis la racine du dépôt :
+Il faut Node.js 18 ou plus. Depuis la racine du dépôt :
 
 ```sh
-python3 -m http.server 8000
+node construire.mjs
+cd _site && python3 -m http.server 8000
 ```
 
 Puis ouvrir http://localhost:8000. Un serveur est nécessaire, car les liens commencent par `/`.
@@ -45,7 +63,8 @@ Puis ouvrir http://localhost:8000. Un serveur est nécessaire, car les liens com
 
 Chaque push sur la branche principale lance le workflow `.github/workflows/deploy.yml` :
 
-1. vérification des liens internes (pages, images, ancres) avec lychee ;
-2. publication sur GitHub Pages si la vérification passe.
+1. génération du site avec `node construire.mjs` ;
+2. vérification des liens internes (pages, images, ancres) avec lychee ;
+3. publication du dossier `_site/` sur GitHub Pages si la vérification passe.
 
 Dans les paramètres du dépôt, la source de GitHub Pages doit être réglée sur « GitHub Actions » (Settings → Pages → Build and deployment → Source).
