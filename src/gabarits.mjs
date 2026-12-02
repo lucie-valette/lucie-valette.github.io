@@ -154,8 +154,9 @@ export function page({
   <meta name="author" content="Lucie Valette">
   <meta name="theme-color" content="#fffdfc">
   ${meta}
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
   <link rel="preload" href="/assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">

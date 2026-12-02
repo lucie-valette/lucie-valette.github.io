@@ -17,7 +17,7 @@ rmSync(sortie, { recursive: true, force: true });
 mkdirSync(sortie, { recursive: true });
 
 // Fichiers copiés tels quels
-for (const element of ["assets", "fichiers", "favicon.ico", "robots.txt", ".nojekyll"]) {
+for (const element of ["assets", "fichiers", "favicon.ico", "favicon.svg", "robots.txt", ".nojekyll"]) {
   cpSync(join(racine, element), join(sortie, element), { recursive: true });
 }
 
