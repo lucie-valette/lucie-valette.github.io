@@ -26,6 +26,7 @@ jobs:
           args: >-
             --offline
             --include-fragments
+            --index-files index.html
             --root-dir ${{ github.workspace }}
             --no-progress
             './**/*.html'
