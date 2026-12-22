@@ -98,9 +98,9 @@ export const accueil = {
     description:
       "Étudiante en 3e année de BUT Informatique à Montpellier, je cherche une alternance en développement web avec une ouverture vers le DevOps. Stage à l'IMAG, Nuit de l'Info, projets PHP et Vue.js.",
     statut: "Disponible dès maintenant pour une alternance",
-    role: "Développeuse web <em>full-stack</em>, en route vers le DevOps.",
+    role: "Développeuse web en 3<sup>e</sup> année de BUT Informatique, je me dirige vers le <em>DevOps</em>.",
     intro:
-      "En 3<sup>e</sup> année de BUT Informatique à Montpellier. Ce printemps, j'ai repris seule l'outil de gestion des séminaires d'un laboratoire de mathématiques du CNRS et de l'Université de Montpellier, de la base de données jusqu'à l'export iCal.",
+      "J'ai fait seize ans de danse. On y répète un enchaînement jusqu'à ce qu'il tourne sans faute. J'ai retrouvé la même exigence dans les pipelines, et c'est là que je veux progresser.",
     photoAlt: "Photo de Lucie Valette",
     faits: [
       { titre: "Rythme", texte: "2 semaines en entreprise, 2 semaines à l'IUT" },
@@ -122,9 +122,9 @@ export const accueil = {
     description:
       "Third-year computer science student (BUT Informatique) in Montpellier, France, looking for a work-study position in web development, moving towards DevOps.",
     statut: "Available now for a work-study position",
-    role: "<em>Full-stack</em> web developer, heading towards DevOps.",
+    role: "Web developer in the third year of a computer science degree, heading towards <em>DevOps</em>.",
     intro:
-      "Third-year computer science student in Montpellier, France. Last spring I rebuilt, on my own, the seminar management tool of a mathematics research lab run by the CNRS and the University of Montpellier, from the database to the iCal export.",
+      "I danced for sixteen years. You repeat a sequence until it runs without a mistake. I found the same high standards in pipelines, and that is where I want to improve.",
     photoAlt: "Photo of Lucie Valette",
     faits: [
       { titre: "Schedule", texte: "2 weeks at work, 2 weeks at university" },
