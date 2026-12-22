@@ -176,12 +176,12 @@ export const projets = [
       chapo:
         "Une nuit, une équipe de cinq, et une application qui aide un explorateur seul dans le désert à décider : partir, attendre ou rentrer ?",
       resume:
-        "Une application web qui assiste un explorateur seul dans le désert du Namib, même quand il est épuisé. Je me suis surtout occupée de la conception fonctionnelle, c'est-à-dire des idées et du choix des fonctionnalités, avec un peu de développement.",
+        "Une application web qui assiste un explorateur seul dans le désert du Namib, même quand il est épuisé. Ma plus grande partie était la conception fonctionnelle, c'est-à-dire les idées et le choix des fonctionnalités, et j'ai participé au développement.",
       points: [],
-      role: "Conception fonctionnelle et un peu de développement, équipe de 5",
+      role: "Conception fonctionnelle et participation au développement, équipe de 5",
       meta: [
         ["Événement", "Nuit de l'Info, compétition nationale qui dure une nuit"],
-        ["Mon rôle", "Conception fonctionnelle et un peu de développement, équipe de 5"],
+        ["Mon rôle", "Conception fonctionnelle et participation au développement, équipe de 5"],
         ["Technologies du projet", "TypeScript, Three.js, PHP, Vite, Vitest, GitHub Actions, SonarCloud"],
         ["Site", `<a href="https://webinfo.iutmontp.univ-montp2.fr/~paped/NuitInfo/">Namib 121</a>`],
       ],
@@ -197,12 +197,12 @@ export const projets = [
       chapo:
         "One night, a team of five, and an application that helps an explorer alone in the desert decide: leave, wait or go back?",
       resume:
-        "A web application that assists an explorer alone in the Namib desert, even when they are exhausted. I mostly worked on the functional design, meaning the ideas and the choice of features, with a little development.",
+        "A web application that assists an explorer alone in the Namib desert, even when they are exhausted. The largest part of my work was the functional design, meaning the ideas and the choice of features, and I took part in the development.",
       points: [],
-      role: "Functional design and a little development, team of 5",
+      role: "Functional design and participation in development, team of 5",
       meta: [
         ["Event", "Nuit de l'Info, a French national coding competition that lasts one night"],
-        ["My role", "Functional design and a little development, team of 5"],
+        ["My role", "Functional design and participation in development, team of 5"],
         ["Project technologies", "TypeScript, Three.js, PHP, Vite, Vitest, GitHub Actions, SonarCloud"],
         ["Website", `<a href="https://webinfo.iutmontp.univ-montp2.fr/~paped/NuitInfo/">Namib 121</a> (in French)`],
       ],
@@ -609,13 +609,13 @@ export const mentions = {
 // Intitulé de chaque projet dans la frise « Expériences » de la page Parcours
 export const experiences = {
   fr: {
-    "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Conception fonctionnelle et un peu de développement, équipe de 5" },
+    "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Conception fonctionnelle et participation au développement, équipe de 5" },
     imag: { poste: "Développeuse web full-stack", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
     "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Développeuse, équipe de 5" },
     botup: { poste: "BotUp, plateforme de scrutins en ligne", lieu: "Product Owner et développeuse, équipe de 4" },
   },
   en: {
-    "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Functional design and a little development, team of 5" },
+    "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Functional design and participation in development, team of 5" },
     imag: { poste: "Full-stack web developer", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
     "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Developer, team of 5" },
     botup: { poste: "BotUp, an online voting platform", lieu: "Product Owner and developer, team of 4" },
