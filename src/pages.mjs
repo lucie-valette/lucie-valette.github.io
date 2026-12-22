@@ -17,9 +17,9 @@ const filBoucle = `<svg class="fil fil--boucle" viewBox="0 0 1000 86" fill="none
           <path pathLength="1" d="M260 -200 V0 C260 60 400 48 470 46 C525 44 545 12 515 8 C485 6 480 44 535 46 C620 50 740 30 740 86 V300"/>
         </svg>`;
 
-// Accueil : le fil passe sous la 1re carte, au-dessus de la 2e, puis sous la 3e.
-const filCartes = `<svg class="fil fil--cartes" viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false" ${apparition()}>
-          <path d="M-120 640 C-40 640 60 680 190 680 C235 680 235 648 210 648 C182 648 185 680 225 680 C340 680 400 640 400 540 V160 C400 60 460 22 590 22 C635 22 635 -10 610 -10 C582 -10 585 22 625 22 C740 22 800 60 800 160 V540 C800 640 870 680 1000 680 C1120 680 1230 650 1320 610"/>
+// Accueil : le fil traverse les deux premières cartes, revient entre les deux lignes, puis traverse les suivantes.
+const filCartes = `<svg class="fil fil--cartes" viewBox="0 0 1200 1000" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false" ${apparition()}>
+          <path d="M-120 230 C100 200 400 280 600 250 C800 220 1000 250 1180 250 C1250 250 1250 500 1180 500 C1000 500 800 504 640 506 C570 508 565 484 598 484 C632 484 628 508 560 506 C400 502 200 500 20 500 C-50 500 -50 750 20 750 C200 750 400 780 600 750 C800 720 1100 780 1320 740"/>
         </svg>`;
 
 function couverture(p, { chargement = "lazy" } = {}) {
@@ -349,7 +349,7 @@ function blocExperiences(lang) {
       const points = c.points.length
         ? `<ul class="faits-liste">${c.points.map((x) => `<li>${x}</li>`).join("")}</ul>`
         : "";
-      return `<li class="frise__element${i === 0 ? " frise__element--vedette" : ""}" ${apparition()}>
+      return `<li class="frise__element${pr.slug === "imag" ? " frise__element--vedette" : ""}" ${apparition()}>
             <p class="frise__date">${c.date}</p>
             <div class="frise__carte">
               <p class="frise__type">${c.type}</p>

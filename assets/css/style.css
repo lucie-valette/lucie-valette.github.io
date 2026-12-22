@@ -1101,10 +1101,18 @@ sup {
 
 .grille-projets {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: clamp(1.25rem, 2.5vw, 2rem);
   padding: 0;
   list-style: none;
+}
+
+/* Deux colonnes, avec des lignes de même hauteur pour que le fil passe au milieu */
+@media (min-width: 50rem) {
+  .grille-projets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    row-gap: 3.5rem;
+  }
 }
 
 .carte-projet {
@@ -1292,9 +1300,9 @@ sup {
 /* Accueil : le dessin s'étire avec les cartes, l'épaisseur du trait reste fixe */
 .fil--cartes {
   display: none;
-  inset: -2.25rem 0;
+  inset: 0;
   width: 100%;
-  height: calc(100% + 4.5rem);
+  height: 100%;
   overflow: visible;
 }
 
@@ -1302,15 +1310,15 @@ sup {
   vector-effect: non-scaling-stroke;
 }
 
-/* Trois cartes côte à côte : le fil passe entre elles */
-@media (min-width: 79rem) {
+/* Cartes sur deux colonnes : le fil passe entre elles */
+@media (min-width: 50rem) {
   .fil--cartes {
     display: block;
   }
 }
 
 /* Cartes empilées : un simple trait vertical, visible entre deux cartes */
-@media (max-width: 50rem) {
+@media (max-width: 49.99rem) {
   .projets-relies::before {
     content: "";
     position: absolute;
@@ -1375,7 +1383,7 @@ sup {
   }
 
   .fil--cartes.a-venir path {
-    clip-path: inset(-5% 105% -5% -5%);
+    clip-path: inset(-5% -5% 105% -5%);
   }
 
   .fil.est-visible path {

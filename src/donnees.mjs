@@ -118,7 +118,7 @@ export const accueil = {
     ],
     projetsSurtitre: "Projets",
     projetsTitre: "Ce sur quoi j'ai travaillé",
-    projetsIntro: "Un stage, une compétition d'une nuit et un projet d'équipe en Scrum. Chaque projet a son étude de cas.",
+    projetsIntro: "Un stage, deux Nuits de l'Info et un projet d'équipe en Scrum. Chaque projet a son étude de cas.",
     stackSurtitre: "Outils",
     stackTitre: "Ce que j'utilise",
     appelTitre: "Vous cherchez une alternante en développement web ?",
@@ -143,7 +143,7 @@ export const accueil = {
     ],
     projetsSurtitre: "Projects",
     projetsTitre: "What I've worked on",
-    projetsIntro: "An internship, an overnight competition and a Scrum team project. Each one has its own case study.",
+    projetsIntro: "An internship, two Nuits de l'Info (an overnight competition) and a Scrum team project. Each one has its own case study.",
     stackSurtitre: "Tools",
     stackTitre: "What I use",
     appelTitre: "Looking for a work-study web developer?",
@@ -161,6 +161,53 @@ export const stack = [
 // ---------- Projets ----------
 
 export const projets = [
+  {
+    slug: "nuit-de-l-info-2026",
+    image: { src: "/assets/img/ndi2026-cockpit.webp", largeur: 1400, hauteur: 792, ajuste: "cover" },
+    tags: ["TypeScript", "Three.js", "PHP", "GitHub Actions"],
+    fr: {
+      type: "Compétition nationale",
+      date: "décembre 2026",
+      titre: "Nuit de l'Info 2026 : un cockpit pour un explorateur isolé",
+      titreCourt: "Nuit de l'Info 2026",
+      titrePage: "Nuit de l'Info 2026 : un cockpit pour un explorateur isolé | Lucie Valette",
+      description:
+        "Ma participation à la Nuit de l'Info 2026 : Namib 121, une application web qui assiste un explorateur seul dans le désert. J'ai travaillé sur la conception fonctionnelle.",
+      chapo:
+        "Une nuit, une équipe de cinq, et une application qui aide un explorateur seul dans le désert à décider : partir, attendre ou rentrer ?",
+      resume:
+        "Une application web qui assiste un explorateur seul dans le désert du Namib, même quand il est épuisé. Je me suis surtout occupée de la conception fonctionnelle, c'est-à-dire des idées et du choix des fonctionnalités, avec un peu de développement.",
+      points: [],
+      role: "Conception fonctionnelle et un peu de développement, équipe de 5",
+      meta: [
+        ["Événement", "Nuit de l'Info, compétition nationale qui dure une nuit"],
+        ["Mon rôle", "Conception fonctionnelle et un peu de développement, équipe de 5"],
+        ["Technologies du projet", "TypeScript, Three.js, PHP, Vite, Vitest, GitHub Actions, SonarCloud"],
+        ["Site", `<a href="https://webinfo.iutmontp.univ-montp2.fr/~paped/NuitInfo/">Namib 121</a>`],
+      ],
+    },
+    en: {
+      type: "National competition",
+      date: "December 2026",
+      titre: "Nuit de l'Info 2026: a cockpit for a lone explorer",
+      titreCourt: "Nuit de l'Info 2026",
+      titrePage: "Nuit de l'Info 2026: a cockpit for a lone explorer | Lucie Valette",
+      description:
+        "My part in the Nuit de l'Info 2026, a French overnight coding competition: Namib 121, a web application that assists an explorer alone in the desert. I worked on the functional design.",
+      chapo:
+        "One night, a team of five, and an application that helps an explorer alone in the desert decide: leave, wait or go back?",
+      resume:
+        "A web application that assists an explorer alone in the Namib desert, even when they are exhausted. I mostly worked on the functional design, meaning the ideas and the choice of features, with a little development.",
+      points: [],
+      role: "Functional design and a little development, team of 5",
+      meta: [
+        ["Event", "Nuit de l'Info, a French national coding competition that lasts one night"],
+        ["My role", "Functional design and a little development, team of 5"],
+        ["Project technologies", "TypeScript, Three.js, PHP, Vite, Vitest, GitHub Actions, SonarCloud"],
+        ["Website", `<a href="https://webinfo.iutmontp.univ-montp2.fr/~paped/NuitInfo/">Namib 121</a> (in French)`],
+      ],
+    },
+  },
   {
     slug: "imag",
     image: { src: "/assets/img/imag-cas-utilisation.webp", largeur: 610, hauteur: 750, ajuste: "contain" },
@@ -317,14 +364,14 @@ export const projets = [
 export const pageProjets = {
   fr: {
     titre: "Projets | Lucie Valette",
-    description: "Mes projets en détail : stage à l'IMAG, Nuit de l'Info 2025 et BotUp, avec une étude de cas pour chacun.",
+    description: "Mes projets en détail : stage à l'IMAG, Nuit de l'Info 2025 et 2026 et BotUp, avec une étude de cas pour chacun.",
     surtitre: "Projets",
     h1: "Des projets concrets, racontés en détail",
     intro: "Pour chacun : le contexte, mes choix techniques, les problèmes rencontrés et ce que je ferais autrement.",
   },
   en: {
     titre: "Projects | Lucie Valette",
-    description: "My projects in detail: internship at IMAG, Nuit de l'Info 2025 and BotUp, each with a case study.",
+    description: "My projects in detail: internship at IMAG, Nuit de l'Info 2025 and 2026 and BotUp, each with a case study.",
     surtitre: "Projects",
     h1: "Real projects, told in detail",
     intro: "For each one: the context, my technical choices, the problems I ran into and what I would do differently.",
@@ -376,13 +423,13 @@ export const parcours = {
 // Présentation et description de chaque page du sous-menu « Parcours »
 export const pagesParcours = {
   fr: {
-    experiences: { texte: "Mon stage à l'IMAG, la Nuit de l'Info et BotUp.", description: "Les expériences de Lucie Valette : stage à l'IMAG, Nuit de l'Info 2025 et projet BotUp." },
+    experiences: { texte: "Mon stage à l'IMAG, deux Nuits de l'Info et BotUp.", description: "Les expériences de Lucie Valette : stage à l'IMAG, Nuit de l'Info 2025 et 2026 et projet BotUp." },
     competences: { texte: "Langages, web, bases de données, DevOps et méthodes.", description: "Les compétences de Lucie Valette : langages, web, bases de données, DevOps et méthodes." },
     formations: { texte: "BUT Informatique, BUT Génie biologique et baccalauréat.", description: "Les formations de Lucie Valette : BUT Informatique, BUT Génie biologique et baccalauréat." },
     horsEcran: { texte: "La danse, l'écriture et la lecture.", description: "Lucie Valette en dehors de l'écran : la danse, l'écriture et la lecture." },
   },
   en: {
-    experiences: { texte: "My internship at IMAG, the Nuit de l'Info and BotUp.", description: "Lucie Valette's experience: internship at IMAG, Nuit de l'Info 2025 and the BotUp project." },
+    experiences: { texte: "My internship at IMAG, two Nuits de l'Info and BotUp.", description: "Lucie Valette's experience: internship at IMAG, Nuit de l'Info 2025 and 2026 and the BotUp project." },
     competences: { texte: "Languages, web, databases, DevOps and methods.", description: "Lucie Valette's skills: languages, web, databases, DevOps and methods." },
     formations: { texte: "BUT in Computer Science, BUT in Biological Engineering and baccalauréat.", description: "Lucie Valette's education: BUT in Computer Science, BUT in Biological Engineering and baccalauréat." },
     horsEcran: { texte: "Dance, writing and reading.", description: "Lucie Valette away from the screen: dance, writing and reading." },
@@ -405,7 +452,7 @@ export const competences = {
     {
       titre: "Web",
       tags: ["HTML", "CSS", "Tailwind CSS", "Alpine.js", "Vue.js", "Symfony", "Flight PHP"],
-      texte: "Flight PHP et Alpine.js à l'IMAG, Vue.js à la Nuit de l'Info. Ce site est généré par un petit script Node.js que j'ai écrit, sans dépendance.",
+      texte: "Flight PHP et Alpine.js à l'IMAG, Vue.js à la Nuit de l'Info 2025. Ce site est généré par un petit script Node.js que j'ai écrit, sans dépendance.",
     },
     {
       titre: "Bases de données",
@@ -433,7 +480,7 @@ export const competences = {
     {
       titre: "Web",
       tags: ["HTML", "CSS", "Tailwind CSS", "Alpine.js", "Vue.js", "Symfony", "Flight PHP"],
-      texte: "Flight PHP and Alpine.js at IMAG, Vue.js at the Nuit de l'Info. This site is generated by a small dependency-free Node.js script I wrote.",
+      texte: "Flight PHP and Alpine.js at IMAG, Vue.js at the Nuit de l'Info 2025. This site is generated by a small dependency-free Node.js script I wrote.",
     },
     {
       titre: "Databases",
@@ -562,11 +609,13 @@ export const mentions = {
 // Intitulé de chaque projet dans la frise « Expériences » de la page Parcours
 export const experiences = {
   fr: {
+    "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Conception fonctionnelle et un peu de développement, équipe de 5" },
     imag: { poste: "Développeuse web full-stack", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
     "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Développeuse, équipe de 5" },
     botup: { poste: "BotUp, plateforme de scrutins en ligne", lieu: "Product Owner et développeuse, équipe de 4" },
   },
   en: {
+    "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Functional design and a little development, team of 5" },
     imag: { poste: "Full-stack web developer", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
     "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Developer, team of 5" },
     botup: { poste: "BotUp, an online voting platform", lieu: "Product Owner and developer, team of 4" },
