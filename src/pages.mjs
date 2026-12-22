@@ -11,6 +11,17 @@ const autreLangue = (lang) => (lang === "fr" ? "en" : "fr");
 
 // ---------- Composants propres aux projets ----------
 
+// Le fil qui relie les projets : un trait décoratif, tracé en SVG et placé derrière le contenu.
+// Page Projets : une boucle entre deux projets.
+const filBoucle = `<svg class="fil fil--boucle" viewBox="0 0 1000 86" fill="none" aria-hidden="true" focusable="false" ${apparition()}>
+          <path pathLength="1" d="M260 -200 V0 C260 60 400 48 470 46 C525 44 545 12 515 8 C485 6 480 44 535 46 C620 50 740 30 740 86 V300"/>
+        </svg>`;
+
+// Accueil : le fil passe sous la 1re carte, au-dessus de la 2e, puis sous la 3e.
+const filCartes = `<svg class="fil fil--cartes" viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false" ${apparition()}>
+          <path d="M-120 640 C-40 640 60 680 190 680 C235 680 235 648 210 648 C182 648 185 680 225 680 C340 680 400 640 400 540 V160 C400 60 460 22 590 22 C635 22 635 -10 610 -10 C582 -10 585 22 625 22 C740 22 800 60 800 160 V540 C800 640 870 680 1000 680 C1120 680 1230 650 1320 610"/>
+        </svg>`;
+
 function couverture(p, { chargement = "lazy" } = {}) {
   if (p.image) {
     const { src, largeur, hauteur, ajuste } = p.image;
@@ -110,6 +121,8 @@ export function pageAccueil(lang) {
             <li class="flottant flottant--2">Docker</li>
             <li class="flottant flottant--3">Vue.js</li>
             <li class="flottant flottant--4">GitLab CI</li>
+            <li class="flottant flottant--5">Git</li>
+            <li class="flottant flottant--6">Docker Compose</li>
           </ul>
         </div>
       </div>
@@ -132,9 +145,12 @@ export function pageAccueil(lang) {
           </div>
           <a class="lien-fleche" href="${routes.projets[lang]}" ${apparition(1)}>${t.tousProjets} ${icones.fleche}</a>
         </div>
+        <div class="projets-relies">
+        ${filCartes}
         <ul class="grille-projets">
       ${projets.map((p, i) => carteProjet(p, lang, i)).join("\n      ")}
         </ul>
+        </div>
       </div>
     </section>
 
@@ -201,6 +217,7 @@ export function pageProjetsListe(lang) {
             ${tags(pr.tags, t.technos)}
             <a class="bouton" href="${routeProjet(pr.slug, lang)}">${t.lireEtude}<span class="sr-only"> : ${c.titreCourt}</span> ${icones.fleche}</a>
           </div>
+          ${i < projets.length - 1 ? filBoucle : ""}
         </article>`;
     })
     .join("\n        ");
