@@ -7,14 +7,14 @@
   src: url("../fonts/lora.woff") format("woff");
   font-weight: 400 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional; /* jamais de changement de police après l'affichage */
 }
 @font-face {
   font-family: "Source Sans 3";
   src: url("../fonts/source-sans-3.woff") format("woff");
   font-weight: 200 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional; /* jamais de changement de police après l'affichage */
 }
 
 :root {
@@ -596,42 +596,21 @@ sup {
 /* ---------- Animations d'apparition au défilement ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-apparition] {
+  /* main.js ajoute « a-venir » aux blocs situés plus bas que l'écran,
+     puis la remplace par « est-visible » quand on arrive dessus. */
+  .a-venir {
     opacity: 0;
     transform: translateY(1.75rem);
+  }
+
+  .est-visible {
     transition: opacity 0.8s var(--courbe), transform 0.8s var(--courbe);
     transition-delay: calc(var(--delai, 0) * 90ms);
   }
 
-  .js [data-apparition].est-visible {
-    opacity: 1;
-    transform: none;
-  }
-
+  /* Fondu simple entre deux pages, sans déplacement */
   @view-transition {
     navigation: auto;
-  }
-
-  ::view-transition-old(root) {
-    animation: 0.25s ease both sortie-page;
-  }
-
-  ::view-transition-new(root) {
-    animation: 0.35s var(--courbe) both entree-page;
-  }
-}
-
-@keyframes sortie-page {
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes entree-page {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
   }
 }
 
@@ -1301,28 +1280,29 @@ sup {
 
 /* Le fil se dessine quand il arrive à l'écran (même mécanisme que data-apparition) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .fil[data-apparition] {
+  .fil.a-venir {
     opacity: 1;
     transform: none;
   }
 
-  .js .fil--boucle[data-apparition] path {
+  .fil--boucle path {
     stroke-dasharray: 1;
+  }
+
+  .fil--boucle.a-venir path {
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.85s ease-in-out;
   }
 
-  .js .fil--boucle[data-apparition].est-visible path {
-    stroke-dashoffset: 0;
-  }
-
-  .js .fil--cartes[data-apparition] path {
-    clip-path: inset(-5% 105% -5% -5%);
-    transition: clip-path 0.85s ease-in-out;
-  }
-
-  .js .fil--cartes[data-apparition].est-visible path {
+  .fil--cartes path {
     clip-path: inset(-5%);
+  }
+
+  .fil--cartes.a-venir path {
+    clip-path: inset(-5% 105% -5% -5%);
+  }
+
+  .fil.est-visible path {
+    transition: stroke-dashoffset 0.85s ease-in-out, clip-path 0.85s ease-in-out;
   }
 }
 

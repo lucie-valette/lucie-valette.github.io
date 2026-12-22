@@ -2,7 +2,7 @@
 // 1. menu mobile ;
 // 2. ombre sous l'en-tête quand on défile ;
 // 3. apparition des blocs au défilement ;
-// 4. sous-menu de la page Parcours qui suit la section lue ;
+// 4. fermeture du sous-menu « Parcours » ;
 // 5. copie de l'adresse e-mail.
 
 (function () {
@@ -52,68 +52,48 @@
   }
 
   // 3. Apparition au défilement
-  var aAnimer = document.querySelectorAll("[data-apparition]");
-  var montrer = function (el) {
-    el.classList.add("est-visible");
-    // Une fois l'animation finie, on retire l'attribut pour laisser
-    // la main aux effets de survol.
-    var delai = parseFloat(getComputedStyle(el).getPropertyValue("--delai")) || 0;
-    window.setTimeout(function () {
-      el.removeAttribute("data-apparition");
-      el.classList.remove("est-visible");
-    }, 900 + delai * 90);
-  };
+  // Ce qui est déjà à l'écran ne bouge pas : seuls les blocs situés plus bas s'animent.
+  // Après un rafraîchissement, un retour ou un lien vers une ancre, rien ne s'anime.
+  var arrivee = performance.getEntriesByType("navigation")[0];
+  var nouvelleVisite = !location.hash && (!arrivee || arrivee.type === "navigate");
 
-  if ("IntersectionObserver" in window) {
+  if (nouvelleVisite && "IntersectionObserver" in window) {
     var observateur = new IntersectionObserver(
       function (entrees) {
         entrees.forEach(function (entree) {
           if (!entree.isIntersecting) return;
-          montrer(entree.target);
+          entree.target.classList.replace("a-venir", "est-visible");
           observateur.unobserve(entree.target);
+          // Une fois l'animation finie, on laisse la main aux effets de survol
+          window.setTimeout(function () {
+            entree.target.classList.remove("est-visible");
+          }, 1400);
         });
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    aAnimer.forEach(function (el) {
+    document.querySelectorAll("[data-apparition]").forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("a-venir");
       observateur.observe(el);
     });
-  } else {
-    aAnimer.forEach(montrer);
   }
 
-  // 4. Sous-menu de la page Parcours
-  var liens = document.querySelectorAll("[data-sous-nav] a[href^='#']");
-  if (liens.length && "IntersectionObserver" in window) {
-    var parId = {};
-    liens.forEach(function (lien) {
-      parId[lien.getAttribute("href").slice(1)] = lien;
+  // 4. Sous-menu « Parcours » : <details> s'ouvre tout seul,
+  //    on ajoute seulement la fermeture (clic à côté, touche Échap, sortie au clavier).
+  var sousMenu = document.querySelector("[data-sous-menu]");
+  if (sousMenu) {
+    document.addEventListener("click", function (e) {
+      if (!sousMenu.contains(e.target)) sousMenu.open = false;
     });
-
-    var suivi = new IntersectionObserver(
-      function (entrees) {
-        entrees.forEach(function (entree) {
-          if (!entree.isIntersecting) return;
-          liens.forEach(function (l) {
-            l.removeAttribute("aria-current");
-          });
-          var courant = parId[entree.target.id];
-          if (courant) {
-            courant.setAttribute("aria-current", "true");
-            // Sur mobile, le sous-menu défile horizontalement : on garde le lien actif visible
-            var liste = courant.closest("ul");
-            if (liste && liste.scrollWidth > liste.clientWidth) {
-              liste.scrollTo({ left: courant.offsetLeft - 16, behavior: "smooth" });
-            }
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -60% 0px" }
-    );
-
-    Object.keys(parId).forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) suivi.observe(section);
+    sousMenu.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !sousMenu.contains(e.relatedTarget)) sousMenu.open = false;
+    });
+    sousMenu.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !sousMenu.open) return;
+      e.stopPropagation(); // sur mobile, Échap ferme d'abord le sous-menu, puis le menu
+      sousMenu.open = false;
+      sousMenu.querySelector("summary").focus();
     });
   }
 
