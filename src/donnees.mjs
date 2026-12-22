@@ -17,12 +17,19 @@ export const routes = {
   accueil: { fr: "/", en: "/en/" },
   projets: { fr: "/projets/", en: "/en/projects/" },
   parcours: { fr: "/parcours/", en: "/en/background/" },
+  experiences: { fr: "/parcours/experiences/", en: "/en/background/experience/" },
+  competences: { fr: "/parcours/competences/", en: "/en/background/skills/" },
+  formations: { fr: "/parcours/formations/", en: "/en/background/education/" },
+  horsEcran: { fr: "/parcours/hors-ecran/", en: "/en/background/away/" },
   contact: { fr: "/contact/", en: "/en/contact/" },
   mentions: { fr: "/mentions-legales/", en: "/en/legal-notice/" },
 };
 
 export const routeProjet = (slug, lang) =>
   lang === "fr" ? `/projets/${slug}/` : `/en/projects/${slug}/`;
+
+// Pages du sous-menu « Parcours », dans l'ordre
+export const sousParcours = ["experiences", "competences", "formations", "horsEcran"];
 
 // Textes de l'interface
 export const ui = {
@@ -100,10 +107,11 @@ export const accueil = {
     statut: "Disponible dès maintenant pour une alternance",
     role: "Développeuse web en 3<sup>e</sup> année de BUT Informatique, je me dirige vers le <em>DevOps</em>.",
     intro:
-      "J'ai fait seize ans de danse. On y répète un enchaînement jusqu'à ce qu'il tourne sans faute. J'ai retrouvé la même exigence dans les pipelines, et c'est là que je veux progresser.",
+      "J'ai fait seize ans de danse classique et contemporaine. On y répète un enchaînement jusqu'à ce qu'il tourne sans faute. J'ai retrouvé la même exigence dans les pipelines, et c'est là que je veux progresser.",
     photoAlt: "Photo de Lucie Valette",
     faits: [
       { titre: "Rythme", texte: "2 semaines en entreprise, 2 semaines à l'IUT" },
+      { titre: "Durée", texte: "La fin du BUT, puis 3 ans en école d'ingénieurs" },
       { titre: "Lieux", texte: "Montpellier, Arles ou Avignon" },
       { titre: "Objectif", texte: "Développement web, puis DevOps" },
       { titre: "Langues", texte: "Français natif, anglais B2" },
@@ -114,7 +122,7 @@ export const accueil = {
     stackSurtitre: "Outils",
     stackTitre: "Ce que j'utilise",
     appelTitre: "Vous cherchez une alternante en développement web ?",
-    appelTexte: "Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
+    appelTexte: "Je souhaite continuer mon alternance après le BUT, pendant mes trois années d'école d'ingénieurs. Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
     appelBouton: "Me contacter",
   },
   en: {
@@ -124,10 +132,11 @@ export const accueil = {
     statut: "Available now for a work-study position",
     role: "Web developer in the third year of a computer science degree, heading towards <em>DevOps</em>.",
     intro:
-      "I danced for sixteen years. You repeat a sequence until it runs without a mistake. I found the same high standards in pipelines, and that is where I want to improve.",
+      "I danced ballet and contemporary for sixteen years. You repeat a sequence until it runs without a mistake. I found the same high standards in pipelines, and that is where I want to improve.",
     photoAlt: "Photo of Lucie Valette",
     faits: [
       { titre: "Schedule", texte: "2 weeks at work, 2 weeks at university" },
+      { titre: "Duration", texte: "The end of my BUT, then 3 years of engineering school" },
       { titre: "Location", texte: "Montpellier, Arles or Avignon (France)" },
       { titre: "Goal", texte: "Web development, then DevOps" },
       { titre: "Languages", texte: "French (native), English (B2)" },
@@ -138,7 +147,7 @@ export const accueil = {
     stackSurtitre: "Tools",
     stackTitre: "What I use",
     appelTitre: "Looking for a work-study web developer?",
-    appelTexte: "I can start now. Email is the easiest way to reach me.",
+    appelTexte: "I want to continue my work-study after the BUT, through three years of engineering school. I can start now. Email is the easiest way to reach me.",
     appelBouton: "Get in touch",
   },
 };
@@ -334,7 +343,6 @@ export const parcours = {
       "J'ai commencé par un an de génie biologique avant de passer à l'informatique. Le travail en laboratoire m'a laissé une habitude : vérifier deux fois avant de valider.",
       "C'est le back-end qui m'a fait rester, le moment où l'on décide comment ranger les données et comment l'application va tenir. Maintenant, j'ai envie de comprendre ce qui se passe après le code : le serveur, le déploiement, l'automatisation. C'est pour ça que je vise le DevOps, puis une école d'ingénieurs après le BUT.",
     ],
-    sousNav: "Sur cette page",
     experiences: "Expériences",
     competences: "Compétences",
     formations: "Formations",
@@ -353,7 +361,6 @@ export const parcours = {
       "I started with a year of biological engineering before switching to computer science. Lab work left me with one habit: check twice before signing off.",
       "Back-end work is what made me stay, the part where you decide how data is stored and how the application will hold up. Now I want to understand what happens after the code: servers, deployment, automation. That's why I'm aiming for DevOps, and an engineering school after my degree.",
     ],
-    sousNav: "On this page",
     experiences: "Experience",
     competences: "Skills",
     formations: "Education",
@@ -366,6 +373,23 @@ export const parcours = {
   },
 };
 
+// Présentation et description de chaque page du sous-menu « Parcours »
+export const pagesParcours = {
+  fr: {
+    experiences: { texte: "Mon stage à l'IMAG, la Nuit de l'Info et BotUp.", description: "Les expériences de Lucie Valette : stage à l'IMAG, Nuit de l'Info 2025 et projet BotUp." },
+    competences: { texte: "Langages, web, bases de données, DevOps et méthodes.", description: "Les compétences de Lucie Valette : langages, web, bases de données, DevOps et méthodes." },
+    formations: { texte: "BUT Informatique, BUT Génie biologique et baccalauréat.", description: "Les formations de Lucie Valette : BUT Informatique, BUT Génie biologique et baccalauréat." },
+    horsEcran: { texte: "La danse, l'écriture et la lecture.", description: "Lucie Valette en dehors de l'écran : la danse, l'écriture et la lecture." },
+  },
+  en: {
+    experiences: { texte: "My internship at IMAG, the Nuit de l'Info and BotUp.", description: "Lucie Valette's experience: internship at IMAG, Nuit de l'Info 2025 and the BotUp project." },
+    competences: { texte: "Languages, web, databases, DevOps and methods.", description: "Lucie Valette's skills: languages, web, databases, DevOps and methods." },
+    formations: { texte: "BUT in Computer Science, BUT in Biological Engineering and baccalauréat.", description: "Lucie Valette's education: BUT in Computer Science, BUT in Biological Engineering and baccalauréat." },
+    horsEcran: { texte: "Dance, writing and reading.", description: "Lucie Valette away from the screen: dance, writing and reading." },
+  },
+};
+
+// Les anciens liens du type /parcours/#competences arrivent sur la bonne tuile
 export const ancres = {
   fr: { experiences: "experiences", competences: "competences", formations: "formations", horsEcran: "hors-ecran" },
   en: { experiences: "experience", competences: "skills", formations: "education", horsEcran: "away" },
@@ -456,10 +480,11 @@ export const contact = {
     surtitre: "Contact",
     h1: "Parlons de votre alternance",
     intro:
-      "Je cherche une alternance en développement web, avec une ouverture vers le DevOps. Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
+      "Je cherche une alternance en développement web, avec une ouverture vers le DevOps. Je ne la cherche pas seulement pour le BUT : je souhaite la continuer pendant mes trois années d'école d'ingénieurs. Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
     details: [
       ["Disponibilité", "Dès maintenant"],
       ["Rythme", "2 semaines en entreprise, 2 semaines à l'IUT"],
+      ["Durée", "La fin du BUT, puis 3 ans en école d'ingénieurs"],
       ["Lieux", "Montpellier, Arles ou Avignon"],
       ["Poste visé", "Développement web full-stack, ouverture DevOps"],
     ],
@@ -473,10 +498,11 @@ export const contact = {
     surtitre: "Contact",
     h1: "Let's talk about your work-study position",
     intro:
-      "I'm looking for a work-study position (alternance) in web development, with a view to DevOps. I can start now. Email is the easiest way to reach me.",
+      "I'm looking for a work-study position (alternance) in web development, with a view to DevOps. It is not only for my BUT: I want to continue it through three years of engineering school. I can start now. Email is the easiest way to reach me.",
     details: [
       ["Availability", "Now"],
       ["Schedule", "2 weeks at work, 2 weeks at university"],
+      ["Duration", "The end of my BUT, then 3 years of engineering school"],
       ["Location", "Montpellier, Arles or Avignon (France)"],
       ["Role", "Full-stack web development, moving towards DevOps"],
     ],

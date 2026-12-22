@@ -1,6 +1,6 @@
 // Morceaux de HTML communs à toutes les pages : <head>, menu, pied de page, petits composants.
 
-import { site, routes, ui } from "./donnees.mjs";
+import { site, routes, sousParcours, ui, parcours } from "./donnees.mjs";
 
 // ---------- Icônes (SVG en ligne, décoratives) ----------
 
@@ -16,6 +16,7 @@ export const icones = {
   copier: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>'),
   menu: svg('<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>', "icone icone--menu"),
   fermer: svg('<path d="M6 6l12 12"/><path d="M18 6 6 18"/>', "icone icone--fermer"),
+  chevron: svg('<path d="m6 9 6 6 6-6"/>'),
   bas: svg('<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>'),
   code: svg('<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/>'),
   personne: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
@@ -35,11 +36,24 @@ export const apparition = (delai = 0) =>
 
 // ---------- Menu ----------
 
+// « Parcours » ouvre un sous-menu. La balise <details> gère l'ouverture au clic et au clavier.
+function sousMenu(lang, cle) {
+  const actif = cle === "parcours" || sousParcours.includes(cle);
+  const liens = sousParcours
+    .map((k) => `<li><a href="${routes[k][lang]}"${k === cle ? ` aria-current="page"` : ""}>${parcours[lang][k]}</a></li>`)
+    .join("");
+  return `<li><details class="sous-menu" data-sous-menu>
+            <summary class="nav__lien"${actif ? ` aria-current="true"` : ""}>${ui[lang].nav.parcours} ${icones.chevron}</summary>
+            <ul>${liens}</ul>
+          </details></li>`;
+}
+
 function entete({ lang, cle, alternatif, sousPage }) {
   const t = ui[lang];
   const autre = lang === "fr" ? "en" : "fr";
   const liens = ["accueil", "projets", "parcours", "contact"]
     .map((k) => {
+      if (k === "parcours") return sousMenu(lang, cle);
       const actif = k === cle;
       const courant = actif ? ` aria-current="${sousPage ? "true" : "page"}"` : "";
       return `<li><a class="nav__lien" href="${routes[k][lang]}"${courant}>${t.nav[k]}</a></li>`;

@@ -2,8 +2,8 @@
 
 import { readFileSync } from "node:fs";
 import {
-  site, routes, routeProjet, ui, accueil, stack, projets, pageProjets,
-  parcours, ancres, competences, formations, experiences, contact, mentions,
+  site, routes, routeProjet, sousParcours, ui, accueil, stack, projets, pageProjets,
+  parcours, pagesParcours, ancres, competences, formations, experiences, contact, mentions,
 } from "./donnees.mjs";
 import { page, icones, tags, surtitre, apparition } from "./gabarits.mjs";
 
@@ -52,11 +52,11 @@ function carteProjet(p, lang, i) {
 }
 
 // En-tête commun aux pages intérieures
-function entetePage({ surtitre: st, h1, intro = "", classe = "" }) {
+function entetePage({ surtitre: st, h1, intro = "", classe = "", retour = "" }) {
   return `<section class="entete-page ${classe}">
       <div class="entete-page__fond" aria-hidden="true"></div>
       <div class="conteneur">
-        <div ${apparition()}>${surtitre(st)}</div>
+        ${retour || `<div ${apparition()}>${surtitre(st)}</div>`}
         <h1 ${apparition(1)}>${h1}</h1>
         ${intro ? `<div class="entete-page__intro" ${apparition(2)}>${intro}</div>` : ""}
       </div>
@@ -119,10 +119,9 @@ export function pageAccueil(lang) {
           <ul class="flottants" aria-hidden="true">
             <li class="flottant flottant--1">PHP</li>
             <li class="flottant flottant--2">Docker</li>
-            <li class="flottant flottant--3">Vue.js</li>
+            <li class="flottant flottant--3">Git</li>
             <li class="flottant flottant--4">GitLab CI</li>
-            <li class="flottant flottant--5">Git</li>
-            <li class="flottant flottant--6">Docker Compose</li>
+            <li class="flottant flottant--5">Docker Compose</li>
           </ul>
         </div>
       </div>
@@ -164,7 +163,7 @@ export function pageAccueil(lang) {
         <ul class="ruban__piste" aria-hidden="true">${rubanTags}</ul>
       </div>
       <div class="conteneur">
-        <a class="lien-fleche" href="${routes.parcours[lang]}#${ancres[lang].competences}">${parcours[lang].competences} ${icones.fleche}</a>
+        <a class="lien-fleche" href="${routes.competences[lang]}">${parcours[lang].competences} ${icones.fleche}</a>
       </div>
     </section>
 
@@ -307,11 +306,42 @@ ${corps}
 
 // ---------- Parcours ----------
 
+// Page d'entrée : l'introduction, puis un lien vers chacune des quatre pages
 export function pageParcours(lang) {
   const p = parcours[lang];
-  const t = ui[lang];
-  const a = ancres[lang];
 
+  const tuiles = sousParcours
+    .map(
+      (cle, i) => `<li id="${ancres[lang][cle]}" ${apparition(i)}><a class="tuile tuile--simple" href="${routes[cle][lang]}"><span class="tuile__titre">${p[cle]}</span><span class="tuile__texte">${pagesParcours[lang][cle].texte}</span>${icones.fleche}</a></li>`
+    )
+    .join("\n          ");
+
+  const contenu = `
+    ${entetePage({
+      surtitre: p.surtitre,
+      h1: p.h1,
+      intro: p.intro.map((x) => `<p>${x}</p>`).join(""),
+      classe: "entete-page--large",
+    })}
+    <div class="conteneur parcours">
+      <ul class="tuiles">
+          ${tuiles}
+      </ul>
+    </div>`;
+
+  return page({
+    lang,
+    cle: "parcours",
+    titre: p.titre,
+    description: p.description,
+    chemin: routes.parcours[lang],
+    alternatif: routes.parcours[autreLangue(lang)],
+    contenu,
+  });
+}
+
+function blocExperiences(lang) {
+  const t = ui[lang];
   const frise = projets
     .map((pr, i) => {
       const c = pr[lang];
@@ -323,7 +353,7 @@ export function pageParcours(lang) {
             <p class="frise__date">${c.date}</p>
             <div class="frise__carte">
               <p class="frise__type">${c.type}</p>
-              <h3>${e.poste}</h3>
+              <h2>${e.poste}</h2>
               <p class="frise__lieu">${e.lieu}</p>
               <p>${c.resume}</p>
               ${points}
@@ -334,6 +364,12 @@ export function pageParcours(lang) {
     })
     .join("\n          ");
 
+  return `<ol class="frise">
+          ${frise}
+        </ol>`;
+}
+
+function blocCompetences(lang) {
   const cartesCompetences = competences[lang]
     .map(
       (g, i) => `<div class="competence${g.vedette ? " competence--vedette" : ""}" ${apparition(i % 2)}>
@@ -346,12 +382,19 @@ export function pageParcours(lang) {
     )
     .join("\n          ");
 
+  return `<dl class="competences">
+          ${cartesCompetences}
+        </dl>
+        <p class="langues" ${apparition()}>${parcours[lang].langues}</p>`;
+}
+
+function blocFormations(lang) {
   const friseFormations = formations[lang]
     .map(
       (f) => `<li class="frise__element${f.actuelle ? " frise__element--actuelle" : ""}" ${apparition()}>
             <p class="frise__date">${f.date}</p>
             <div class="frise__carte frise__carte--simple">
-              <h3>${f.titre}</h3>
+              <h2>${f.titre}</h2>
               <p class="frise__lieu">${f.lieu}</p>
               <p>${f.texte}</p>
             </div>
@@ -359,69 +402,46 @@ export function pageParcours(lang) {
     )
     .join("\n          ");
 
-  const sousNav = [
-    [a.experiences, p.experiences],
-    [a.competences, p.competences],
-    [a.formations, p.formations],
-    [a.horsEcran, p.horsEcran],
-  ];
+  return `<ol class="frise frise--compacte">
+          ${friseFormations}
+        </ol>`;
+}
+
+function blocHorsEcran(lang) {
+  return `<div class="hors-ecran" ${apparition()}>
+          <p>${parcours[lang].horsEcranTexte}</p>
+        </div>`;
+}
+
+const blocsParcours = {
+  experiences: blocExperiences,
+  competences: blocCompetences,
+  formations: blocFormations,
+  horsEcran: blocHorsEcran,
+};
+
+// Une page du sous-menu « Parcours »
+export function pageSousParcours(cle, lang) {
+  const p = parcours[lang];
+  const intro = cle === "formations" && p.introFormations ? `<p>${p.introFormations}</p>` : "";
 
   const contenu = `
     ${entetePage({
-      surtitre: p.surtitre,
-      h1: p.h1,
-      intro: p.intro.map((x) => `<p>${x}</p>`).join(""),
-      classe: "entete-page--large",
+      h1: p[cle],
+      intro,
+      retour: `<a class="retour" href="${routes.parcours[lang]}">${icones.flecheGauche} ${p.surtitre}</a>`,
     })}
-
     <div class="conteneur parcours">
-      <nav class="sous-nav" aria-label="${p.sousNav}" data-sous-nav>
-        <p class="sous-nav__titre" aria-hidden="true">${p.sousNav}</p>
-        <ul>
-          ${sousNav.map(([id, lib]) => `<li><a href="#${id}">${lib}</a></li>`).join("\n          ")}
-        </ul>
-      </nav>
-
-      <div class="parcours__contenu">
-        <section class="bloc" id="${a.experiences}" aria-labelledby="${a.experiences}-titre">
-          <h2 class="section__titre" id="${a.experiences}-titre" ${apparition()}>${p.experiences}</h2>
-          <ol class="frise">
-          ${frise}
-          </ol>
-        </section>
-
-        <section class="bloc" id="${a.competences}" aria-labelledby="${a.competences}-titre">
-          <h2 class="section__titre" id="${a.competences}-titre" ${apparition()}>${p.competences}</h2>
-          <dl class="competences">
-          ${cartesCompetences}
-          </dl>
-          <p class="langues" ${apparition()}>${p.langues}</p>
-        </section>
-
-        <section class="bloc" id="${a.formations}" aria-labelledby="${a.formations}-titre">
-          <h2 class="section__titre" id="${a.formations}-titre" ${apparition()}>${p.formations}</h2>
-          ${p.introFormations ? `<p class="section__intro" ${apparition()}>${p.introFormations}</p>` : ""}
-          <ol class="frise frise--compacte">
-          ${friseFormations}
-          </ol>
-        </section>
-
-        <section class="bloc" id="${a.horsEcran}" aria-labelledby="${a.horsEcran}-titre">
-          <div class="hors-ecran" ${apparition()}>
-            <h2 class="section__titre" id="${a.horsEcran}-titre">${p.horsEcran}</h2>
-            <p>${p.horsEcranTexte}</p>
-          </div>
-        </section>
-      </div>
+        ${blocsParcours[cle](lang)}
     </div>`;
 
   return page({
     lang,
-    cle: "parcours",
-    titre: p.titre,
-    description: p.description,
-    chemin: routes.parcours[lang],
-    alternatif: routes.parcours[autreLangue(lang)],
+    cle,
+    titre: `${p[cle]} | Lucie Valette`,
+    description: pagesParcours[lang][cle].description,
+    chemin: routes[cle][lang],
+    alternatif: routes[cle][autreLangue(lang)],
     contenu,
   });
 }

@@ -10,7 +10,11 @@ Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025, projet BotU
 | --- | --- | --- |
 | `/` | `/en/` | Accueil : présentation, projets phares, outils |
 | `/projets/` | `/en/projects/` | Liste des projets, puis une étude de cas par projet |
-| `/parcours/` | `/en/background/` | Expériences, compétences, formations |
+| `/parcours/` | `/en/background/` | Introduction, liens vers les quatre pages du parcours |
+| `/parcours/experiences/` | `/en/background/experience/` | Expériences |
+| `/parcours/competences/` | `/en/background/skills/` | Compétences |
+| `/parcours/formations/` | `/en/background/education/` | Formations |
+| `/parcours/hors-ecran/` | `/en/background/away/` | En dehors de l'écran |
 | `/contact/` | `/en/contact/` | E-mail, disponibilité, liens |
 | `/mentions-legales/` | `/en/legal-notice/` | Mentions légales |
 
@@ -18,7 +22,7 @@ Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025, projet BotU
 
 - Un petit générateur de site statique écrit en Node.js, sans aucune dépendance (`construire.mjs`). Le menu, le pied de page et les balises `<head>` sont écrits une seule fois et partagés par toutes les pages, dans les deux langues.
 - CSS écrit à la main (`assets/css/style.css`), mise en page pleine largeur, animations au défilement et transitions entre les pages. Toutes les animations sont coupées si le système demande de réduire les mouvements.
-- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, sous-menu de la page Parcours, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
+- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, fermeture du sous-menu Parcours, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
 - Polices Lora et Source Sans 3 hébergées sur le site, sans appel à Google Fonts. Pas de cookie, pas de mesure d'audience.
 - Accessibilité visée : niveau AA (navigation au clavier, contrastes, textes alternatifs, lien d'évitement).
 - Vraies URL par page avec balises `hreflang`, sitemap généré automatiquement et données structurées.
