@@ -17,9 +17,9 @@ const filBoucle = `<svg class="fil fil--boucle" viewBox="0 0 1000 86" fill="none
           <path pathLength="1" d="M260 -200 V0 C260 60 400 48 470 46 C525 44 545 12 515 8 C485 6 480 44 535 46 C620 50 740 30 740 86 V300"/>
         </svg>`;
 
-// Accueil : le fil traverse les deux premières cartes, revient entre les deux lignes, puis traverse les suivantes.
+// Accueil : le fil traverse les deux cartes, puis descend jusqu'au bouton « Tous les projets ».
 const filCartes = `<svg class="fil fil--cartes" viewBox="0 0 1200 1000" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false" ${apparition()}>
-          <path d="M-120 230 C100 200 400 280 600 250 C800 220 1000 250 1180 250 C1250 250 1250 500 1180 500 C1000 500 800 504 640 506 C570 508 565 484 598 484 C632 484 628 508 560 506 C400 502 200 500 20 500 C-50 500 -50 750 20 750 C200 750 400 780 600 750 C800 720 1100 780 1320 740"/>
+          <path d="M-120 300 C100 260 400 360 600 320 C800 280 1000 320 1180 320 C1260 320 1260 965 1160 965 C1050 965 960 972 880 974 C815 976 815 935 846 935 C878 935 876 976 810 974 C740 972 680 965 600 965"/>
         </svg>`;
 
 function couverture(p, { chargement = "lazy" } = {}) {
@@ -142,13 +142,13 @@ export function pageAccueil(lang) {
             <h2 class="section__titre" id="projets-titre">${a.projetsTitre}</h2>
             <p class="section__intro">${a.projetsIntro}</p>
           </div>
-          <a class="lien-fleche" href="${routes.projets[lang]}" ${apparition(1)}>${t.tousProjets} ${icones.fleche}</a>
         </div>
         <div class="projets-relies">
         ${filCartes}
         <ul class="grille-projets">
-      ${projets.map((p, i) => carteProjet(p, lang, i)).join("\n      ")}
+      ${projets.slice(0, 2).map((p, i) => carteProjet(p, lang, i)).join("\n      ")}
         </ul>
+        <a class="bouton" href="${routes.projets[lang]}">${t.tousProjets} ${icones.fleche}</a>
         </div>
       </div>
     </section>
