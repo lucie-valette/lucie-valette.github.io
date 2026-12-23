@@ -209,6 +209,53 @@ export const projets = [
     },
   },
   {
+    slug: "docker-monitoring",
+    image: { src: "/assets/img/docker-logs-dev.webp", largeur: 1258, hauteur: 583, ajuste: "cover" },
+    tags: ["Docker Compose", "Prometheus", "Grafana", "Traefik"],
+    fr: {
+      type: "Projet de cours",
+      date: "septembre 2026",
+      titre: "Déployer et surveiller une application avec Docker",
+      titreCourt: "Docker et monitoring",
+      titrePage: "Déployer et surveiller une application avec Docker | Lucie Valette",
+      description:
+        "Étude de cas d'un projet de cours de Virtualisation en BUT 3 : une application Node.js déployée avec Docker Compose derrière Traefik, avec ses logs et ses métriques. J'ai fait les stacks de logs et de monitoring.",
+      chapo:
+        "Une application en version dev et en version prod, et de quoi voir ce qui s'y passe : combien consomme chaque conteneur, et que disent les logs ?",
+      resume:
+        "Un projet de cours de Virtualisation, à cinq : faire tourner une application fournie avec Docker Compose, derrière Traefik, et suivre ses logs et sa consommation. J'ai fait les stacks de logs et de monitoring, avec Grafana et Prometheus.",
+      points: [],
+      role: "Stacks de logs et de monitoring, équipe de 5",
+      meta: [
+        ["Cadre", "Projet de cours de Virtualisation, BUT Informatique 3<sup>e</sup> année"],
+        ["Mon rôle", "Stacks de logs et de monitoring, équipe de 5"],
+        ["Technologies du projet", "Docker Compose, Traefik, Prometheus, cAdvisor, Grafana, Loki, Promtail, Keycloak, Node.js, MongoDB, PostgreSQL"],
+        ["Accès", "Dépôt GitLab privé de l'IUT"],
+      ],
+    },
+    en: {
+      type: "Course project",
+      date: "September 2026",
+      titre: "Deploying and monitoring an application with Docker",
+      titreCourt: "Docker and monitoring",
+      titrePage: "Deploying and monitoring an application with Docker | Lucie Valette",
+      description:
+        "Case study of a third-year course project in Virtualisation: a Node.js application deployed with Docker Compose behind Traefik, with its logs and metrics. I built the logs and monitoring stacks.",
+      chapo:
+        "An application in a dev and a prod version, and a way to see what is going on: how much does each container use, and what do the logs say?",
+      resume:
+        "A course project in Virtualisation, in a team of five: running a provided application with Docker Compose, behind Traefik, and following its logs and resource usage. I built the logs and monitoring stacks, with Grafana and Prometheus.",
+      points: [],
+      role: "Logs and monitoring stacks, team of 5",
+      meta: [
+        ["Setting", "Course project in Virtualisation, third year of the BUT in Computer Science"],
+        ["My role", "Logs and monitoring stacks, team of 5"],
+        ["Project technologies", "Docker Compose, Traefik, Prometheus, cAdvisor, Grafana, Loki, Promtail, Keycloak, Node.js, MongoDB, PostgreSQL"],
+        ["Access", "Private repository on the IUT's GitLab"],
+      ],
+    },
+  },
+  {
     slug: "imag",
     image: { src: "/assets/img/imag-cas-utilisation.webp", largeur: 610, hauteur: 750, ajuste: "contain" },
     tags: ["PHP", "Flight PHP", "Alpine.js", "Tailwind CSS", "MariaDB", "CAS"],
@@ -364,14 +411,14 @@ export const projets = [
 export const pageProjets = {
   fr: {
     titre: "Projets | Lucie Valette",
-    description: "Mes projets en détail : stage à l'IMAG, Nuit de l'Info 2025 et 2026 et BotUp, avec une étude de cas pour chacun.",
+    description: "Mes projets en détail : stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring et BotUp, avec une étude de cas pour chacun.",
     surtitre: "Projets",
     h1: "Des projets concrets, racontés en détail",
     intro: "Pour chacun : le contexte, mes choix techniques, les problèmes rencontrés et ce que je ferais autrement.",
   },
   en: {
     titre: "Projects | Lucie Valette",
-    description: "My projects in detail: internship at IMAG, Nuit de l'Info 2025 and 2026 and BotUp, each with a case study.",
+    description: "My projects in detail: internship at IMAG, Nuit de l'Info 2025 and 2026, a Docker and monitoring project and BotUp, each with a case study.",
     surtitre: "Projects",
     h1: "Real projects, told in detail",
     intro: "For each one: the context, my technical choices, the problems I ran into and what I would do differently.",
@@ -423,13 +470,13 @@ export const parcours = {
 // Présentation et description de chaque page du sous-menu « Parcours »
 export const pagesParcours = {
   fr: {
-    experiences: { texte: "Mon stage à l'IMAG, deux Nuits de l'Info et BotUp.", description: "Les expériences de Lucie Valette : stage à l'IMAG, Nuit de l'Info 2025 et 2026 et projet BotUp." },
+    experiences: { texte: "Mon stage à l'IMAG, deux Nuits de l'Info, un projet Docker et BotUp.", description: "Les expériences de Lucie Valette : stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring et projet BotUp." },
     competences: { texte: "Langages, web, bases de données, DevOps et méthodes.", description: "Les compétences de Lucie Valette : langages, web, bases de données, DevOps et méthodes." },
     formations: { texte: "BUT Informatique, BUT Génie biologique et baccalauréat.", description: "Les formations de Lucie Valette : BUT Informatique, BUT Génie biologique et baccalauréat." },
     horsEcran: { texte: "La danse, l'écriture et la lecture.", description: "Lucie Valette en dehors de l'écran : la danse, l'écriture et la lecture." },
   },
   en: {
-    experiences: { texte: "My internship at IMAG, two Nuits de l'Info and BotUp.", description: "Lucie Valette's experience: internship at IMAG, Nuit de l'Info 2025 and 2026 and the BotUp project." },
+    experiences: { texte: "My internship at IMAG, two Nuits de l'Info, a Docker project and BotUp.", description: "Lucie Valette's experience: internship at IMAG, Nuit de l'Info 2025 and 2026, a Docker and monitoring project and the BotUp project." },
     competences: { texte: "Languages, web, databases, DevOps and methods.", description: "Lucie Valette's skills: languages, web, databases, DevOps and methods." },
     formations: { texte: "BUT in Computer Science, BUT in Biological Engineering and baccalauréat.", description: "Lucie Valette's education: BUT in Computer Science, BUT in Biological Engineering and baccalauréat." },
     horsEcran: { texte: "Dance, writing and reading.", description: "Lucie Valette away from the screen: dance, writing and reading." },
@@ -610,12 +657,14 @@ export const mentions = {
 export const experiences = {
   fr: {
     "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Conception fonctionnelle et participation au développement, équipe de 5" },
+    "docker-monitoring": { poste: "Projet Docker et monitoring", lieu: "Stacks de logs et de monitoring, équipe de 5" },
     imag: { poste: "Développeuse web full-stack", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
     "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Développeuse, équipe de 5" },
     botup: { poste: "BotUp, plateforme de scrutins en ligne", lieu: "Product Owner et développeuse, équipe de 4" },
   },
   en: {
     "nuit-de-l-info-2026": { poste: "Nuit de l'Info 2026", lieu: "Functional design and participation in development, team of 5" },
+    "docker-monitoring": { poste: "Docker and monitoring project", lieu: "Logs and monitoring stacks, team of 5" },
     imag: { poste: "Full-stack web developer", lieu: "Institut Montpelliérain Alexander Grothendieck (IMAG), Montpellier" },
     "nuit-de-l-info": { poste: "Nuit de l'Info 2025", lieu: "Developer, team of 5" },
     botup: { poste: "BotUp, an online voting platform", lieu: "Product Owner and developer, team of 4" },

@@ -2,7 +2,7 @@
 
 Mon portfolio de développeuse web : https://lucie-valette.github.io
 
-Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet BotUp), mon parcours et mes compétences, en français et en anglais.
+Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring, projet BotUp), mon parcours et mes compétences, en français et en anglais.
 
 ## Pages
 

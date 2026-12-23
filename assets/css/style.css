@@ -1927,6 +1927,78 @@ sup {
   text-align: center;
 }
 
+/* Extrait de code dans une étude de cas */
+.prose code {
+  font-size: 0.9em;
+}
+
+.prose pre {
+  margin-block: 1.5rem;
+  padding: 1.1rem 1.4rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--rose-50);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Schéma SVG écrit dans la page : ses couleurs viennent de :root */
+.schema svg {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.schema text {
+  fill: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 23px;
+  text-anchor: middle;
+}
+
+.schema .schema__nom {
+  fill: var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.schema .schema__titre {
+  fill: var(--rose-700);
+  font-weight: 700;
+}
+
+.schema .schema__gauche {
+  text-anchor: start;
+}
+
+.schema__boite {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.schema__boite--rose {
+  fill: var(--rose-100);
+  stroke: var(--rose-700);
+}
+
+.schema__trait {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.schema__trait--fleche {
+  marker-end: url(#fleche);
+}
+
+.schema marker path {
+  fill: var(--muted);
+}
+
 /* ---------- Page Parcours ---------- */
 
 .parcours {

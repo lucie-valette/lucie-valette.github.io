@@ -1,0 +1,110 @@
+<h2>Le sujet</h2>
+<p>C'est un projet de cours de Virtualisation, fait à cinq en troisième année de BUT. Le code de l'application, en Node.js et MongoDB, était fourni. Le travail portait sur tout ce qui l'entoure : la faire tourner avec Docker en version dev et en version prod, la rendre accessible par un reverse proxy, puis suivre ses logs et sa consommation.</p>
+
+<h2>L'architecture</h2>
+<p>Le projet est découpé en sept stacks. Chacune a son dossier, son <code>docker-compose.yml</code> et ses variables dans un fichier <code>.env</code>. Un script les lance toutes.</p>
+<figure class="figure schema">
+  <svg viewBox="0 0 640 622" role="img" aria-label="Schéma de l'architecture. Le navigateur passe par Traefik, seul à ouvrir un port, le port 80. Traefik envoie ensuite vers six stacks : dev avec Node.js, MongoDB et mongo-express, prod avec Node.js et MongoDB, secure qui est une copie de prod avec connexion, keycloak avec Keycloak et PostgreSQL, logs avec Grafana, Loki et Promtail, et monitoring avec Prometheus et cAdvisor.">
+    <path class="schema__trait" d="M320 56 V84 M320 164 V562 M290 254 H350 M290 408 H350 M290 562 H350"/>
+    <text class="schema__nom" x="320" y="40">Navigateur</text>
+    <rect class="schema__boite" x="170" y="84" width="300" height="80" rx="12"/>
+    <text class="schema__nom" x="320" y="120">Traefik</text>
+    <text x="320" y="150">seul port ouvert : 80</text>
+    <rect class="schema__boite" x="0" y="194" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="145" y="230">dev</text>
+    <text x="145" y="260">Node.js, MongoDB,</text>
+    <text x="145" y="288">mongo-express</text>
+    <rect class="schema__boite" x="350" y="194" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="495" y="230">prod</text>
+    <text x="495" y="260">Node.js, MongoDB</text>
+    <rect class="schema__boite" x="0" y="348" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="145" y="384">secure</text>
+    <text x="145" y="414">copie de prod,</text>
+    <text x="145" y="442">avec connexion</text>
+    <rect class="schema__boite" x="350" y="348" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="495" y="384">keycloak</text>
+    <text x="495" y="414">Keycloak, PostgreSQL</text>
+    <rect class="schema__boite schema__boite--rose" x="0" y="502" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="145" y="538">logs</text>
+    <text x="145" y="568">Grafana, Loki,</text>
+    <text x="145" y="596">Promtail</text>
+    <rect class="schema__boite schema__boite--rose" x="350" y="502" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="495" y="538">monitoring</text>
+    <text x="495" y="568">Prometheus, cAdvisor</text>
+  </svg>
+  <figcaption>Les sept stacks du projet. En rose, les deux que j'ai faites.</figcaption>
+</figure>
+<p>Traefik reçoit toutes les requêtes et les envoie au bon conteneur selon le sous-domaine. Les bases de données restent sur un réseau interne à leur stack : elles ne sont pas joignables de l'extérieur.</p>
+<p>La dev et la prod font tourner la même application. La dev sert à modifier le code, la prod utilise des versions fixées et conserve ses données.</p>
+
+<h2>Ma part : les logs et le monitoring</h2>
+<p>Dans l'équipe, j'ai fait les stacks <code>logs</code> et <code>monitoring</code> : leur <code>docker-compose.yml</code> et leur <code>.env</code>. Elles répondent à deux questions différentes : que se passe-t-il dans les conteneurs, et combien consomment-ils ?</p>
+<figure class="figure schema">
+  <svg viewBox="0 0 640 516" role="img" aria-label="Schéma des deux circuits. Métriques : Prometheus va chercher toutes les 15 secondes les mesures de cAdvisor, CPU et mémoire, et celles de Traefik, les requêtes reçues. Logs : Promtail lit les logs de Docker et les envoie à Loki, qui les stocke. Grafana interroge Loki pour les afficher.">
+    <defs><marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+    <path class="schema__trait schema__trait--fleche" d="M18 136 V274 H48"/>
+    <path class="schema__trait schema__trait--fleche" d="M18 274 V384 H48"/>
+    <path class="schema__trait schema__trait--fleche" d="M495 136 V226"/>
+    <path class="schema__trait schema__trait--fleche" d="M495 420 V322"/>
+    <text x="34" y="188" class="schema__gauche">toutes les 15 s</text>
+    <text x="510" y="188" class="schema__gauche">interroge</text>
+    <text x="510" y="378" class="schema__gauche">envoie</text>
+    <rect class="schema__boite schema__boite--rose" x="0" y="44" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="145" y="80">Prometheus</text>
+    <text x="145" y="110">stocke les mesures</text>
+    <rect class="schema__boite schema__boite--rose" x="350" y="44" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="495" y="80">Grafana</text>
+    <text x="495" y="110">affiche les logs</text>
+    <rect class="schema__boite" x="50" y="228" width="240" height="92" rx="12"/>
+    <text class="schema__nom" x="170" y="264">cAdvisor</text>
+    <text x="170" y="294">CPU et mémoire</text>
+    <rect class="schema__boite" x="350" y="228" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="495" y="264">Loki</text>
+    <text x="495" y="294">stocke les logs</text>
+    <rect class="schema__boite" x="50" y="338" width="240" height="92" rx="12"/>
+    <text class="schema__nom" x="170" y="374">Traefik</text>
+    <text x="170" y="404">requêtes reçues</text>
+    <rect class="schema__boite" x="350" y="422" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="495" y="458">Promtail</text>
+    <text x="495" y="488">lit les logs de Docker</text>
+    <text class="schema__titre" x="145" y="24">Métriques</text>
+    <text class="schema__titre" x="495" y="24">Logs</text>
+  </svg>
+  <figcaption>Les flèches indiquent qui contacte qui. Les deux circuits sont séparés.</figcaption>
+</figure>
+<p><strong>Prometheus, pour les métriques.</strong> Il n'attend pas qu'on lui envoie les mesures, il va les chercher. Sa configuration tient en quelques lignes : un intervalle et deux cibles.</p>
+<pre><code>global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: 'traefik'
+    static_configs:
+      - targets: ['traefik:8082']
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']</code></pre>
+<p>cAdvisor mesure le processeur et la mémoire de chaque conteneur. Traefik compte les requêtes, mais il ne donne pas ses métriques par défaut : je les ai activées dans sa configuration, sur un port à part qui n'est pas ouvert à l'extérieur. Les noms <code>traefik</code> et <code>cadvisor</code> suffisent comme adresses, parce que Docker les traduit sur les réseaux que ces conteneurs partagent avec Prometheus.</p>
+<p><strong>Grafana, pour les logs.</strong> Promtail lit les logs de tous les conteneurs et y ajoute le nom du conteneur, puis Loki les stocke. La connexion entre Grafana et Loki est écrite dans la configuration, donc elle est déjà en place au démarrage. Il reste à filtrer, par exemple avec <code>{container="prod_app"}</code> pour ne voir que la prod.</p>
+<p>Dans ce projet, Grafana affiche seulement les logs. Les métriques se consultent dans l'interface de Prometheus.</p>
+
+<h2>La même application, deux niveaux de logs</h2>
+<p>Une variable, <code>LOG_LEVEL</code>, règle la quantité de logs : <code>debug</code> en dev, <code>warn</code> en prod. Pour le vérifier, on a affiché la liste et tenté une insertion vide sur les deux versions.</p>
+<figure class="figure">
+  <img src="/assets/img/docker-logs-dev.webp" width="1258" height="583" loading="lazy"
+    alt="Logs de la dev dans Grafana : l'installation des dépendances npm, la connexion à MongoDB, le démarrage du serveur sur le port 3000, puis chaque requête reçue.">
+  <figcaption>En dev, tout s'affiche : le démarrage, la connexion à la base et chaque requête.</figcaption>
+</figure>
+<figure class="figure">
+  <img src="/assets/img/docker-logs-prod.webp" width="1258" height="643" loading="lazy"
+    alt="Logs de la prod dans Grafana, filtrés sur le conteneur prod_app. Une seule ligne apparaît, un avertissement : tentative d'insertion refusée, label manquant.">
+  <figcaption>En prod, il ne reste que l'avertissement sur l'insertion refusée.</figcaption>
+</figure>
+
+<h2>Limiter les ressources</h2>
+<p>Chaque conteneur a une limite de mémoire et de processeur, pour qu'un seul ne prenne pas toute la machine. Les limites partent de la consommation réelle, relevée avec <code>docker stats</code> : on prend le palier au-dessus, avec plus de marge pour ce qui grossit avec les données.</p>
+<ul>
+  <li>Grafana consommait 313 Mo : sa limite est à 512 Mo.</li>
+  <li>Prometheus consommait 37 Mo, mais il stocke des mesures en continu : sa limite est à 256 Mo.</li>
+  <li>Au total, les limites font environ 5,3 Go, ce qui tient sur une machine de 8 Go.</li>
+</ul>
+
+<p class="note">Le dépôt est sur le GitLab de l'IUT et il est privé, je ne peux donc pas mettre de lien.</p>
