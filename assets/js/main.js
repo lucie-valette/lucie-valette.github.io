@@ -2,7 +2,7 @@
 // 1. menu mobile ;
 // 2. ombre sous l'en-tête quand on défile ;
 // 3. apparition des blocs au défilement ;
-// 4. fermeture du sous-menu « Parcours » ;
+// 4. fermeture des sous-menus « Projets » et « Parcours » ;
 // 5. copie de l'adresse e-mail.
 
 (function () {
@@ -79,15 +79,17 @@
     });
   }
 
-  // 4. Sous-menu « Parcours » : <details> s'ouvre tout seul,
+  // 4. Sous-menus : <details> s'ouvre tout seul,
   //    on ajoute seulement la fermeture (clic à côté, touche Échap, sortie au clavier).
-  var sousMenu = document.querySelector("[data-sous-menu]");
-  if (sousMenu) {
+  //    Sur mobile, les sous-menus sont l'un sous l'autre : fermer le premier décalerait
+  //    le second pendant qu'on appuie dessus, donc chacun reste ouvert.
+  var menuLarge = window.matchMedia("(min-width: 56rem)");
+  document.querySelectorAll("[data-sous-menu]").forEach(function (sousMenu) {
     document.addEventListener("click", function (e) {
-      if (!sousMenu.contains(e.target)) sousMenu.open = false;
+      if (menuLarge.matches && !sousMenu.contains(e.target)) sousMenu.open = false;
     });
     sousMenu.addEventListener("focusout", function (e) {
-      if (e.relatedTarget && !sousMenu.contains(e.relatedTarget)) sousMenu.open = false;
+      if (menuLarge.matches && e.relatedTarget && !sousMenu.contains(e.relatedTarget)) sousMenu.open = false;
     });
     sousMenu.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || !sousMenu.open) return;
@@ -95,7 +97,7 @@
       sousMenu.open = false;
       sousMenu.querySelector("summary").focus();
     });
-  }
+  });
 
   // 5. Bouton « Copier l'adresse »
   var copie = document.querySelector(".copie");

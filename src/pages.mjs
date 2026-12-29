@@ -2,7 +2,7 @@
 
 import { readFileSync } from "node:fs";
 import {
-  site, routes, routeProjet, sousParcours, ui, accueil, stack, projets, pageProjets,
+  site, routes, routeProjet, categoriesProjets, sousParcours, ui, accueil, stack, projets, pageProjets, pagesCategories,
   parcours, pagesParcours, ancres, competences, formations, experiences, contact, mentions,
 } from "./donnees.mjs";
 import { page, icones, tags, surtitre, apparition } from "./gabarits.mjs";
@@ -194,10 +194,11 @@ export function pageAccueil(lang) {
 
 // ---------- Liste des projets ----------
 
-export function pageProjetsListe(lang) {
-  const p = pageProjets[lang];
+// Les projets d'une catégorie, l'un sous l'autre. « titre » est le niveau de titre de chaque projet.
+function listeProjets(categorie, lang, { titre, premiere = true }) {
   const t = ui[lang];
-  const lignes = projets
+  const liste = projets.filter((pr) => pr.categorie === categorie);
+  const lignes = liste
     .map((pr, i) => {
       const c = pr[lang];
       const points = c.points.length
@@ -205,29 +206,50 @@ export function pageProjetsListe(lang) {
         : "";
       return `<article class="projet-ligne${i % 2 ? " projet-ligne--inverse" : ""}" ${apparition()}>
           <a class="projet-ligne__visuel" href="${routeProjet(pr.slug, lang)}" tabindex="-1" aria-hidden="true">
-            ${couverture(pr, { chargement: i === 0 ? "eager" : "lazy" })}
+            ${couverture(pr, { chargement: premiere && i === 0 ? "eager" : "lazy" })}
           </a>
           <div class="projet-ligne__texte">
             <p class="carte-projet__type">${c.type} <span aria-hidden="true">·</span> ${c.date}</p>
-            <h2><a href="${routeProjet(pr.slug, lang)}">${c.titre}</a></h2>
+            <${titre} class="projet-ligne__titre"><a href="${routeProjet(pr.slug, lang)}">${c.titre}</a></${titre}>
             <p class="projet-ligne__role">${c.role}</p>
             <p>${c.resume}</p>
             ${points}
             ${tags(pr.tags, t.technos)}
             <a class="bouton" href="${routeProjet(pr.slug, lang)}">${t.lireEtude}<span class="sr-only"> : ${c.titreCourt}</span> ${icones.fleche}</a>
           </div>
-          ${i < projets.length - 1 ? filBoucle : ""}
+          ${i < liste.length - 1 ? filBoucle : ""}
         </article>`;
     })
     .join("\n        ");
 
-  const contenu = `
-    ${entetePage({ surtitre: p.surtitre, h1: p.h1, intro: `<p>${p.intro}</p>` })}
-    <section class="section section--serree">
-      <div class="conteneur liste-projets">
+  return `<div class="liste-projets">
         ${lignes}
+        </div>`;
+}
+
+// Tous les projets, rangés par catégorie
+export function pageProjetsListe(lang) {
+  const p = pageProjets[lang];
+  const groupes = categoriesProjets
+    .map((cle, i) => {
+      const c = pagesCategories[lang][cle];
+      return `<section class="section section--serree" aria-labelledby="${cle}">
+      <div class="conteneur">
+        <div class="section__tete">
+          <div>
+            <h2 class="section__titre" id="${cle}">${c.nom}</h2>
+            <p class="section__intro">${c.intro}</p>
+          </div>
+        </div>
+        ${listeProjets(cle, lang, { titre: "h3", premiere: i === 0 })}
       </div>
     </section>`;
+    })
+    .join("\n    ");
+
+  const contenu = `
+    ${entetePage({ surtitre: p.surtitre, h1: p.h1, intro: `<p>${p.intro}</p>` })}
+    ${groupes}`;
 
   return page({
     lang,
@@ -236,6 +258,33 @@ export function pageProjetsListe(lang) {
     description: p.description,
     chemin: routes.projets[lang],
     alternatif: routes.projets[autreLangue(lang)],
+    contenu,
+  });
+}
+
+// Une page du sous-menu « Projets »
+export function pageCategorie(cle, lang) {
+  const c = pagesCategories[lang][cle];
+
+  const contenu = `
+    ${entetePage({
+      h1: c.nom,
+      intro: `<p>${c.intro}</p>`,
+      retour: `<a class="retour" href="${routes.projets[lang]}">${icones.flecheGauche} ${ui[lang].retourProjets}</a>`,
+    })}
+    <section class="section section--serree">
+      <div class="conteneur">
+        ${listeProjets(cle, lang, { titre: "h2" })}
+      </div>
+    </section>`;
+
+  return page({
+    lang,
+    cle,
+    titre: `${c.nom} | Lucie Valette`,
+    description: c.description,
+    chemin: routes[cle][lang],
+    alternatif: routes[cle][autreLangue(lang)],
     contenu,
   });
 }
@@ -294,7 +343,7 @@ ${corps}
 
   return page({
     lang,
-    cle: "projets",
+    cle: pr.categorie,
     sousPage: true,
     titre: c.titrePage,
     description: c.description,
@@ -342,7 +391,9 @@ export function pageParcours(lang) {
 
 function blocExperiences(lang) {
   const t = ui[lang];
+  // Les projets personnels restent dans la page Projets
   const frise = projets
+    .filter((pr) => experiences[lang][pr.slug])
     .map((pr, i) => {
       const c = pr[lang];
       const e = experiences[lang][pr.slug];

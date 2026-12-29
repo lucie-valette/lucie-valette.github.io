@@ -521,7 +521,7 @@ sup {
   display: block;
 }
 
-/* Sous-menu « Parcours » : un <details>, qui s'ouvre au clic même sans JavaScript */
+/* Sous-menus « Projets » et « Parcours » : un <details>, qui s'ouvre au clic même sans JavaScript */
 .sous-menu {
   position: relative;
 }
@@ -1670,17 +1670,17 @@ sup {
   gap: 1rem;
 }
 
-.projet-ligne__texte h2 {
+.projet-ligne__titre {
   font-size: clamp(1.75rem, 3vw, 2.6rem);
   letter-spacing: -0.02em;
 }
 
-.projet-ligne__texte h2 a {
+.projet-ligne__titre a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.projet-ligne__texte h2 a:hover {
+.projet-ligne__titre a:hover {
   color: var(--rose-700);
 }
 

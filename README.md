@@ -2,14 +2,16 @@
 
 Mon portfolio de développeuse web : https://lucie-valette.github.io
 
-Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring, projet BotUp), mon parcours et mes compétences, en français et en anglais.
+Le site présente mes projets (Vigie, stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring, projet BotUp), mon parcours et mes compétences, en français et en anglais.
 
 ## Pages
 
 | Français | Anglais | Contenu |
 | --- | --- | --- |
 | `/` | `/en/` | Accueil : présentation, projets phares, outils |
-| `/projets/` | `/en/projects/` | Liste des projets, puis une étude de cas par projet |
+| `/projets/` | `/en/projects/` | Tous les projets par catégorie, puis une étude de cas par projet |
+| `/projets/professionnels-et-academiques/` | `/en/projects/professional-and-academic/` | Projets professionnels et académiques |
+| `/projets/personnels/` | `/en/projects/personal/` | Projets personnels |
 | `/parcours/` | `/en/background/` | Introduction, liens vers les quatre pages du parcours |
 | `/parcours/experiences/` | `/en/background/experience/` | Expériences |
 | `/parcours/competences/` | `/en/background/skills/` | Compétences |
@@ -22,7 +24,7 @@ Le site présente mes projets (stage à l'IMAG, Nuit de l'Info 2025 et 2026, pro
 
 - Un petit générateur de site statique écrit en Node.js, sans aucune dépendance (`construire.mjs`). Le menu, le pied de page et les balises `<head>` sont écrits une seule fois et partagés par toutes les pages, dans les deux langues.
 - CSS écrit à la main (`assets/css/style.css`), mise en page pleine largeur, animations au défilement et transitions entre les pages. Toutes les animations sont coupées si le système demande de réduire les mouvements.
-- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, fermeture du sous-menu Parcours, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
+- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, fermeture des sous-menus Projets et Parcours, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
 - Polices Lora et Source Sans 3 hébergées sur le site, sans appel à Google Fonts. Pas de cookie, pas de mesure d'audience.
 - Accessibilité visée : niveau AA (navigation au clavier, contrastes, textes alternatifs, lien d'évitement).
 - Vraies URL par page avec balises `hreflang`, sitemap généré automatiquement et données structurées.
