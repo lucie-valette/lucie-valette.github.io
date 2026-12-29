@@ -1,6 +1,6 @@
 // Morceaux de HTML communs à toutes les pages : <head>, menu, pied de page, petits composants.
 
-import { site, routes, sousParcours, ui, parcours } from "./donnees.mjs";
+import { site, routes, categoriesProjets, sousParcours, ui, parcours, pagesCategories } from "./donnees.mjs";
 
 // ---------- Icônes (SVG en ligne, décoratives) ----------
 
@@ -36,14 +36,23 @@ export const apparition = (delai = 0) =>
 
 // ---------- Menu ----------
 
-// « Parcours » ouvre un sous-menu. La balise <details> gère l'ouverture au clic et au clavier.
-function sousMenu(lang, cle) {
-  const actif = cle === "parcours" || sousParcours.includes(cle);
-  const liens = sousParcours
-    .map((k) => `<li><a href="${routes[k][lang]}"${k === cle ? ` aria-current="page"` : ""}>${parcours[lang][k]}</a></li>`)
+// « Projets » et « Parcours » ouvrent chacun un sous-menu
+const sousMenus = {
+  projets: { cles: categoriesProjets, nom: (k, lang) => pagesCategories[lang][k].nom },
+  parcours: { cles: sousParcours, nom: (k, lang) => parcours[lang][k] },
+};
+
+// La balise <details> gère l'ouverture au clic et au clavier.
+// « sousPage » : on est sur une étude de cas, donc à l'intérieur de la catégorie et pas sur sa page.
+function sousMenu(parent, lang, cle, sousPage) {
+  const { cles, nom } = sousMenus[parent];
+  const actif = cle === parent || cles.includes(cle);
+  const courant = ` aria-current="${sousPage ? "true" : "page"}"`;
+  const liens = cles
+    .map((k) => `<li><a href="${routes[k][lang]}"${k === cle ? courant : ""}>${nom(k, lang)}</a></li>`)
     .join("");
   return `<li><details class="sous-menu" data-sous-menu>
-            <summary class="nav__lien"${actif ? ` aria-current="true"` : ""}>${ui[lang].nav.parcours} ${icones.chevron}</summary>
+            <summary class="nav__lien"${actif ? ` aria-current="true"` : ""}>${ui[lang].nav[parent]} ${icones.chevron}</summary>
             <ul>${liens}</ul>
           </details></li>`;
 }
@@ -53,9 +62,8 @@ function entete({ lang, cle, alternatif, sousPage }) {
   const autre = lang === "fr" ? "en" : "fr";
   const liens = ["accueil", "projets", "parcours", "contact"]
     .map((k) => {
-      if (k === "parcours") return sousMenu(lang, cle);
-      const actif = k === cle;
-      const courant = actif ? ` aria-current="${sousPage ? "true" : "page"}"` : "";
+      if (sousMenus[k]) return sousMenu(k, lang, cle, sousPage);
+      const courant = k === cle ? ` aria-current="page"` : "";
       return `<li><a class="nav__lien" href="${routes[k][lang]}"${courant}>${t.nav[k]}</a></li>`;
     })
     .join("\n          ");

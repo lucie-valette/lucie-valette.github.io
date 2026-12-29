@@ -16,6 +16,8 @@ export const site = {
 export const routes = {
   accueil: { fr: "/", en: "/en/" },
   projets: { fr: "/projets/", en: "/en/projects/" },
+  projetsProAcademiques: { fr: "/projets/professionnels-et-academiques/", en: "/en/projects/professional-and-academic/" },
+  projetsPersonnels: { fr: "/projets/personnels/", en: "/en/projects/personal/" },
   parcours: { fr: "/parcours/", en: "/en/background/" },
   experiences: { fr: "/parcours/experiences/", en: "/en/background/experience/" },
   competences: { fr: "/parcours/competences/", en: "/en/background/skills/" },
@@ -27,6 +29,9 @@ export const routes = {
 
 export const routeProjet = (slug, lang) =>
   lang === "fr" ? `/projets/${slug}/` : `/en/projects/${slug}/`;
+
+// Pages du sous-menu « Projets », dans l'ordre. Chaque projet indique la sienne avec « categorie ».
+export const categoriesProjets = ["projetsProAcademiques", "projetsPersonnels"];
 
 // Pages du sous-menu « Parcours », dans l'ordre
 export const sousParcours = ["experiences", "competences", "formations", "horsEcran"];
@@ -162,7 +167,58 @@ export const stack = [
 
 export const projets = [
   {
+    slug: "vigie",
+    categorie: "projetsPersonnels",
+    image: { src: "/assets/img/vigie-statut.webp", largeur: 1400, hauteur: 875, ajuste: "cover" },
+    tags: ["Python", "pytest", "GitHub Actions", "GitHub Pages"],
+    fr: {
+      type: "Projet personnel",
+      date: "décembre 2026",
+      titre: "Vigie : savoir si les sites étudiants sont en panne",
+      titreCourt: "Vigie, l'état des sites étudiants",
+      titrePage: "Vigie : savoir si les sites étudiants sont en panne | Lucie Valette",
+      description:
+        "Étude de cas de Vigie, mon projet personnel : un script Python lancé par GitHub Actions vérifie Moodle, l'ENT et le GitLab de l'IUT, et une page publique affiche le résultat.",
+      chapo:
+        "« Moodle est en panne, ou c'est juste chez moi ? » Un script vérifie les sites que les étudiants utilisent, et une page donne la réponse.",
+      resume:
+        "Un script Python visite Moodle, l'ENT et le GitLab de l'IUT, puis note s'ils répondent et en combien de temps. GitHub Actions le lance quatre fois par jour et publie le résultat sur une page de statut. La première version est en ligne.",
+      points: [],
+      role: "Projet mené seule",
+      meta: [
+        ["Cadre", "Projet personnel, version 1 terminée"],
+        ["Mon rôle", "Script, tests et pipelines, seule sur le projet"],
+        ["Technologies", "Python, requests, pytest, GitHub Actions, GitHub Pages"],
+        ["Site", `<a href="https://lucie-valette.github.io/vigie/">Voir Vigie</a>`],
+        ["Code", `<a href="https://github.com/lucie-valette/vigie">Dépôt GitHub</a>`],
+      ],
+    },
+    en: {
+      type: "Personal project",
+      date: "December 2026",
+      titre: "Vigie: checking whether student websites are down",
+      titreCourt: "Vigie, a status page for student websites",
+      titrePage: "Vigie: checking whether student websites are down | Lucie Valette",
+      description:
+        "Case study of Vigie, my personal project: a Python script run by GitHub Actions checks the websites students use at the IUT de Montpellier, and a public page shows the result.",
+      chapo:
+        "“Is Moodle down, or is it just me?” A script checks the websites students use, and a page gives the answer.",
+      resume:
+        "A Python script visits Moodle, the student portal and the IUT's GitLab, then records whether they respond and how fast. GitHub Actions runs it four times a day and publishes the result on a status page. The first version is online.",
+      points: [],
+      role: "Solo project",
+      meta: [
+        ["Setting", "Personal project, version 1 complete"],
+        ["My role", "Script, tests and pipelines, working alone"],
+        ["Technologies", "Python, requests, pytest, GitHub Actions, GitHub Pages"],
+        ["Website", `<a href="https://lucie-valette.github.io/vigie/">See Vigie</a> (in French)`],
+        ["Code", `<a href="https://github.com/lucie-valette/vigie">GitHub repository</a>`],
+      ],
+    },
+  },
+  {
     slug: "nuit-de-l-info-2026",
+    categorie: "projetsProAcademiques",
     image: { src: "/assets/img/ndi2026-cockpit.webp", largeur: 1400, hauteur: 792, ajuste: "cover" },
     tags: ["TypeScript", "Three.js", "PHP", "GitHub Actions"],
     fr: {
@@ -210,6 +266,7 @@ export const projets = [
   },
   {
     slug: "docker-monitoring",
+    categorie: "projetsProAcademiques",
     image: { src: "/assets/img/docker-logs-dev.webp", largeur: 1258, hauteur: 583, ajuste: "cover" },
     tags: ["Docker Compose", "Prometheus", "Grafana", "Traefik"],
     fr: {
@@ -257,6 +314,7 @@ export const projets = [
   },
   {
     slug: "imag",
+    categorie: "projetsProAcademiques",
     image: { src: "/assets/img/imag-cas-utilisation.webp", largeur: 610, hauteur: 750, ajuste: "contain" },
     tags: ["PHP", "Flight PHP", "Alpine.js", "Tailwind CSS", "MariaDB", "CAS"],
     fr: {
@@ -314,6 +372,7 @@ export const projets = [
   },
   {
     slug: "nuit-de-l-info",
+    categorie: "projetsProAcademiques",
     image: null,
     tags: ["Vue.js", "JavaScript", "Git"],
     fr: {
@@ -361,6 +420,7 @@ export const projets = [
   },
   {
     slug: "botup",
+    categorie: "projetsProAcademiques",
     image: { src: "/assets/img/botup-question.webp", largeur: 1200, hauteur: 682, ajuste: "cover" },
     tags: ["PHP", "SQL", "JavaScript", "Tailwind CSS", "Scrum"],
     fr: {
@@ -411,17 +471,45 @@ export const projets = [
 export const pageProjets = {
   fr: {
     titre: "Projets | Lucie Valette",
-    description: "Mes projets en détail : stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring et BotUp, avec une étude de cas pour chacun.",
+    description: "Mes projets en détail : Vigie, stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring et BotUp, avec une étude de cas pour chacun.",
     surtitre: "Projets",
     h1: "Des projets concrets, racontés en détail",
     intro: "Pour chacun : le contexte, mes choix techniques, les problèmes rencontrés et ce que je ferais autrement.",
   },
   en: {
     titre: "Projects | Lucie Valette",
-    description: "My projects in detail: internship at IMAG, Nuit de l'Info 2025 and 2026, a Docker and monitoring project and BotUp, each with a case study.",
+    description: "My projects in detail: Vigie, internship at IMAG, Nuit de l'Info 2025 and 2026, a Docker and monitoring project and BotUp, each with a case study.",
     surtitre: "Projects",
     h1: "Real projects, told in detail",
     intro: "For each one: the context, my technical choices, the problems I ran into and what I would do differently.",
+  },
+};
+
+// Nom et présentation de chaque catégorie de projets (sous-menu, page Projets, page de la catégorie)
+export const pagesCategories = {
+  fr: {
+    projetsProAcademiques: {
+      nom: "Projets professionnels et académiques",
+      intro: "Mon stage, mes projets de cours et la Nuit de l'Info.",
+      description: "Les projets professionnels et académiques de Lucie Valette : stage à l'IMAG, Nuit de l'Info 2025 et 2026, projet Docker et monitoring et BotUp.",
+    },
+    projetsPersonnels: {
+      nom: "Projets personnels",
+      intro: "Ce que je construis de ma propre initiative, pour apprendre et pour répondre à un vrai besoin.",
+      description: "Les projets personnels de Lucie Valette, dont Vigie, qui vérifie si les sites étudiants répondent.",
+    },
+  },
+  en: {
+    projetsProAcademiques: {
+      nom: "Professional and academic projects",
+      intro: "My internship, my course projects and the Nuit de l'Info.",
+      description: "Lucie Valette's professional and academic projects: internship at IMAG, Nuit de l'Info 2025 and 2026, a Docker and monitoring project and BotUp.",
+    },
+    projetsPersonnels: {
+      nom: "Personal projects",
+      intro: "What I build on my own initiative, to learn and to meet a real need.",
+      description: "Lucie Valette's personal projects, including Vigie, which checks whether student websites respond.",
+    },
   },
 };
 

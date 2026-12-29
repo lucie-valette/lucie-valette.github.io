@@ -1,0 +1,75 @@
+<h2>Le besoin</h2>
+<p>Quand Moodle ne s'ouvre pas, on se demande toujours la même chose : est-ce le site, ou ma connexion ? Vigie répond à cette question pour trois sites utilisés par les étudiants de l'IUT de Montpellier : Moodle, l'ENT et le GitLab du département informatique.</p>
+<p>Le résultat tient sur une page publique : une phrase dit si tout répond, puis chaque site a son état et son temps de réponse.</p>
+<figure class="figure">
+  <img src="/assets/img/vigie-statut.webp" width="1400" height="875" loading="lazy"
+    alt="Page de statut de Vigie. Le titre annonce que tous les sites répondent. En dessous, Moodle, ENT et GitLab Info sont en ligne, chacun avec son temps de réponse en millisecondes.">
+  <figcaption>La page de statut, avec de vraies mesures.</figcaption>
+</figure>
+
+<h2>Comment ça marche</h2>
+<p>Il n'y a pas de serveur à gérer. GitHub Actions lance le script à heures fixes, et GitHub Pages affiche le résultat.</p>
+<figure class="figure schema">
+  <svg viewBox="0 0 640 560" role="img" aria-label="Schéma du fonctionnement. GitHub Actions lance vigie.py quatre fois par jour. Le script visite Moodle, l'ENT et le GitLab, puis écrit results.json. Ce fichier est publié sur GitHub Pages, où la page de statut l'affiche.">
+    <defs><marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+    <path class="schema__trait schema__trait--fleche" d="M145 92 V154"/>
+    <path class="schema__trait schema__trait--fleche" d="M290 202 H348"/>
+    <path class="schema__trait schema__trait--fleche" d="M145 248 V310"/>
+    <path class="schema__trait schema__trait--fleche" d="M145 404 V466"/>
+    <text x="160" y="130" class="schema__gauche">lance</text>
+    <text x="160" y="286" class="schema__gauche">écrit</text>
+    <text x="160" y="442" class="schema__gauche">est publié sur</text>
+    <rect class="schema__boite" x="0" y="0" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="145" y="36">GitHub Actions</text>
+    <text x="145" y="66">4 fois par jour</text>
+    <rect class="schema__boite schema__boite--rose" x="0" y="156" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="145" y="192">vigie.py</text>
+    <text x="145" y="222">le script Python</text>
+    <rect class="schema__boite" x="350" y="142" width="290" height="120" rx="12"/>
+    <text class="schema__nom" x="495" y="178">Sites visités</text>
+    <text x="495" y="208">Moodle, ENT,</text>
+    <text x="495" y="236">GitLab</text>
+    <rect class="schema__boite" x="0" y="312" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="145" y="348">results.json</text>
+    <text x="145" y="378">les mesures</text>
+    <rect class="schema__boite" x="0" y="468" width="290" height="92" rx="12"/>
+    <text class="schema__nom" x="145" y="504">GitHub Pages</text>
+    <text x="145" y="534">la page de statut</text>
+  </svg>
+  <figcaption>Le trajet d'une mesure. En rose, le script au centre du projet.</figcaption>
+</figure>
+<p>Le dépôt contient deux workflows, qui ont chacun leur rôle :</p>
+<ul>
+  <li><strong><code>test.yml</code></strong> se lance à chaque push : il installe le projet, exécute les tests, puis le script.</li>
+  <li><strong><code>check.yml</code></strong> se lance quatre fois par jour : il mesure les sites, puis publie la page avec les nouveaux résultats.</li>
+</ul>
+
+<h2>Que veut dire « en ligne » ?</h2>
+<p>Vigie cherche à savoir si le serveur fonctionne, pas si la page est la bonne. Un site est donc en ligne si son code HTTP est inférieur à 500.</p>
+<pre><code>def is_online(code):
+    return code &lt; 500</code></pre>
+<ul>
+  <li><strong>Le GitLab répond 302</strong>, car il redirige vers sa page de connexion. C'est son fonctionnement normal, il compte comme en ligne.</li>
+  <li><strong>Une erreur 500 ou plus</strong> compte comme une panne : le serveur signale lui-même un problème.</li>
+  <li><strong>Aucune réponse après 10 secondes</strong> compte aussi comme une panne. Le script le note et passe au site suivant, sans s'arrêter.</li>
+</ul>
+
+<h2>Tester sans dépendre des sites</h2>
+<p>Les cinq tests, écrits avec pytest, utilisent de fausses réponses : un site qui répond, une erreur 500, un site injoignable et un site trop lent. Ils vérifient mon code, pas l'état des sites. Si Moodle tombe en panne, les tests passent quand même.</p>
+<p>Une panne ne rend pas non plus le pipeline rouge. Pour Vigie, un site en panne est un résultat normal : le pipeline échoue seulement si le code a un problème.</p>
+
+<h2>Les limites</h2>
+<ul>
+  <li><strong>Vigie peut perdre sa propre connexion.</strong> Je l'ai vu en coupant le Wi-Fi : tous les sites semblaient en panne. Quand aucun ne répond, la page dit donc que Vigie n'a pas pu vérifier.</li>
+  <li><strong>Une panne courte peut passer inaperçue.</strong> Je me limite à quatre visites par jour tant que l'IUT n'a pas donné son accord pour des visites plus fréquentes.</li>
+  <li><strong>Il n'y a pas d'historique.</strong> Chaque mesure remplace la précédente.</li>
+</ul>
+
+<h2>Ma part et celle de l'IA</h2>
+<p>J'ai écrit la première version du script, des tests et des deux workflows. Claude m'a servi de tuteur : il a expliqué, relu et corrigé l'horaire du workflow. Il a aussi écrit la page web et rédigé la documentation. Le fichier <a href="https://github.com/lucie-valette/vigie/blob/main/IA.md"><code>IA.md</code></a> du dépôt détaille qui a fait quoi, avec les erreurs de l'IA que j'ai repérées.</p>
+
+<h2>La suite</h2>
+<p>Une deuxième version est prévue, avec une API, PostgreSQL, Docker et Kubernetes. La première suffit au besoin : la deuxième me servira à apprendre.</p>
+<p>Des outils comme <a href="https://upptime.js.org/">Upptime</a> font déjà ce travail. J'ai choisi de construire le mien pour comprendre chaque étape.</p>
+
+<p class="note">Le site est en ligne : <a href="https://lucie-valette.github.io/vigie/">voir Vigie</a>. Le code est public : <a href="https://github.com/lucie-valette/vigie">voir le dépôt GitHub</a>.</p>
