@@ -1,0 +1,461 @@
+// Portfolio d'apprentissage du BUT 2, en français.
+// Dans un texte, chaque ligne est un paragraphe ; une ligne qui commence par « - » devient un élément de liste.
+
+export default {
+  description:
+    "Portfolio d'apprentissage de Lucie Valette en BUT 2 Informatique : administrer des systèmes, gérer des données et conduire un projet.",
+  h1: "Portfolio d'apprentissage, BUT 2",
+  surtitre: "Compétences non poursuivies en BUT 3",
+  intro: [
+    "Ce portfolio d'apprentissage présente les compétences que j'ai développées au cours de mon BUT Informatique, en particulier celles qui ne seront pas approfondies en troisième année.",
+    "Il s'appuie sur des exemples concrets de projets et de travaux réalisés, tout en proposant une réflexion sur les apprentissages acquis.",
+    "L'objectif est de mettre en évidence ma progression, ainsi que ma capacité à prendre du recul sur mon travail.",
+  ],
+  competences: [
+    {
+      numero: 3,
+      titre: "Administrer des systèmes informatiques communicants complexes",
+      domaine: "Systèmes &amp; Réseaux",
+      ac: [
+        {
+          code: "AC 1",
+          titre: "Concevoir et développer des applications communicantes",
+          description: "Dans la ressource Programmation système (R3.05), nous avons développé des programmes en C permettant à plusieurs processus de communiquer entre eux.",
+          actions: "Nous avons utilisé différents mécanismes de communication : tubes, threads, sockets. La communication réseau pouvait être réalisée via les protocoles UDP et TCP. J'ai implémenté un serveur UDP capable de recevoir des messages et d'y répondre.",
+          image: {
+            src: "/assets/img/but2-c3-ac1.webp",
+            largeur: 860,
+            hauteur: 176,
+            alt: "Terminal où tourne le serveur UDP. Il reçoit de 127.0.0.1 les messages « Bonjour » et « Envoyer moi le dossier numéro 3 », répond « Que puis-je faire pour vous ? », puis « Dossier envoyé avec succès ».",
+          },
+          acquis: [
+            "Implémenter une communication client-serveur en C à l'aide de sockets",
+            "Utiliser les protocoles UDP et TCP pour échanger des données",
+            "Concevoir une architecture simple d'application communicante",
+          ],
+          analyse: "J'ai appris à concevoir des programmes en C permettant à plusieurs processus de communiquer entre eux. J'ai manipulé différents mécanismes comme les tubes, les threads et surtout les sockets, en utilisant les protocoles UDP et TCP. En implémentant un serveur UDP capable de répondre à un client, j'ai compris comment structurer une architecture d'application communicante et gérer les échanges de données en réseau.",
+        },
+        {
+          code: "AC 2",
+          titre: "Utiliser des serveurs et des services réseaux virtualisés",
+          description: "Dans la ressource Virtualisation (R4.08), nous avons appris à mettre en place et administrer des services réseaux virtualisés. Pour cela, nous avons utilisé Docker, qui permet de créer et exécuter des services dans des conteneurs isolés.",
+          actions: [
+            "Lors des travaux pratiques, nous avons créé plusieurs services sous forme de conteneurs Docker, notamment :",
+            "- un serveur web",
+            "- un serveur de base de données",
+            "- un service phpMyAdmin permettant d'administrer la base de données",
+            "Nous avons configuré ces services afin qu'ils puissent communiquer entre eux dans un environnement virtualisé.",
+            "Nous avons également configuré des paramètres réseau tels que :",
+            "- les adresses IP",
+            "- les masques de sous-réseau",
+            "- les réseaux Docker",
+            "Ces configurations ont été réalisées à l'aide de différentes commandes Docker et réseau dans le terminal.",
+          ],
+          image: {
+            src: "/assets/img/but2-c3-ac2.webp",
+            largeur: 955,
+            hauteur: 276,
+            alt: "Liste de six conteneurs dans Docker : deux serveurs web, phpMyAdmin, pgAdmin, une base PostgreSQL et une base MySQL, avec leurs images et leurs ports.",
+          },
+          acquis: [
+            "Déployer des services réseaux dans des conteneurs Docker",
+            "Configurer et administrer des services tels qu'un serveur web ou une interface d'administration de base de données",
+            "Configurer des paramètres réseau (adresses IP, masques, réseaux) dans un environnement virtualisé",
+            "Utiliser des commandes système pour gérer et superviser des services virtualisés",
+          ],
+          analyse: "Je suis désormais capable de mettre en place et d'administrer des services réseaux dans un environnement virtualisé. J'ai utilisé Docker pour créer des conteneurs isolés abritant un serveur web, une base de données ou une interface phpMyAdmin. Ce travail m'a permis de configurer des paramètres réseau précis, tels que les adresses IP et les masques de sous-réseau, afin de permettre à ces différents services de communiquer de manière fluide au sein de réseaux Docker.",
+        },
+        {
+          code: "AC 3",
+          titre: "Sécuriser les services et données d'un système",
+          description: [
+            "Dans la ressource Développement web (R3.01), nous avons développé progressivement une application web dynamique en PHP connectée à une base de données.",
+            "L'application permet aux utilisateurs d'interagir avec le site à travers différents formulaires et fonctionnalités.",
+          ],
+          actions: [
+            "L'application permet aux utilisateurs d'interagir avec le site à travers différents formulaires et fonctionnalités.",
+            "Pour assurer un fonctionnement sécurisé du système, plusieurs mécanismes ont été mis en place :",
+            "- gestion des sessions utilisateurs",
+            "- connexion sécurisée à la base de données",
+            "- validation des données saisies dans les formulaires",
+            "- hachage des mots de passe",
+            "Ces éléments permettent de limiter les erreurs et d'éviter certaines vulnérabilités lors des interactions entre l'utilisateur, l'application et la base de données.",
+            "Cette capture d'écran montre une partie du code permettant de hacher et poivrer les mots de passe des utilisateurs.",
+            "Le hachage consiste à transformer le mot de passe en une empreinte cryptographique, ce qui permet de ne pas stocker le mot de passe en clair dans la base de données.",
+            "L'ajout d'un poivre (valeur secrète ajoutée au mot de passe avant le hachage) permet de renforcer la sécurité et de rendre plus difficile une attaque visant à retrouver les mots de passe.",
+          ],
+          image: {
+            src: "/assets/img/but2-c3-ac3.webp",
+            largeur: 758,
+            hauteur: 563,
+            alt: "Code PHP de trois fonctions : hacher, qui ajoute le poivre puis hache le mot de passe, verifier, qui compare un mot de passe à son hachage, et genererChaineAleatoire, qui crée le poivre.",
+          },
+          acquis: [
+            "Sécuriser le stockage des mots de passe dans une application web",
+            "Prendre en compte les enjeux de sécurité lors du développement d'une application",
+            "Mettre en place une connexion sécurisée entre une application web et une base de données",
+            "Contrôler les données envoyées par les utilisateurs dans une application web",
+            "Implémenter un système d'authentification simple avec PHP",
+          ],
+          analyse: "J'ai intégré la sécurité comme un élément central du système. J'ai mis en œuvre des mécanismes concrets comme la gestion des sessions, la validation des formulaires et le hachage des mots de passe avec l'ajout d'un poivre pour renforcer la protection cryptographique. Ces pratiques me permettent de limiter les vulnérabilités et d'assurer un stockage sécurisé des données sensibles au sein du système d'information.",
+        },
+      ],
+      ce: [
+        {
+          code: "CE 1",
+          titre: "En sécurisant le système d'information",
+          description: [
+            "Dans l'application développée en PHP, la sécurité des données utilisateurs a été prise en compte en hachant et poivrant les mots de passe avant leur stockage dans la base de données.",
+            "Cela permet d'éviter de stocker les mots de passe en clair et contribue à sécuriser les données sensibles du système d'information.",
+          ],
+        },
+        {
+          code: "CE 2",
+          titre: "En appliquant les normes en vigueur",
+          description: "Lors du développement de l'application web, certaines bonnes pratiques de sécurité ont été appliquées, notamment le hachage des mots de passe et la gestion sécurisée des données utilisateurs. Ces pratiques permettent de limiter les risques liés au stockage et à l'utilisation de données sensibles.",
+        },
+        {
+          code: "CE 3",
+          titre: "En offrant une qualité de service optimale",
+          description: "L'application (SAE) a été conçue de manière à permettre une interaction fluide entre l'utilisateur, le serveur et la base de données, garantissant ainsi un fonctionnement cohérent du service web.",
+        },
+        {
+          code: "CE 4",
+          titre: "En assurant la continuité d'activité",
+          description: "L'utilisation d'une base de données pour stocker les informations des utilisateurs permet de conserver les données de manière persistante et d'assurer le bon fonctionnement du service même après l'arrêt ou le redémarrage de l'application. Et l'application du modèle MVC et des principes SOLID permettent de maintenir l'application sur le long terme.",
+        },
+      ],
+    },
+    {
+      numero: 4,
+      titre: "Gérer des données de l'information",
+      domaine: "Base de données &amp; Traitement des données",
+      ac: [
+        {
+          code: "AC 1",
+          titre: "Optimiser les modèles de données de l'entreprise",
+          description: [
+            "Dans la ressource SQL (R3.07), nous avons étudié le langage PL/SQL, qui permet de programmer directement des traitements dans une base de données.",
+            "L'objectif était de manipuler et exploiter les données de manière plus efficace en automatisant certaines opérations.",
+          ],
+          actions: [
+            "Lors des travaux pratiques, nous avons développé différents programmes en PL/SQL permettant de manipuler les données stockées dans une base de données.",
+            "Nous avons notamment appris à :",
+            "- écrire des procédures stockées",
+            "- créer des fonctions",
+            "- utiliser des structures de contrôle (conditions, boucles)",
+            "- manipuler des requêtes SQL dans un programme PL/SQL",
+            "Ces mécanismes permettent d'effectuer des traitements directement dans la base de données, ce qui améliore l'organisation et l'exploitation des informations.",
+          ],
+          image: {
+            src: "/assets/img/but2-c4-ac1.webp",
+            largeur: 798,
+            hauteur: 573,
+            alt: "Code PL/SQL de la procédure affichageNotesEtudiant : un curseur parcourt les notes de l'étudiant et affiche chaque matière avec sa note.",
+            legende: "Exemple d'une requête en PL/SQL permettant de créer une procédure pour l'affichage des notes d'un étudiant selon son numéro",
+          },
+          acquis: [
+            "Écrire des programmes en PL/SQL pour manipuler les données d'une base",
+            "Automatiser certains traitements sur les données",
+            "Créer des procédures et fonctions permettant d'exploiter efficacement les informations",
+            "Structurer les traitements de données directement au sein du système de gestion de base de données",
+          ],
+          analyse: "L'utilisation de PL/SQL permet d'optimiser la gestion des données en exécutant certains traitements directement dans la base de données, ce qui améliore l'efficacité et l'organisation du système d'information.",
+        },
+        {
+          code: "AC 2",
+          titre: "Assurer la confidentialité des données (intégrité et sécurité)",
+          description: [
+            "Dans le cadre de la ressource Droit, nous avons utilisé le jeu sérieux Hellink, qui permet d'aborder de manière interactive les enjeux juridiques liés au numérique.",
+            "L'objectif était de comprendre les règles encadrant l'utilisation des données, notamment dans le domaine informatique.",
+          ],
+          actions: [
+            "Au cours de cette activité, nous avons joué au jeu Hellink, qui met en situation des problématiques liées à :",
+            "- la protection des données personnelles",
+            "- le respect de la vie privée",
+            "- les obligations légales des entreprises",
+            "Nous avons ensuite réalisé un rapport analysant les différentes situations rencontrées dans le jeu et les règles juridiques associées.",
+          ],
+          image: {
+            src: "/assets/img/but2-c4-ac2.webp",
+            largeur: 1607,
+            hauteur: 908,
+            alt: "Écran du jeu Hellink : un article de journal fictif à gauche, deux personnages à droite et le message « Incohérence détectée ».",
+          },
+          acquis: [
+            "Récupérer des données depuis une base",
+            "Afficher dynamiquement des informations",
+            "Structurer les données pour les rendre lisibles",
+            "Créer une interface interactive",
+          ],
+          analyse: [
+            "Cette activité m'a permis de comprendre que la confidentialité des données ne repose pas uniquement sur des aspects techniques, mais aussi sur un cadre juridique strict.",
+            "Elle m'a sensibilisée à l'importance de respecter les règles liées à la protection des données personnelles lors du développement ou de l'utilisation d'un système d'information.",
+          ],
+        },
+        {
+          code: "AC 3",
+          titre: "Organiser la restitution de données à travers la programmation et la visualisation",
+          description: "Dans le cadre de la SAE, nous avons développé une application web de démocratie participative en PHP, en suivant une méthode de gestion de projet Scrum avec un client (enseignant). L'objectif était de créer une plateforme permettant aux utilisateurs de proposer des idées et de voter.",
+          actions: [
+            "L'application permet aux utilisateurs de :",
+            "- créer un compte",
+            "- s'authentifier",
+            "- proposer des idées",
+            "- voter pour des propositions",
+            "Les données (utilisateurs, propositions, votes) sont stockées dans une base de données, puis récupérées dynamiquement à l'aide de requêtes SQL.",
+            "Nous avons utilisé PHP pour :",
+            "- récupérer les données depuis la base",
+            "- les traiter",
+            "- les afficher sur les pages web",
+            "Les propositions et les résultats des votes sont affichés de manière structurée (listes, organisation par éléments), afin de permettre une lecture claire pour l'utilisateur.",
+          ],
+          image: {
+            src: "/assets/img/but2-c4-ac3.webp",
+            largeur: 1141,
+            hauteur: 427,
+            alt: "Espace de vote de l'application : l'intitulé de la question, la phase en cours et trois propositions présentées en cartes avec leur auteur.",
+          },
+          acquis: [
+            "Récupérer et exploiter des données depuis une base de données",
+            "Afficher dynamiquement des informations dans une application web",
+            "Organiser les données (propositions, votes, utilisateurs) pour les rendre lisibles",
+            "Développer une interface permettant à l'utilisateur d'interagir avec les données",
+          ],
+          analyse: [
+            "Ce projet m'a permis de comprendre l'importance de la restitution des données, notamment dans un contexte où l'utilisateur doit rapidement comprendre les informations (propositions et résultats de vote).",
+            "La programmation permet de transformer des données stockées en une interface claire et exploitable.",
+          ],
+        },
+        {
+          code: "AC 4",
+          titre: "Manipuler des données hétérogènes",
+          description: [
+            "Dans le cadre de la SAE, nous avons manipulé des données provenant de différentes sources et sous différentes formes.",
+            "Ces données pouvaient être :",
+            "- issues de la base de données (utilisateurs, propositions, votes)",
+            "- récupérées depuis des formulaires utilisateurs (données saisies)",
+            "- stockées dans des cookies (informations de session)",
+            "- traitées directement en PHP",
+            "L'objectif était de gérer ces différentes données de manière cohérente afin de permettre le bon fonctionnement de l'application web.",
+          ],
+          actions: [
+            "Au cours du projet, nous avons :",
+            "- récupéré des données depuis une base de données à l'aide de requêtes SQL",
+            "- traité des données envoyées par les utilisateurs via des formulaires PHP",
+            "- utilisé des cookies pour conserver certaines informations côté client",
+            "- manipulé ces différentes données dans le code PHP pour assurer leur cohérence",
+            "- vérifié et contrôlé les données afin d'éviter les erreurs ou incohérences",
+          ],
+          acquis: [
+            "Manipuler des données provenant de différentes sources (BDD, formulaires, cookies)",
+            "Adapter le traitement des données selon leur nature et leur origine",
+            "Assurer la cohérence des données dans une application web",
+            "Exploiter des données hétérogènes pour alimenter une application dynamique",
+          ],
+          analyse: "Ce projet m'a permis de comprendre que les données d'un système d'information ne proviennent pas d'une seule source, mais de plusieurs environnements différents. La manipulation de données hétérogènes nécessite de savoir les récupérer, les transformer et les exploiter correctement. Cela est essentiel pour garantir le bon fonctionnement d'une application web et assurer une gestion cohérente des informations.",
+        },
+      ],
+      ce: [
+        {
+          code: "CE 1",
+          titre: "En respectant les réglementations sur le respect de la vie privée et la protection des données personnelles",
+          description: [
+            "Lors du développement de l'application web, nous avons manipulé des données utilisateurs (comptes, votes, propositions). Nous avons pris en compte la nécessité de protéger ces données, notamment en contrôlant les informations saisies et en évitant de stocker des données sensibles de manière non sécurisée.",
+            "Ces pratiques permettent de respecter les principes liés à la protection des données personnelles et à la vie privée des utilisateurs.",
+          ],
+        },
+        {
+          code: "CE 2",
+          titre: "En respectant les enjeux économiques, sociétaux et écologiques de l'utilisation du stockage de données, ainsi que les différentes infrastructures (data centers, cloud, etc.)",
+          description: "L'utilisation d'une base de données permet de stocker efficacement les informations nécessaires au fonctionnement de l'application. Cependant, le stockage de données implique des enjeux importants, notamment en termes de coût, d'impact environnemental et d'infrastructure. Ce projet m'a permis de comprendre qu'il est important d'optimiser le stockage et de ne conserver que les données nécessaires afin de limiter l'impact sur les systèmes et les ressources.",
+        },
+        {
+          code: "CE 3",
+          titre: "En s'appuyant sur des bases mathématiques",
+          description: "La manipulation des données repose sur des concepts logiques et structurés, notamment à travers les requêtes SQL et l'organisation des informations dans la base de données. L'utilisation de conditions, de tris et de filtres permet d'exploiter les données de manière efficace et cohérente. Ces traitements s'appuient sur des bases mathématiques et logiques, essentielles pour organiser et exploiter les données dans un système d'information.",
+        },
+        {
+          code: "CE 4",
+          titre: "En assurant la cohérence et la qualité",
+          description: "Dans l'application développée, nous avons veillé à maintenir des données cohérentes entre les différentes sources (base de données, formulaires, cookies). La validation des données et leur contrôle permettent d'éviter les incohérences et les erreurs dans le système. Cela garantit une meilleure qualité des informations et un fonctionnement fiable de l'application.",
+        },
+      ],
+    },
+    {
+      numero: 5,
+      titre: "Conduire un projet",
+      domaine: "Management / Agile",
+      ac: [
+        {
+          code: "AC 1",
+          titre: "Identifier les processus présents dans une organisation en vue d'améliorer les systèmes d'information",
+          description: [
+            "Dans le cadre du cours de Management des Systèmes d'Information, nous avons étudié les différents processus présents dans une organisation, notamment à travers la méthode Scrum.",
+            "Cette méthode permet d'organiser le travail en équipe et de structurer le développement d'un projet informatique en plusieurs étapes appelées sprints.",
+          ],
+          actions: [
+            "Lors des séances, nous avons réalisé plusieurs ateliers pratiques, notamment un exercice consistant à construire une ville en LEGO.",
+            "Dans cet exercice :",
+            "- un client (enseignant) exprimait ses besoins",
+            "- ces besoins étaient plus ou moins précis et prioritaires",
+            "- nous devions organiser le travail en équipe pour répondre aux attentes",
+            "- le projet était découpé en plusieurs sprints avec des objectifs à atteindre",
+          ],
+          image: {
+            src: "/assets/img/but2-c5-ac1.webp",
+            largeur: 771,
+            hauteur: 845,
+            etroite: true,
+            alt: "Ville en LEGO construite sur une grande feuille où sont dessinées les routes : maisons, pont et arbres.",
+          },
+          acquis: [
+            "Identifier les différents acteurs d'un projet (client, équipe, etc.)",
+            "Comprendre l'organisation d'un projet en sprints",
+            "Analyser les besoins d'un client dans un contexte donné",
+            "M'adapter aux contraintes et aux évolutions d'un projet",
+          ],
+          analyse: [
+            "Cette activité m'a permis de comprendre que la conduite de projet repose sur une organisation structurée et des processus bien définis.",
+            "La méthode Scrum permet d'améliorer le système d'information en facilitant la communication, l'adaptation aux besoins du client et le suivi du projet.",
+          ],
+        },
+        {
+          code: "AC 2",
+          titre: "Formaliser les besoins du client et de l'utilisateur",
+          description: [
+            "Dans le cadre du cours d'Analyse, nous avons appris à formaliser les besoins d'un client à travers différents modèles.",
+            "Ces modèles permettent de représenter de manière claire et structurée les éléments d'un système d'information.",
+          ],
+          actions: [
+            "Au cours des séances, nous avons :",
+            "- réalisé des diagrammes de classes et de cas d'utilisation",
+            "- conçu des modèles Entité-Association (EA)",
+            "- analysé les besoins du client pour les traduire en modèles",
+            "- structuré les données et les relations entre les différentes entités",
+          ],
+          image: {
+            src: "/assets/img/but2-c5-ac2.webp",
+            largeur: 565,
+            hauteur: 848,
+            etroite: true,
+            alt: "Diagramme de cas d'utilisation de BotUp : votant, auteur, responsable, organisateur et administrateur, reliés aux actions voter, rédiger un texte de proposition, créer une proposition, poser une question et gérer le site.",
+            legende: "Diagramme de cas d'utilisation conçu pour l'analyse de la SAE",
+          },
+          acquis: [
+            "Analyser les besoins d'un client ou d'un utilisateur",
+            "Formaliser ces besoins sous forme de modèles",
+            "Représenter les données et leurs relations dans un système",
+            "Structurer un système d'information de manière cohérente",
+          ],
+          analyse: [
+            "La formalisation des besoins est une étape essentielle dans un projet informatique, car elle permet de transformer une demande parfois floue en une structure exploitable.",
+            "Les modèles réalisés permettent de mieux comprendre le système et facilitent son développement.",
+          ],
+        },
+        {
+          code: "AC 3",
+          titre: "Identifier les critères de faisabilité d'un projet informatique",
+          description: [
+            "Dans le cadre de la SAE et des cours de Management SI et d'Analyse, nous avons appris à évaluer la faisabilité d'un projet informatique.",
+            "Cela consiste à vérifier si un projet peut être réalisé en fonction des contraintes techniques, temporelles et humaines.",
+          ],
+          actions: [
+            "Lors de la SAE :",
+            "- nous avons analysé les besoins du client",
+            "- nous avons pris en compte les contraintes de temps (sprints)",
+            "- nous avons évalué la complexité des fonctionnalités à développer",
+            "- j'ai occupé le rôle de Product Owner (PO), ce qui impliquait de prioriser les tâches",
+          ],
+          image: {
+            src: "/assets/img/botup-trello-sprint3.webp",
+            largeur: 1147,
+            hauteur: 357,
+            alt: "Tableau Trello du sprint 3 avec quatre colonnes : Stories, À faire, En cours et Bloqué.",
+            legende: "Capture d'écran du Trello du Sprint 3 pour nous organiser dans les tâches et définir les priorités",
+          },
+          acquis: [
+            "Analyser la faisabilité d'un projet informatique",
+            "Prendre en compte les contraintes techniques et organisationnelles",
+            "Prioriser les fonctionnalités selon leur importance",
+            "Adapter le projet en fonction des ressources disponibles",
+          ],
+          analyse: [
+            "Ce projet m'a permis de comprendre que tous les projets ne sont pas réalisables de la même manière et qu'il est important d'évaluer leur faisabilité en amont.",
+            "Le rôle de Product Owner permet d'organiser les priorités et d'assurer la cohérence du projet avec les attentes du client.",
+          ],
+        },
+        {
+          code: "AC 4",
+          titre: "Définir et mettre en œuvre une démarche de suivi de projet",
+          description: [
+            "Dans le cadre de la SAE, nous avons mis en place une démarche de suivi de projet en utilisant la méthode Scrum.",
+            "Cette méthode permet de suivre l'avancement du projet et de s'assurer que les objectifs sont atteints.",
+          ],
+          actions: [
+            "Au cours du projet :",
+            "- nous avons organisé des réunions régulières (sprints)",
+            "- nous avons réparti les tâches entre les membres de l'équipe",
+            "- nous avons suivi l'avancement du projet",
+            "- nous avons ajusté les objectifs en fonction des difficultés rencontrées",
+          ],
+          image: {
+            src: "/assets/img/but2-c5-ac4.webp",
+            largeur: 751,
+            hauteur: 122,
+            alt: "Sondage Discord « heure de réunion de planification », clos le 15 décembre 2025 : le créneau de 17 h à 18 h l'emporte avec 100 % des réponses.",
+            legende: "Capture d'écran d'un sondage du Discord de la SAE pour planifier les réunions",
+          },
+          acquis: [
+            "Organiser le travail en équipe dans un projet informatique",
+            "Suivre l'avancement d'un projet",
+            "Adapter les objectifs en fonction des contraintes",
+            "Collaborer efficacement avec les différents membres du groupe",
+          ],
+          analyse: [
+            "Le suivi de projet est essentiel pour garantir le bon déroulement d'un projet informatique.",
+            "La méthode Scrum permet d'assurer une organisation efficace, une bonne communication et une adaptation continue aux besoins du client.",
+          ],
+        },
+      ],
+      ce: [
+        {
+          code: "CE 1",
+          titre: "En communiquant efficacement avec les différents acteurs d'un projet",
+          description: [
+            "Dans le cadre de la SAE, nous avons été amenés à échanger régulièrement avec les membres de l'équipe ainsi qu'avec le client (enseignant).",
+            "Ces échanges permettaient de clarifier les besoins, de suivre l'avancement du projet et de résoudre les problématiques rencontrées.",
+            "Cela m'a permis de développer ma capacité à communiquer dans un contexte professionnel.",
+          ],
+        },
+        {
+          code: "CE 2",
+          titre: "En respectant les règles juridiques et les normes en vigueur",
+          description: [
+            "Lors du développement du projet, nous avons pris en compte certaines règles liées au développement informatique, notamment dans le cadre du cours de Droit.",
+            "Cela inclut le respect des données utilisateurs et des bonnes pratiques de développement.",
+            "Ces éléments permettent de garantir un projet conforme aux normes en vigueur.",
+          ],
+        },
+        {
+          code: "CE 3",
+          titre: "En sensibilisant à une gestion éthique, responsable, durable et interculturelle",
+          description: [
+            "Le projet nous a permis de comprendre l'importance d'une gestion responsable des données et du système.",
+            "Nous avons pris en compte l'impact de nos choix techniques et organisationnels, notamment dans la gestion des données utilisateurs.",
+            "Cela permet d'adopter une démarche plus éthique dans le développement informatique.",
+          ],
+        },
+        {
+          code: "CE 4",
+          titre: "En adoptant une démarche proactive, créative et critique",
+          description: [
+            "Au cours du projet, nous avons dû proposer des solutions, résoudre des problèmes et adapter notre travail en fonction des contraintes.",
+            "Cela nous a amenés à adopter une démarche proactive et à faire preuve de créativité dans la résolution des problématiques.",
+            "Nous avons également pris du recul sur notre travail afin de l'améliorer.",
+          ],
+        },
+      ],
+    },
+  ],
+};

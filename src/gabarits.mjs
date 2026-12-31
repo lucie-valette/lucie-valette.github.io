@@ -1,6 +1,6 @@
 // Morceaux de HTML communs à toutes les pages : <head>, menu, pied de page, petits composants.
 
-import { site, routes, categoriesProjets, sousParcours, ui, parcours, pagesCategories } from "./donnees.mjs";
+import { site, routes, categoriesProjets, sousParcours, sousApprentissage, ui, parcours, pagesCategories, apprentissage } from "./donnees.mjs";
 
 // ---------- Icônes (SVG en ligne, décoratives) ----------
 
@@ -36,10 +36,11 @@ export const apparition = (delai = 0) =>
 
 // ---------- Menu ----------
 
-// « Projets » et « Parcours » ouvrent chacun un sous-menu
+// « Projets », « Parcours » et « Portfolio d'apprentissage » ouvrent chacun un sous-menu
 const sousMenus = {
   projets: { cles: categoriesProjets, nom: (k, lang) => pagesCategories[lang][k].nom },
   parcours: { cles: sousParcours, nom: (k, lang) => parcours[lang][k] },
+  apprentissage: { cles: sousApprentissage, nom: (k, lang) => apprentissage[lang][k] },
 };
 
 // La balise <details> gère l'ouverture au clic et au clavier.
@@ -60,7 +61,7 @@ function sousMenu(parent, lang, cle, sousPage) {
 function entete({ lang, cle, alternatif, sousPage }) {
   const t = ui[lang];
   const autre = lang === "fr" ? "en" : "fr";
-  const liens = ["accueil", "projets", "parcours", "contact"]
+  const liens = ["accueil", "projets", "parcours", "apprentissage", "contact"]
     .map((k) => {
       if (sousMenus[k]) return sousMenu(k, lang, cle, sousPage);
       const courant = k === cle ? ` aria-current="page"` : "";
@@ -94,6 +95,9 @@ function entete({ lang, cle, alternatif, sousPage }) {
 
 // ---------- Pied de page ----------
 
+// Le portfolio d'apprentissage n'a pas de page d'entrée : le lien mène à l'année la plus récente
+const portfolioRecent = routes[sousApprentissage.at(-1)];
+
 function pied({ lang }) {
   const t = ui[lang];
   const annee = new Date().getFullYear();
@@ -110,7 +114,7 @@ function pied({ lang }) {
       <nav class="pied__colonne" aria-label="${t.piedNav}">
         <h2>${t.piedNav}</h2>
         <ul>
-          ${["accueil", "projets", "parcours", "contact"].map((k) => `<li><a href="${routes[k][lang]}">${t.nav[k]}</a></li>`).join("")}
+          ${["accueil", "projets", "parcours", "apprentissage", "contact"].map((k) => `<li><a href="${(routes[k] || portfolioRecent)[lang]}">${t.nav[k]}</a></li>`).join("")}
         </ul>
       </nav>
       <div class="pied__colonne">

@@ -17,6 +17,8 @@ Le site présente mes projets (Vigie, stage à l'IMAG, Nuit de l'Info 2025 et 20
 | `/parcours/competences/` | `/en/background/skills/` | Compétences |
 | `/parcours/formations/` | `/en/background/education/` | Formations |
 | `/parcours/hors-ecran/` | `/en/background/away/` | En dehors de l'écran |
+| `/portfolio-apprentissage/but-2/` | `/en/learning-portfolio/but-2/` | Portfolio d'apprentissage du BUT 2 |
+| `/portfolio-apprentissage/but-3/` | `/en/learning-portfolio/but-3/` | Portfolio d'apprentissage du BUT 3 (brouillon, non publié) |
 | `/contact/` | `/en/contact/` | E-mail, disponibilité, liens |
 | `/mentions-legales/` | `/en/legal-notice/` | Mentions légales |
 
@@ -24,7 +26,7 @@ Le site présente mes projets (Vigie, stage à l'IMAG, Nuit de l'Info 2025 et 20
 
 - Un petit générateur de site statique écrit en Node.js, sans aucune dépendance (`construire.mjs`). Le menu, le pied de page et les balises `<head>` sont écrits une seule fois et partagés par toutes les pages, dans les deux langues.
 - CSS écrit à la main (`assets/css/style.css`), mise en page pleine largeur, animations au défilement et transitions entre les pages. Toutes les animations sont coupées si le système demande de réduire les mouvements.
-- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, fermeture des sous-menus Projets et Parcours, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
+- Un script sans bibliothèque (`assets/js/main.js`) : menu mobile, animations, fermeture des sous-menus, copie de l'adresse e-mail. Sans JavaScript, tout le contenu reste lisible.
 - Polices Lora et Source Sans 3 hébergées sur le site, sans appel à Google Fonts. Pas de cookie, pas de mesure d'audience.
 - Accessibilité visée : niveau AA (navigation au clavier, contrastes, textes alternatifs, lien d'évitement).
 - Vraies URL par page avec balises `hreflang`, sitemap généré automatiquement et données structurées.
@@ -35,6 +37,7 @@ Le site présente mes projets (Vigie, stage à l'IMAG, Nuit de l'Info 2025 et 20
 construire.mjs             génère le site dans _site/
 src/donnees.mjs            tous les textes FR et EN (projets, parcours, contact…)
 src/etudes-de-cas/         corps des études de cas, un fichier HTML par projet et par langue
+src/apprentissage/         textes du portfolio d'apprentissage, un fichier par année et par langue
 src/gabarits.mjs           <head>, menu, pied de page
 src/pages.mjs              structure de chaque page
 assets/css, js, fonts, img
@@ -46,6 +49,12 @@ fichiers/                  photo et CV, à remplacer sans toucher au code
 
 - Textes courts (accroche, projets, compétences, formations, contact) : `src/donnees.mjs`.
 - Corps d'une étude de cas : `src/etudes-de-cas/<projet>.<langue>.html`.
+
+- Portfolio d'apprentissage : `src/apprentissage/<année>.<langue>.mjs`.
+
+## Brouillon du BUT 3
+
+Tant que `but3` est en brouillon dans `src/donnees.mjs`, la page n'est ni publiée ni dans le menu. Pour la voir en local : `node construire.mjs --brouillons`. Pour la publier, passer `brouillon` à `false`.
 
 ## Changer la photo ou le CV
 

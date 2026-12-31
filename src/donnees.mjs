@@ -23,6 +23,8 @@ export const routes = {
   competences: { fr: "/parcours/competences/", en: "/en/background/skills/" },
   formations: { fr: "/parcours/formations/", en: "/en/background/education/" },
   horsEcran: { fr: "/parcours/hors-ecran/", en: "/en/background/away/" },
+  but2: { fr: "/portfolio-apprentissage/but-2/", en: "/en/learning-portfolio/but-2/" },
+  but3: { fr: "/portfolio-apprentissage/but-3/", en: "/en/learning-portfolio/but-3/" },
   contact: { fr: "/contact/", en: "/en/contact/" },
   mentions: { fr: "/mentions-legales/", en: "/en/legal-notice/" },
 };
@@ -36,6 +38,14 @@ export const categoriesProjets = ["projetsProAcademiques", "projetsPersonnels"];
 // Pages du sous-menu « Parcours », dans l'ordre
 export const sousParcours = ["experiences", "competences", "formations", "horsEcran"];
 
+// Pages du sous-menu « Portfolio d'apprentissage », dans l'ordre. Leurs textes sont dans src/apprentissage/.
+// Un brouillon n'est ni publié ni dans le menu. Pour le voir en local : node construire.mjs --brouillons
+// Pour publier une page, passer « brouillon » à false.
+export const pagesApprentissage = { but2: { brouillon: false }, but3: { brouillon: true } };
+export const sousApprentissage = Object.keys(pagesApprentissage).filter(
+  (cle) => !pagesApprentissage[cle].brouillon || process.argv.includes("--brouillons")
+);
+
 // Textes de l'interface
 export const ui = {
   fr: {
@@ -47,7 +57,7 @@ export const ui = {
     langueActuelle: "FR",
     langueAutre: "EN",
     langueAutreLibelle: "English version",
-    nav: { accueil: "Accueil", projets: "Projets", parcours: "Parcours", contact: "Contact" },
+    nav: { accueil: "Accueil", projets: "Projets", parcours: "Parcours", apprentissage: "Portfolio d'apprentissage", contact: "Contact" },
     cv: "CV",
     cvLong: "Télécharger mon CV",
     cvPdf: "CV (PDF)",
@@ -78,7 +88,7 @@ export const ui = {
     langueActuelle: "EN",
     langueAutre: "FR",
     langueAutreLibelle: "version française",
-    nav: { accueil: "Home", projets: "Projects", parcours: "Background", contact: "Contact" },
+    nav: { accueil: "Home", projets: "Projects", parcours: "Background", apprentissage: "Learning portfolio", contact: "Contact" },
     cv: "CV",
     cvLong: "Download my CV",
     cvPdf: "CV (PDF, in French)",
@@ -651,6 +661,42 @@ export const formations = {
     { date: "2023-2024", titre: "BUT in Biological Engineering, first year", lieu: "Avignon University", texte: "Food science and biotechnology track." },
     { date: "2023", titre: "French baccalauréat, with honours", lieu: "Lycée Alphonse Daudet, Tarascon", texte: "Majors in mathematics and biology (SVT)." },
   ],
+};
+
+// ---------- Portfolio d'apprentissage ----------
+
+// Libellés communs aux pages BUT 2 et BUT 3
+export const apprentissage = {
+  fr: {
+    but2: "BUT 2",
+    but3: "BUT 3",
+    sommaire: "Sommaire",
+    competence: "Compétence",
+    ac: "Apprentissages critiques",
+    ce: "Composantes essentielles",
+    activites: "Activités",
+    actions: "Actions réalisées",
+    traces: "Traces",
+    acquis: "Compétences développées",
+    analyse: "Analyse",
+    bilan: "Bilan",
+    aCompleter: "À compléter",
+  },
+  en: {
+    but2: "BUT 2",
+    but3: "BUT 3",
+    sommaire: "Contents",
+    competence: "Skill",
+    ac: "Critical learning outcomes (AC)",
+    ce: "Essential components (CE)",
+    activites: "Activities",
+    actions: "What I did",
+    traces: "Evidence",
+    acquis: "Skills developed",
+    analyse: "Analysis",
+    bilan: "Outcome",
+    aCompleter: "To be completed",
+  },
 };
 
 // ---------- Contact ----------
