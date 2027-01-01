@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/lucie-valette-dev",
   github: "https://github.com/lucie-valette",
   depot: "https://github.com/lucie-valette/lucie-valette.github.io",
-  cv: "/fichiers/CV_Lucie_Valette.pdf",
+  cv: "/fichiers/CV_Lucie_VALETTE.pdf",
   photo: "/fichiers/photo.jpg",
 };
 
@@ -111,17 +111,17 @@ export const ui = {
 
 export const accueil = {
   fr: {
-    titre: "Lucie Valette, développeuse web full-stack en recherche d'alternance",
+    titre: "Lucie Valette, développeuse web full-stack en recherche de stage",
     description:
-      "Étudiante en 3e année de BUT Informatique à Montpellier, je cherche une alternance en développement web avec une ouverture vers le DevOps. Stage à l'IMAG, Nuit de l'Info, projets PHP et Vue.js.",
-    statut: "Disponible dès maintenant pour une alternance",
+      "Étudiante en 3e année de BUT Informatique à Montpellier, je cherche un stage de 16 semaines minimum à partir de mars-avril 2027, en développement web avec une ouverture vers le DevOps. Stage à l'IMAG, Nuit de l'Info, projets PHP et Vue.js.",
+    statut: "En recherche de stage à partir de mars-avril 2027",
     role: "Développeuse web en 3<sup>e</sup> année de BUT Informatique, je me dirige vers le <em>DevOps</em>.",
     intro:
       "J'ai fait seize ans de danse classique et contemporaine. On y répète un enchaînement jusqu'à ce qu'il tourne sans faute. J'ai retrouvé la même exigence dans les pipelines, et c'est là que je veux progresser.",
     photoAlt: "Photo de Lucie Valette",
     faits: [
-      { titre: "Rythme", texte: "2 semaines en entreprise, 2 semaines à l'IUT" },
-      { titre: "Durée", texte: "La fin du BUT, puis 3 ans en école d'ingénieurs" },
+      { titre: "Début", texte: "Mars-avril 2027" },
+      { titre: "Durée", texte: "16 semaines minimum" },
       { titre: "Lieux", texte: "Montpellier, Arles ou Avignon" },
       { titre: "Objectif", texte: "Développement web, puis DevOps" },
       { titre: "Langues", texte: "Français natif, anglais B2" },
@@ -131,22 +131,22 @@ export const accueil = {
     projetsIntro: "Voici les deux plus récents. Les autres sont sur la page Projets, et chacun a son étude de cas.",
     stackSurtitre: "Outils",
     stackTitre: "Ce que j'utilise",
-    appelTitre: "Vous cherchez une alternante en développement web ?",
-    appelTexte: "Je souhaite continuer mon alternance après le BUT, pendant mes trois années d'école d'ingénieurs. Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
+    appelTitre: "Vous cherchez une stagiaire en développement web ?",
+    appelTexte: "Je cherche un stage de 16 semaines minimum, à partir de mars-avril 2027. Le plus simple pour me joindre, c'est l'e-mail.",
     appelBouton: "Me contacter",
   },
   en: {
-    titre: "Lucie Valette, full-stack web developer looking for a work-study position",
+    titre: "Lucie Valette, full-stack web developer looking for an internship",
     description:
-      "Third-year computer science student (BUT Informatique) in Montpellier, France, looking for a work-study position in web development, moving towards DevOps.",
-    statut: "Available now for a work-study position",
+      "Third-year computer science student (BUT Informatique) in Montpellier, France, looking for an internship of at least 16 weeks in web development, moving towards DevOps, starting in March or April 2027.",
+    statut: "Looking for an internship from March or April 2027",
     role: "Web developer in the third year of a computer science degree, heading towards <em>DevOps</em>.",
     intro:
       "I danced ballet and contemporary for sixteen years. You repeat a sequence until it runs without a mistake. I found the same high standards in pipelines, and that is where I want to improve.",
     photoAlt: "Photo of Lucie Valette",
     faits: [
-      { titre: "Schedule", texte: "2 weeks at work, 2 weeks at university" },
-      { titre: "Duration", texte: "The end of my BUT, then 3 years of engineering school" },
+      { titre: "Start", texte: "March or April 2027" },
+      { titre: "Duration", texte: "At least 16 weeks" },
       { titre: "Location", texte: "Montpellier, Arles or Avignon (France)" },
       { titre: "Goal", texte: "Web development, then DevOps" },
       { titre: "Languages", texte: "French (native), English (B2)" },
@@ -156,8 +156,8 @@ export const accueil = {
     projetsIntro: "Here are the two most recent ones. The others are on the Projects page, and each one has its own case study.",
     stackSurtitre: "Tools",
     stackTitre: "What I use",
-    appelTitre: "Looking for a work-study web developer?",
-    appelTexte: "I want to continue my work-study after the BUT, through three years of engineering school. I can start now. Email is the easiest way to reach me.",
+    appelTitre: "Looking for a web development intern?",
+    appelTexte: "I'm looking for an internship of at least 16 weeks, starting in March or April 2027. Email is the easiest way to reach me.",
     appelBouton: "Get in touch",
   },
 };
@@ -603,7 +603,7 @@ export const competences = {
       titre: "DevOps et outils",
       vedette: true,
       tags: ["Git", "GitLab CI", "GitHub Actions", "Docker", "Docker Compose", "Linux", "PHPUnit", "Trello"],
-      texte: "J'ai écrit des pipelines GitLab CI et monté avec Docker Compose un serveur web, une base de données et phpMyAdmin qui communiquent entre eux. Ce site est construit et publié par un workflow GitHub Actions. C'est la partie que je veux le plus développer en alternance.",
+      texte: "J'ai écrit des pipelines GitLab CI et monté avec Docker Compose un serveur web, une base de données et phpMyAdmin qui communiquent entre eux. Ce site est construit et publié par un workflow GitHub Actions. C'est la partie que je veux le plus développer en stage.",
     },
     {
       titre: "Méthodes",
@@ -631,7 +631,7 @@ export const competences = {
       titre: "DevOps and tools",
       vedette: true,
       tags: ["Git", "GitLab CI", "GitHub Actions", "Docker", "Docker Compose", "Linux", "PHPUnit", "Trello"],
-      texte: "I've written GitLab CI pipelines and used Docker Compose to run a web server, a database and phpMyAdmin that talk to each other. This site is built and published by a GitHub Actions workflow. This is the area I most want to grow in during my work-study.",
+      texte: "I've written GitLab CI pipelines and used Docker Compose to run a web server, a database and phpMyAdmin that talk to each other. This site is built and published by a GitHub Actions workflow. This is the area I most want to grow in during my next internship.",
     },
     {
       titre: "Methods",
@@ -695,15 +695,14 @@ export const apprentissage = {
 export const contact = {
   fr: {
     titre: "Contact | Lucie Valette",
-    description: "Contacter Lucie Valette pour une alternance en développement web à Montpellier, Arles ou Avignon.",
+    description: "Contacter Lucie Valette pour un stage en développement web à Montpellier, Arles ou Avignon.",
     surtitre: "Contact",
-    h1: "Parlons de votre alternance",
+    h1: "Parlons de votre offre de stage",
     intro:
-      "Je cherche une alternance en développement web, avec une ouverture vers le DevOps. Je ne la cherche pas seulement pour le BUT : je souhaite la continuer pendant mes trois années d'école d'ingénieurs. Je peux commencer tout de suite. Le plus simple pour me joindre, c'est l'e-mail.",
+      "Je cherche un stage en développement web, avec une ouverture vers le DevOps. Il doit durer 16 semaines minimum et commencer à partir de mars-avril 2027. Le plus simple pour me joindre, c'est l'e-mail.",
     details: [
-      ["Disponibilité", "Dès maintenant"],
-      ["Rythme", "2 semaines en entreprise, 2 semaines à l'IUT"],
-      ["Durée", "La fin du BUT, puis 3 ans en école d'ingénieurs"],
+      ["Disponibilité", "À partir de mars-avril 2027"],
+      ["Durée", "16 semaines minimum"],
       ["Lieux", "Montpellier, Arles ou Avignon"],
       ["Poste visé", "Développement web full-stack, ouverture DevOps"],
     ],
@@ -713,15 +712,14 @@ export const contact = {
   },
   en: {
     titre: "Contact | Lucie Valette",
-    description: "Contact Lucie Valette about a work-study position in web development in Montpellier, Arles or Avignon (France).",
+    description: "Contact Lucie Valette about an internship in web development in Montpellier, Arles or Avignon (France).",
     surtitre: "Contact",
-    h1: "Let's talk about your work-study position",
+    h1: "Let's talk about your internship offer",
     intro:
-      "I'm looking for a work-study position (alternance) in web development, with a view to DevOps. It is not only for my BUT: I want to continue it through three years of engineering school. I can start now. Email is the easiest way to reach me.",
+      "I'm looking for an internship in web development, with a view to DevOps. It needs to last at least 16 weeks and start in March or April 2027. Email is the easiest way to reach me.",
     details: [
-      ["Availability", "Now"],
-      ["Schedule", "2 weeks at work, 2 weeks at university"],
-      ["Duration", "The end of my BUT, then 3 years of engineering school"],
+      ["Availability", "From March or April 2027"],
+      ["Duration", "At least 16 weeks"],
       ["Location", "Montpellier, Arles or Avignon (France)"],
       ["Role", "Full-stack web development, moving towards DevOps"],
     ],

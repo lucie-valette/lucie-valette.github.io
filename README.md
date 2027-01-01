@@ -56,7 +56,7 @@ fichiers/                  photo et CV, à remplacer sans toucher au code
 Tout se passe dans le dossier `fichiers/`. Il suffit de remplacer le fichier en gardant exactement le même nom :
 
 - `fichiers/photo.jpg` : la photo de la page d'accueil (format portrait 4:5, par exemple 800 × 1000 px) ;
-- `fichiers/CV_Lucie_Valette.pdf` : le CV proposé au téléchargement.
+- `fichiers/CV_Lucie_VALETTE.pdf` : le CV proposé au téléchargement.
 
 ## Lancer le site en local
 
