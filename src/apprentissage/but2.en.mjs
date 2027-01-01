@@ -72,7 +72,6 @@ export default {
             "The application lets users interact with the site through various forms and features.",
           ],
           actions: [
-            "The application lets users interact with the site through various forms and features.",
             "To keep the system secure, several mechanisms were put in place:",
             "- user session management",
             "- a secure connection to the database",
@@ -110,13 +109,13 @@ export default {
         },
         {
           code: "CE 2",
-          titre: "By applying current standards",
-          description: "When developing the web application, certain good security practices were applied, in particular password hashing and the secure handling of user data. These practices limit the risks linked to storing and using sensitive data.",
+          titre: "By offering the best quality of service",
+          description: "The application (SAE project) was designed to allow smooth interaction between the user, the server and the database, so that the web service works consistently.",
         },
         {
           code: "CE 3",
-          titre: "By offering the best quality of service",
-          description: "The application (SAE project) was designed to allow smooth interaction between the user, the server and the database, so that the web service works consistently.",
+          titre: "By applying current standards",
+          description: "When developing the web application, certain good security practices were applied, in particular password hashing and the secure handling of user data. These practices limit the risks linked to storing and using sensitive data.",
         },
         {
           code: "CE 4",
@@ -163,7 +162,7 @@ export default {
         },
         {
           code: "AC 2",
-          titre: "Ensure data confidentiality (integrity and security)",
+          titre: "Ensure data security (integrity and confidentiality)",
           description: [
             "In the Law course, we used the serious game Hellink, which addresses the legal issues linked to digital technology in an interactive way.",
             "The aim was to understand the rules governing the use of data, particularly in computing.",

@@ -73,7 +73,6 @@ export default {
             "L'application permet aux utilisateurs d'interagir avec le site à travers différents formulaires et fonctionnalités.",
           ],
           actions: [
-            "L'application permet aux utilisateurs d'interagir avec le site à travers différents formulaires et fonctionnalités.",
             "Pour assurer un fonctionnement sécurisé du système, plusieurs mécanismes ont été mis en place :",
             "- gestion des sessions utilisateurs",
             "- connexion sécurisée à la base de données",
@@ -111,13 +110,13 @@ export default {
         },
         {
           code: "CE 2",
-          titre: "En appliquant les normes en vigueur",
-          description: "Lors du développement de l'application web, certaines bonnes pratiques de sécurité ont été appliquées, notamment le hachage des mots de passe et la gestion sécurisée des données utilisateurs. Ces pratiques permettent de limiter les risques liés au stockage et à l'utilisation de données sensibles.",
+          titre: "En offrant une qualité de service optimale",
+          description: "L'application (SAE) a été conçue de manière à permettre une interaction fluide entre l'utilisateur, le serveur et la base de données, garantissant ainsi un fonctionnement cohérent du service web.",
         },
         {
           code: "CE 3",
-          titre: "En offrant une qualité de service optimale",
-          description: "L'application (SAE) a été conçue de manière à permettre une interaction fluide entre l'utilisateur, le serveur et la base de données, garantissant ainsi un fonctionnement cohérent du service web.",
+          titre: "En appliquant les normes en vigueur",
+          description: "Lors du développement de l'application web, certaines bonnes pratiques de sécurité ont été appliquées, notamment le hachage des mots de passe et la gestion sécurisée des données utilisateurs. Ces pratiques permettent de limiter les risques liés au stockage et à l'utilisation de données sensibles.",
         },
         {
           code: "CE 4",
@@ -164,7 +163,7 @@ export default {
         },
         {
           code: "AC 2",
-          titre: "Assurer la confidentialité des données (intégrité et sécurité)",
+          titre: "Assurer la sécurité des données (intégrité et confidentialité)",
           description: [
             "Dans le cadre de la ressource Droit, nous avons utilisé le jeu sérieux Hellink, qui permet d'aborder de manière interactive les enjeux juridiques liés au numérique.",
             "L'objectif était de comprendre les règles encadrant l'utilisation des données, notamment dans le domaine informatique.",
