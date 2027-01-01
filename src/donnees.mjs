@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/lucie-valette-dev",
   github: "https://github.com/lucie-valette",
   depot: "https://github.com/lucie-valette/lucie-valette.github.io",
-  cv: "/fichiers/CV_Lucie_Valette.pdf",
+  cv: "/fichiers/CV_Lucie_VALETTE.pdf",
   photo: "/fichiers/photo.jpg",
 };
 
