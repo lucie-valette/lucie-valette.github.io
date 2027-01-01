@@ -2,7 +2,7 @@
 // 1. menu mobile ;
 // 2. ombre sous l'en-tête quand on défile ;
 // 3. apparition des blocs au défilement ;
-// 4. fermeture des sous-menus « Projets » et « Parcours » ;
+// 4. fermeture des sous-menus ;
 // 5. copie de l'adresse e-mail.
 
 (function () {
@@ -36,7 +36,7 @@
     });
 
     // Repasse en menu normal si l'écran s'élargit
-    window.matchMedia("(min-width: 56rem)").addEventListener("change", function (m) {
+    window.matchMedia("(min-width: 74rem)").addEventListener("change", function (m) {
       if (m.matches) ouvrir(false);
     });
   }
@@ -83,7 +83,7 @@
   //    on ajoute seulement la fermeture (clic à côté, touche Échap, sortie au clavier).
   //    Sur mobile, les sous-menus sont l'un sous l'autre : fermer le premier décalerait
   //    le second pendant qu'on appuie dessus, donc chacun reste ouvert.
-  var menuLarge = window.matchMedia("(min-width: 56rem)");
+  var menuLarge = window.matchMedia("(min-width: 74rem)");
   document.querySelectorAll("[data-sous-menu]").forEach(function (sousMenu) {
     document.addEventListener("click", function (e) {
       if (menuLarge.matches && !sousMenu.contains(e.target)) sousMenu.open = false;

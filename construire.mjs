@@ -5,9 +5,9 @@
 import { rmSync, mkdirSync, writeFileSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, routes, routeProjet, categoriesProjets, sousParcours, projets } from "./src/donnees.mjs";
+import { site, routes, routeProjet, categoriesProjets, sousParcours, sousApprentissage, projets } from "./src/donnees.mjs";
 import {
-  pageAccueil, pageProjetsListe, pageCategorie, pageEtude, pageParcours, pageSousParcours, pageContact, pageMentions, page404,
+  pageAccueil, pageProjetsListe, pageCategorie, pageEtude, pageParcours, pageSousParcours, pageApprentissage, pageContact, pageMentions, page404,
 } from "./src/pages.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
@@ -41,6 +41,7 @@ const paires = [
   ]),
   [routes.parcours, pageParcours],
   ...sousParcours.map((cle) => [routes[cle], (lang) => pageSousParcours(cle, lang)]),
+  ...sousApprentissage.map((cle) => [routes[cle], (lang) => pageApprentissage(cle, lang)]),
   [routes.contact, pageContact],
   [routes.mentions, pageMentions],
 ];

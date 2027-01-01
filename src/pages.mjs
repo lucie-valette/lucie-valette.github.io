@@ -3,9 +3,14 @@
 import { readFileSync } from "node:fs";
 import {
   site, routes, routeProjet, categoriesProjets, sousParcours, ui, accueil, stack, projets, pageProjets, pagesCategories,
-  parcours, pagesParcours, ancres, competences, formations, experiences, contact, mentions,
+  parcours, pagesParcours, ancres, competences, formations, experiences, apprentissage, contact, mentions,
 } from "./donnees.mjs";
 import { page, icones, tags, surtitre, apparition } from "./gabarits.mjs";
+
+import but2Fr from "./apprentissage/but2.fr.mjs";
+import but2En from "./apprentissage/but2.en.mjs";
+import but3Fr from "./apprentissage/but3.fr.mjs";
+import but3En from "./apprentissage/but3.en.mjs";
 
 const autreLangue = (lang) => (lang === "fr" ? "en" : "fr");
 
@@ -491,6 +496,108 @@ export function pageSousParcours(cle, lang) {
     cle,
     titre: `${p[cle]} | Lucie Valette`,
     description: pagesParcours[lang][cle].description,
+    chemin: routes[cle][lang],
+    alternatif: routes[cle][autreLangue(lang)],
+    contenu,
+  });
+}
+
+// ---------- Portfolio d'apprentissage ----------
+
+const portfolios = { but2: { fr: but2Fr, en: but2En }, but3: { fr: but3Fr, en: but3En } };
+
+// Transforme un texte (une ligne ou une liste de lignes) en paragraphes.
+// Les lignes qui se suivent et commencent par « - » forment une liste à puces. Un tableau HTML reste tel quel.
+function paragraphes(texte) {
+  return [texte]
+    .flat()
+    .map((ligne) => {
+      if (ligne.startsWith("- ")) return `<ul><li>${ligne.slice(2)}</li></ul>`;
+      return ligne.startsWith("<table") ? `<div class="tableau">${ligne}</div>` : `<p>${ligne}</p>`;
+    })
+    .join("")
+    .replaceAll("</ul><ul>", "");
+}
+
+function figure({ src, largeur, hauteur, alt, legende, etroite }) {
+  return `<figure class="figure${etroite ? " figure--narrow" : ""}">
+              <img src="${src}" width="${largeur}" height="${hauteur}" loading="lazy" alt="${alt}">
+              ${legende ? `<figcaption>${legende}</figcaption>` : ""}
+            </figure>`;
+}
+
+// Un apprentissage critique ou une composante essentielle. Seules les parties présentes s'affichent.
+function elementApprentissage(e, id, lang) {
+  const t = apprentissage[lang];
+  const partie = (nom) => {
+    const texte = e[nom];
+    if (!texte) return "";
+    const contenu = nom === "acquis" ? `<ul>${texte.map((x) => `<li>${x}</li>`).join("")}</ul>` : paragraphes(texte);
+    return `<h5>${t[nom]}</h5>
+            ${contenu}`;
+  };
+  return `<article class="apprentissage" id="${id}">
+            <h4><span class="apprentissage__code">${e.code}</span> ${e.titre}</h4>
+            ${e.description ? paragraphes(e.description) : ""}
+            ${["activites", "actions", "traces"].map(partie).join("")}
+            ${e.image ? figure(e.image) : ""}
+            ${["acquis", "analyse"].map(partie).join("")}
+          </article>`;
+}
+
+// Une page du sous-menu « Portfolio d'apprentissage »
+export function pageApprentissage(cle, lang) {
+  const p = portfolios[cle][lang];
+  const t = apprentissage[lang];
+  const ancre = (c, e) => `${lang === "fr" ? "competence" : "skill"}-${c.numero}${e ? `-${e.code.toLowerCase().replace(/[ .]/g, "-")}` : ""}`;
+
+  const sommaire = p.competences
+    .map(
+      (c) => `<li><a href="#${ancre(c)}">${t.competence} ${c.numero} : ${c.titre}</a>
+                <ul>${[...c.ac, ...c.ce].map((e) => `<li><a href="#${ancre(c, e)}" aria-label="${e.code} : ${e.titre}">${e.code}</a></li>`).join("")}</ul>
+              </li>`
+    )
+    .join("\n              ");
+
+  const competencesPage = p.competences
+    .map((c) => {
+      const elements = (liste) => liste.map((e) => elementApprentissage(e, ancre(c, e), lang)).join("\n          ");
+      return `<section class="portfolio__competence" aria-labelledby="${ancre(c)}">
+          <h2 id="${ancre(c)}"><span class="portfolio__numero">${t.competence} ${c.numero}</span> ${c.titre}</h2>
+          <p class="portfolio__domaine">${c.domaine}</p>
+          <h3>${t.ac}</h3>
+          ${elements(c.ac)}
+          <h3>${t.ce}</h3>
+          ${elements(c.ce)}
+        </section>`;
+    })
+    .join("\n        ");
+
+  const contenu = `
+    ${entetePage({
+      surtitre: p.surtitre,
+      h1: p.h1,
+      intro: paragraphes(p.intro),
+    })}
+    <div class="conteneur etude__grille">
+      <nav class="etude__aside" aria-label="${t.sommaire}">
+        <div class="carte-meta">
+          <p class="carte-meta__titre">${t.sommaire}</p>
+          <ol class="portfolio__sommaire">
+              ${sommaire}
+          </ol>
+        </div>
+      </nav>
+      <div class="portfolio prose">
+        ${competencesPage}
+      </div>
+    </div>`;
+
+  return page({
+    lang,
+    cle,
+    titre: `${p.h1} | Lucie Valette`,
+    description: p.description,
     chemin: routes[cle][lang],
     alternatif: routes[cle][autreLangue(lang)],
     contenu,

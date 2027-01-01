@@ -521,7 +521,7 @@ sup {
   display: block;
 }
 
-/* Sous-menus « Projets » et « Parcours » : un <details>, qui s'ouvre au clic même sans JavaScript */
+/* Sous-menus : un <details>, qui s'ouvre au clic même sans JavaScript */
 .sous-menu {
   position: relative;
 }
@@ -580,7 +580,7 @@ sup {
 }
 
 /* Menu mobile : panneau plein écran, ouvert par le bouton */
-@media (max-width: 55.99rem) {
+@media (max-width: 73.99rem) {
   .js .nav__bouton:not([hidden]) {
     display: inline-flex;
   }
@@ -621,7 +621,7 @@ sup {
     padding: 0;
     border-bottom: 1px solid var(--line);
     font-family: var(--serif);
-    font-size: 1.85rem;
+    font-size: clamp(1.35rem, 6.2vw, 1.85rem); /* le plus long intitulé tient sur une ligne */
   }
 
   .js .nav__lien::after {
@@ -1997,6 +1997,150 @@ sup {
 
 .schema marker path {
   fill: var(--muted);
+}
+
+/* ---------- Portfolio d'apprentissage ---------- */
+
+.portfolio {
+  min-width: 0; /* un tableau large défile dans son cadre, sans élargir la page */
+}
+
+.portfolio__sommaire {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio__sommaire > li > a {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.portfolio__sommaire > li > a:hover {
+  color: var(--rose-700);
+}
+
+.portfolio__sommaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio__sommaire ul a {
+  display: block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portfolio__sommaire ul a:hover {
+  border-color: var(--rose-700);
+  background: var(--rose-50);
+}
+
+.portfolio__competence + .portfolio__competence {
+  margin-top: 5rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.portfolio h2 {
+  margin-top: 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+}
+
+.portfolio__numero {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--rose-700);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.portfolio__domaine {
+  color: var(--muted);
+}
+
+.portfolio h3 {
+  margin-top: 3rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+}
+
+.apprentissage {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+
+.apprentissage h4 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.apprentissage__code {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--rose-100);
+  color: var(--rose-800);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.apprentissage h5 {
+  margin: 1.75rem 0 0.5rem;
+  color: var(--rose-700);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tableau {
+  overflow-x: auto;
+}
+
+.tableau table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.tableau caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.tableau th,
+.tableau td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tableau th:first-child {
+  padding-left: 0;
+  text-align: left;
 }
 
 /* ---------- Page Parcours ---------- */
